@@ -1,4 +1,4 @@
-import { EmailMessage } from 'cloudflare:email';
+import { WorkerMailer } from 'worker-mailer';
 
 const LABELS = {
   pacote: 'Pacote', nome: 'Nome', email: 'E-mail', whatsapp: 'WhatsApp', instagram: 'Instagram',
@@ -11,13 +11,6 @@ const LABELS = {
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
-const b64 = (s) => {
-  const bytes = new TextEncoder().encode(s);
-  let bin = '';
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-};
-const encWord = (s) => `=?UTF-8?B?${b64(s)}?=`;
 const clean = (s, max = 4000) => String(s ?? '').replace(/\r/g, '').trim().slice(0, max);
 const oneLine = (s) => clean(s, 200).replace(/\n/g, ' ');
 
@@ -46,22 +39,29 @@ async function handlePedido(request, env) {
   const pacote = oneLine(form.get('pacote')) || 'pacote';
   const assunto = `Novo pedido: ${pacote} — ${nome}`;
 
-  const raw = [
-    `From: ${encWord('Site da Troy')} <${env.PEDIDO_FROM}>`,
-    `To: <${env.PEDIDO_TO}>`,
-    `Reply-To: <${email}>`,
-    `Subject: ${encWord(assunto)}`,
-    `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomUUID()}@pedidos.iamtroy.com.br>`,
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: base64',
-    '',
-    b64(texto).replace(/.{76}/g, '$&\r\n'),
-  ].join('\r\n');
+  if (!env.SMTP_PASSWORD) {
+    console.error('pedido: secret SMTP_PASSWORD não configurado');
+    return json({ success: false, message: 'envio não configurado' }, 503);
+  }
 
   try {
-    await env.PEDIDOS.send(new EmailMessage(env.PEDIDO_FROM, env.PEDIDO_TO, raw));
+    const mailer = await WorkerMailer.connect({
+      host: env.SMTP_HOST,
+      port: Number(env.SMTP_PORT),
+      secure: true,
+      credentials: { username: env.SMTP_USER, password: env.SMTP_PASSWORD },
+      authType: ['plain', 'login'],
+      socketTimeoutMs: 15000,
+      responseTimeoutMs: 15000,
+    });
+    await mailer.send({
+      from: { name: 'Site da Troy', email: env.SMTP_USER },
+      to: env.PEDIDO_TO,
+      reply: { name: nome, email },
+      subject: assunto,
+      text: texto,
+    });
+    await mailer.close?.();
     return json({ success: true });
   } catch (err) {
     console.error('pedido: falha ao enviar', err);

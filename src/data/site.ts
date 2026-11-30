@@ -33,8 +33,8 @@ export const ebook = {
 };
 
 // ====== FORMULÁRIO DE PEDIDO (página /pedido, não listada) ======
-// Envio pelo próprio Cloudflare (worker/index.js → /api/pedido). Liga quando o
-// Email Routing estiver ativo e o e-mail de destino verificado.
+// Envio pelo próprio Cloudflare (worker/index.js → /api/pedido), via SMTP da Titan.
+// Liga quando o secret SMTP_PASSWORD estiver cadastrado no Worker.
 export const orderForm = {
   enabled: false,
 };

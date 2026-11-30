@@ -10,7 +10,8 @@
     "import-decks": "node scripts/import-decks.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.6.0",
     "astro": "5.18.2",
-    "@astrojs/sitemap": "3.6.0"
+    "worker-mailer": "^1.3.1"
   }
 }

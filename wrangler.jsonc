@@ -2,19 +2,20 @@
   "name": "iamtroy-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // Pedidos do /pedido chegam em troy@iamtroy.com.br (caixa na Titan).
-  // Envio sai do subdomínio pedidos.iamtroy.com.br (Email Routing só no subdomínio, o MX principal da Titan fica intacto).
-  "send_email": [
-    { "name": "PEDIDOS", "destination_address": "troy@iamtroy.com.br" }
-  ],
+  // Pedidos do /pedido: o Worker envia pelo SMTP da Titan, de troy@ para troy@.
+  // A senha NÃO fica aqui: é o secret SMTP_PASSWORD, cadastrado no painel do Cloudflare
+  // (Workers & Pages > iamtroy-site > Settings > Variables and Secrets).
   "vars": {
-    "PEDIDO_FROM": "site@pedidos.iamtroy.com.br",
+    "SMTP_HOST": "smtp.titan.email",
+    "SMTP_PORT": "465",
+    "SMTP_USER": "troy@iamtroy.com.br",
     "PEDIDO_TO": "troy@iamtroy.com.br"
   }
 }
