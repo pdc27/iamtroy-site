@@ -1,0 +1,20 @@
+{
+  "name": "iamtroy-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // E-mail que recebe os pedidos do /pedido. Precisa estar verificado em
+  // Cloudflare > Email Service > Email Routing > Destination addresses.
+  "send_email": [
+    { "name": "PEDIDOS", "destination_address": "TROCAR@exemplo.com" }
+  ],
+  "vars": {
+    "PEDIDO_FROM": "pedidos@iamtroy.com.br",
+    "PEDIDO_TO": "TROCAR@exemplo.com"
+  }
+}

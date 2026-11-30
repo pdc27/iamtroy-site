@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { ebook, orderForm } from '../data/site';
-const ready = !!orderForm.accessKey;
+const ready = orderForm.enabled;
 ---
 <Base title="Seu pedido: me conta sobre o seu deck" description="Formulário para clientes dos pacotes de montagem de deck." noindex>
   <header class="page-hero">
@@ -16,9 +16,6 @@ const ready = !!orderForm.accessKey;
     <div class="wrap pd-wrap">
       {!ready && <p class="pd-warn">Formulário em configuração. Se você chegou aqui depois de comprar, me chama no Instagram @iamtroy_27.</p>}
       <form class="pd-form" id="pedido" novalidate>
-        <input type="hidden" name="access_key" value={orderForm.accessKey} />
-        <input type="hidden" name="subject" value="Novo pedido de deck — iamtroy.com.br" />
-        <input type="hidden" name="from_name" value="Site da Troy" />
         <input type="checkbox" name="botcheck" class="pd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <fieldset>
@@ -132,7 +129,7 @@ const ready = !!orderForm.accessKey;
     const btn = form.querySelector('button') as HTMLButtonElement;
     btn.disabled = true; status.textContent = 'Enviando…';
     try {
-      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const res = await fetch('/api/pedido', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'erro');
       form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -33,9 +33,10 @@ export const ebook = {
 };
 
 // ====== FORMULÁRIO DE PEDIDO (página /pedido, não listada) ======
-// Chave do Web3Forms: crie em https://web3forms.com com o e-mail que vai receber as respostas.
+// Envio pelo próprio Cloudflare (worker/index.js → /api/pedido). Liga quando o
+// Email Routing estiver ativo e o e-mail de destino verificado.
 export const orderForm = {
-  accessKey: '', // TODO(Troy): chave de acesso do Web3Forms
+  enabled: false,
 };
 
 // ====== APPS ======
