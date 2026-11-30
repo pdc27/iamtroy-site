@@ -32,6 +32,12 @@ export const ebook = {
   ],
 };
 
+// ====== FORMULÁRIO DE PEDIDO (página /pedido, não listada) ======
+// Chave do Web3Forms: crie em https://web3forms.com com o e-mail que vai receber as respostas.
+export const orderForm = {
+  accessKey: '', // TODO(Troy): chave de acesso do Web3Forms
+};
+
 // ====== APPS ======
 // TODO(Troy): confirme os links e descrições.
 export const apps = [
