@@ -66,7 +66,7 @@ export const partners = [
   { name: 'NextDraw Card Games', logo: '/img/parceiros/nextdraw.webp', url: 'https://www.nextdraw.com.br', note: '' },
   { name: 'Storm Card Games', logo: '/img/parceiros/storm.webp', url: 'https://mypcards.com/StormCardGames/magic', note: '' },
   { name: 'Mundo Cards', logo: '/img/parceiros/mundocards.webp', url: 'https://mundo.cards/promo/troy', note: '' },
-  { name: 'Jornada Games', logo: '/img/parceiros/jornada.webp', url: 'https://www.jornadagames.com', note: '' },
+  { name: 'MTG Relics', logo: '/img/parceiros/mtgrelics.webp', url: 'https://mtgrelics.com/tools', note: '' },
   { name: '3D TCG', logo: '/img/parceiros/3dtcg.webp', url: 'https://www.instagram.com/_3dtcg/', note: '' },
   { name: 'Luz Negra Editora', logo: '/img/parceiros/luznegra.webp', url: 'https://luznegra.com.br/2cmww', note: 'Editora dos RPGs Infaernum, Tenebra e Breu.' },
 ];
