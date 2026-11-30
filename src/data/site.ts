@@ -36,7 +36,7 @@ export const ebook = {
 // Envio pelo próprio Cloudflare (worker/index.js → /api/pedido), via SMTP da Titan.
 // Liga quando o secret SMTP_PASSWORD estiver cadastrado no Worker.
 export const orderForm = {
-  enabled: false,
+  enabled: true,
 };
 
 // ====== APPS ======
