@@ -17,6 +17,21 @@ export const site = {
   affiliateRef: 'FU9P9UZN',
 };
 
+// ====== E-BOOK SETLIST ======
+// Cole aqui o link de checkout da Kiwify (aba "Links" do produto).
+// Enquanto estiver vazio, o botão de compra aparece como "em breve".
+export const ebook = {
+  name: 'Setlist — Deckbuilding de Commander com a Troy',
+  price: 'R$ 17,66',
+  priceValue: 17.66,
+  checkoutUrl: '', // TODO(Troy): link de checkout da Kiwify
+  services: [
+    { tier: 'Pista', name: 'Ajuste', price: 'R$ 66,66', text: 'Eu analiso o seu deck e indico até 10 trocas, por escrito, com o motivo de cada uma.' },
+    { tier: 'Camarote', name: 'Setlist completa', price: 'R$ 166,66', text: 'Eu monto o deck do seu comandante do zero, no bracket e no orçamento que você escolher, com a explicação das escolhas.' },
+    { tier: 'Backstage', name: 'Backstage', price: 'R$ 266,66', text: 'Setlist completa + 30 minutos de call comigo pra explicar o deck e ensinar a pilotar.' },
+  ],
+};
+
 // ====== APPS ======
 // TODO(Troy): confirme os links e descrições.
 export const apps = [

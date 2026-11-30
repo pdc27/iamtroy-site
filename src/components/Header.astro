@@ -8,6 +8,7 @@ const links = [
   { href: '/decks-commander', label: 'Commander' },
   { href: '/decks-pauper', label: 'Pauper' },
   { href: tabs.url || '/#apps', label: 'Tabs', external: !!tabs.url },
+  { href: '/setlist', label: 'E-book' },
   { href: '/parcerias', label: 'Parcerias' },
 ];
 const isActive = (href: string) => href !== '/' && !href.startsWith('http') && !href.startsWith('/#') && (path === href || path.startsWith(href + '/') || (href === '/decks-commander' && path.startsWith('/decks/')));

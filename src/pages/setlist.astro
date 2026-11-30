@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site, ebook } from '../data/site';
+
+const buyUrl = ebook.checkoutUrl || '#comprar';
+const hasCheckout = !!ebook.checkoutUrl;
+
+const tracks = [
+  { n: '01', title: 'Afinando o instrumento', text: 'As regras do Commander e a diferença entre mesão e Duel.' },
+  { n: '02', title: 'O frontman', text: 'Como ler o comandante e escrever o som da sua banda numa frase.' },
+  { n: '03', title: 'A banda completa', text: 'A regra do 8 explicada como 8 instrumentos: ramp, compra, remoção e cia.' },
+  { n: '04', title: 'O equalizador', text: 'Quantos terrenos usar e como deixar a curva de mana com som limpo.' },
+  { n: '05', title: 'O tamanho do show', text: 'Brackets e Game Changers sem mistério, pra jogar na mesa certa.' },
+  { n: '06', title: 'A setlist do zero', text: 'O passo a passo em 10 etapas pra montar qualquer deck.' },
+  { n: '07', title: 'Ao vivo: meu Tidus', text: 'Um deck real desmontado: 44 trocas, o combo e por que parei de mexer.' },
+  { n: '08', title: 'Ensaio e ajuste', text: 'Como testar, onde jogar de graça e como trocar cartas sem bagunçar a banda.' },
+];
+
+const faq = [
+  { q: 'Em que formato eu recebo?', a: 'É um PDF ilustrado. Assim que o pagamento é aprovado, a Kiwify envia o acesso pro seu e-mail.' },
+  { q: 'Serve pra quem nunca montou um deck?', a: 'Serve justamente pra isso. Tudo é explicado do zero, com exemplos e exercícios no fim de cada faixa.' },
+  { q: 'É pra qual formato de Magic?', a: 'Commander, com foco no mesão casual (3 a 4 jogadores). Também tem uma página explicando o que muda no Duel Commander.' },
+  { q: 'Tem lista de deck pronta?', a: 'O livro ensina a montar o seu, mas tem o meu Tidus desmontado carta por carta como estudo de caso, com o link da lista completa.' },
+  { q: 'E se eu quiser que você monte pra mim?', a: 'No fim do livro tem os pacotes do serviço. Quem compra o e-book ganha o valor dele de desconto em qualquer pacote.' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: ebook.name,
+  description: 'E-book ilustrado de deckbuilding de Commander pra iniciantes: regra do 8, curva de mana, brackets e um deck real desmontado.',
+  image: `${site.domain}/img/setlist/art-red.webp`,
+  brand: { '@type': 'Person', name: 'Troy' },
+  offers: { '@type': 'Offer', price: ebook.priceValue.toFixed(2), priceCurrency: 'BRL', availability: 'https://schema.org/InStock', url: `${site.domain}/setlist` },
+};
+---
+<Base
+  title="Setlist: e-book de deckbuilding de Commander da Troy"
+  description="Monte seu deck de Commander como quem monta uma banda. E-book ilustrado pra iniciantes: regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa."
+  image="/img/setlist/art-red.webp"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section class="sl-hero">
+    <div class="wrap sl-hero__grid">
+      <div class="sl-hero__copy">
+        <Breadcrumbs items={[{ name: 'E-book Setlist' }]} />
+        <span class="kicker">E-book · Commander</span>
+        <h1 class="sl-title">Setlist</h1>
+        <p class="sl-hero__lead">Monte seu deck de Commander como quem monta uma banda.</p>
+        <p class="muted">Regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa. Pra quem tá começando: sem enrolação, com distorção.</p>
+        <div class="sl-buy" id="comprar">
+          <div class="sl-price"><span>por</span> <strong>{ebook.price}</strong></div>
+          {hasCheckout
+            ? <a class="btn" href={buyUrl} rel="noopener">Quero o e-book <Icon name="arrow" /></a>
+            : <span class="btn btn--ghost sl-soon" aria-disabled="true">Link de compra em breve</span>}
+        </div>
+        <p class="sl-note">PDF ilustrado · acesso imediato pelo e-mail · pagamento seguro pela Kiwify</p>
+      </div>
+
+      <div class="sl-cover" aria-label="Capa do e-book Setlist">
+        <div class="sl-cover__card">
+          <img src="/img/setlist/art-red.webp" alt="Ilustração da Troy tocando guitarra num céu vermelho caótico" width="900" height="863" fetchpriority="high" />
+          <div class="sl-cover__shade" aria-hidden="true"></div>
+          <span class="sl-cover__title" aria-hidden="true">Setlist</span>
+          <div class="sl-cover__foot" aria-hidden="true">
+            <span class="sl-cover__iam">i am</span>
+            <img src="/img/logo-troy.webp" alt="" width="120" height="68" />
+          </div>
+        </div>
+        <span class="sl-badge" aria-hidden="true">8 faixas<br /><b>+ bis</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRA QUEM É -->
+  <section class="section section--tight">
+    <div class="wrap sl-fit">
+      <div>
+        <span class="kicker">Pra quem é</span>
+        <h2 class="h2">Pra quem quer parar de copiar lista e entender o deck</h2>
+      </div>
+      <ul class="sl-checks">
+        <li><Icon name="check" /> Você tá começando no Commander e não sabe por onde montar.</li>
+        <li><Icon name="check" /> Você tem um precon e quer melhorar sem jogar dinheiro fora.</li>
+        <li><Icon name="check" /> Você ouve falar em bracket, ramp e Game Changer e quer entender de vez.</li>
+        <li><Icon name="check" /> Você joga mesão casual com a galera e quer partidas mais equilibradas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TRACKLIST -->
+  <section class="section section--panel">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">O que tem dentro</span>
+          <h2 class="h2">A tracklist</h2>
+          <p>Cada capítulo é uma faixa, com exercício no fim pra aplicar no seu deck.</p>
+        </div>
+      </div>
+      <ol class="sl-tracks">
+        {tracks.map((t) => (
+          <li class="sl-track">
+            <span class="sl-track__n">{t.n}</span>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="sl-extra"><b>E mais:</b> Bis com os 8 erros clássicos, case de equipamentos com os sites que eu uso, glossário e a ficha "Minha Setlist" pra imprimir.</p>
+    </div>
+  </section>
+
+  <!-- DESTAQUE TIDUS -->
+  <section class="section">
+    <div class="wrap sl-split">
+      <figure class="sl-art">
+        <img src="/img/setlist/art-purple.webp" alt="Ilustração da Troy de guitarra em punho, céu roxo" width="900" height="863" loading="lazy" />
+      </figure>
+      <div>
+        <span class="kicker">Faixa 7 · ao vivo</span>
+        <h2 class="h2">Um deck de verdade, desmontado</h2>
+        <p>Teoria é ótimo, mas nada ensina mais do que ver um deck real mudando. No livro eu abro o meu Tidus, que nasceu do precon Counter Blitz:</p>
+        <ul class="sl-checks">
+          <li><Icon name="check" /> As 44 trocas organizadas por instrumento, com o porquê de cada uma.</li>
+          <li><Icon name="check" /> Os dois finalizadores do deck, incluindo um combo explicado passo a passo.</li>
+          <li><Icon name="check" /> A pegadinha de bracket que o precon esconde.</li>
+          <li><Icon name="check" /> Por que eu escolhi parar de mexer e manter o deck divertido pra mesa.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEM É -->
+  <section class="section section--panel">
+    <div class="wrap sl-split sl-split--rev">
+      <div>
+        <span class="kicker">Quem escreveu</span>
+        <h2 class="h2">Hey, I’m Troy</h2>
+        <p>Guitarrista, metaleira e jogadora de Commander. Toda semana eu monto e mostro decks novos no Instagram e no YouTube, e este livro é o jeito que eu gostaria que tivessem me ensinado.</p>
+        <p class="sl-hand">Chaos is where I create.</p>
+      </div>
+      <figure class="sl-photo">
+        <img src="/img/troy.webp" alt="Troy fazendo o sinal do metal e segurando uma carta de Magic" width="900" height="1259" loading="lazy" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- SERVIÇO -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Faixa bônus</span>
+          <h2 class="h2">Quer que eu monte com você?</h2>
+          <p>Quem compra o e-book ganha o valor dele ({ebook.price}) de desconto em qualquer pacote. Vagas limitadas por mês.</p>
+        </div>
+      </div>
+      <ul class="sl-tickets">
+        {ebook.services.map((s, i) => (
+          <li class={`sl-ticket${i === 2 ? ' sl-ticket--hot' : ''}`}>
+            <div class="sl-ticket__body">
+              <span class="sl-ticket__tier">Ingresso · {s.tier}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </div>
+            <div class="sl-ticket__price">{s.price}</div>
+          </li>
+        ))}
+      </ul>
+      <p class="muted sl-contact">Pra contratar: <a href={`mailto:${site.email}?subject=Setlist%20-%20quero%20um%20deck`}>{site.email}</a> ou DM no <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--panel">
+    <div class="wrap sl-faq">
+      <div>
+        <span class="kicker">Dúvidas</span>
+        <h2 class="h2">Perguntas frequentes</h2>
+      </div>
+      <div class="sl-faq__list">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section section--red">
+    <div class="wrap sl-final">
+      <div>
+        <h2 class="h2">Monta essa banda e faz barulho.</h2>
+        <p>E-book Setlist por <strong>{ebook.price}</strong>. Stay metal! 🤘</p>
+      </div>
+      {hasCheckout
+        ? <a class="btn btn--bone" href={buyUrl} rel="noopener">Quero o e-book <Icon name="arrow" /></a>
+        : <span class="btn btn--bone sl-soon" aria-disabled="true">Link de compra em breve</span>}
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap">
+      <p class="sl-legal">Conteúdo independente, não aprovado nem endossado pela Wizards of the Coast. Magic: The Gathering e os nomes de cartas citados são propriedade da Wizards of the Coast LLC.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sl-hero { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0 clamp(48px, 7vw, 96px); border-bottom: 1px solid var(--line); }
+  .sl-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 80% at 80% 10%, rgb(160 20 20 / .38), transparent 70%); pointer-events: none; }
+  .sl-hero__grid { position: relative; display: grid; gap: clamp(32px, 5vw, 64px); grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; }
+  .sl-title { font-size: clamp(4rem, 12vw, 8.5rem); line-height: .9; margin: 10px 0 8px; text-shadow: 5px 5px 0 var(--red-deep); transform: rotate(-2deg); transform-origin: left; }
+  .sl-hero__lead { font-size: clamp(1.3rem, 2.4vw, 1.75rem); font-weight: 700; line-height: 1.25; margin-bottom: .6em; }
+  .sl-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; scroll-margin-top: 100px; }
+  .sl-price { font: 400 1.2rem/1 var(--font-hand); color: var(--muted); }
+  .sl-price strong { font: 400 clamp(2.4rem, 5vw, 3.2rem)/1 var(--font-display); color: #fff; margin-left: 4px; }
+  .sl-soon { cursor: default; opacity: .8; }
+  .sl-soon:hover { transform: none; box-shadow: none; }
+  .sl-note { margin-top: 14px; font: 600 .85rem/1.4 var(--font-label); letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+  .sl-cover { position: relative; justify-self: center; width: min(100%, 420px); }
+  .sl-cover__card { position: relative; aspect-ratio: 794 / 1123; overflow: hidden; border-radius: 10px; border: 6px solid #1a1414; box-shadow: 0 30px 60px -20px rgb(0 0 0 / .9); transform: rotate(3deg); background: #0c0a0a; }
+  .sl-cover__card > img { position: absolute; inset: 0; width: 100%; height: 78%; object-fit: cover; object-position: 50% 30%; }
+  .sl-cover__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(12 10 10 / .4) 0%, transparent 25%, transparent 50%, #0c0a0a 80%); }
+  .sl-cover__title { position: absolute; left: 6%; bottom: 20%; font: 400 clamp(3.6rem, 9vw, 5.4rem)/1 var(--font-display); color: var(--bone); text-shadow: 4px 4px 0 var(--red-deep); transform: rotate(-3deg); }
+  .sl-cover__foot { position: absolute; left: 6%; bottom: 5%; display: flex; align-items: center; gap: 4px; }
+  .sl-cover__foot img { width: 90px; }
+  .sl-cover__iam { font: 400 1.2rem/1 var(--font-hand); color: var(--bone); transform: rotate(-8deg); }
+  .sl-badge { position: absolute; top: 6%; right: -4%; width: 108px; height: 108px; border-radius: 50%; background: var(--red); display: grid; place-items: center; text-align: center; font: 700 .8rem/1.1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; transform: rotate(12deg); box-shadow: var(--shadow); }
+  .sl-badge b { font: 400 1.7rem/1 var(--font-display); text-transform: none; letter-spacing: 0; }
+  .sl-fit { display: grid; gap: 24px 56px; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+  .sl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .sl-checks li { display: grid; grid-template-columns: 24px 1fr; gap: 12px; align-items: start; }
+  .sl-checks svg { color: var(--red-hot); margin-top: 3px; }
+  .sl-tracks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .sl-track { display: grid; grid-template-columns: auto 1fr; gap: 14px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .sl-track__n { font: 400 2.4rem/1 var(--font-display); color: var(--red-hot); }
+  .sl-track h3 { font-size: 1rem; margin: 2px 0 6px; }
+  .sl-track p { margin: 0; color: var(--muted); font-size: .97rem; }
+  .sl-extra { margin: 22px 0 0; color: var(--muted); }
+  .sl-split { display: grid; gap: clamp(28px, 5vw, 64px); grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; }
+  .sl-split--rev { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .sl-art img, .sl-photo img { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .sl-art { margin: 0; transform: rotate(-2deg); }
+  .sl-photo { margin: 0; max-width: 380px; justify-self: center; transform: rotate(2deg); }
+  .sl-hand { font: 400 1.8rem/1.2 var(--font-hand); color: var(--red-hot); transform: rotate(-2deg); }
+  .sl-tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .sl-ticket { display: grid; grid-template-columns: 1fr auto; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; }
+  .sl-ticket--hot { background: var(--red); border-color: var(--red); }
+  .sl-ticket__body { padding: 18px 22px; }
+  .sl-ticket__body h3 { font: 400 1.7rem/1 var(--font-display); text-transform: none; letter-spacing: .02em; margin: 6px 0 8px; }
+  .sl-ticket__body p { margin: 0; }
+  .sl-ticket__tier { font: 700 .78rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .sl-ticket--hot .sl-ticket__tier { color: var(--bone); }
+  .sl-ticket__price { display: grid; place-items: center; padding: 18px 26px; border-left: 2px dashed currentColor; font: 400 clamp(1.6rem, 3vw, 2.2rem)/1 var(--font-display); white-space: nowrap; }
+  .sl-contact { margin-top: 20px; }
+  .sl-faq { display: grid; gap: 24px 56px; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); align-items: start; }
+  .sl-faq__list details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .sl-faq__list summary { cursor: pointer; list-style: none; padding: 16px 32px 16px 0; font: 700 1.05rem/1.3 var(--font-label); position: relative; }
+  .sl-faq__list summary::-webkit-details-marker { display: none; }
+  .sl-faq__list summary::after { content: '+'; position: absolute; right: 4px; top: 12px; font: 400 1.6rem/1 var(--font-display); color: var(--red-hot); }
+  .sl-faq__list details[open] summary::after { content: '–'; }
+  .sl-faq__list p { color: var(--muted); margin: 0 0 16px; }
+  .sl-final { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .sl-final p { margin: 0; }
+  .sl-legal { font-size: .8rem; color: var(--faint); max-width: 80ch; }
+  @media (max-width: 860px) {
+    .sl-hero__grid, .sl-fit, .sl-split, .sl-split--rev, .sl-faq { grid-template-columns: 1fr; }
+    .sl-cover { width: min(80%, 360px); order: -1; }
+    .sl-ticket { grid-template-columns: 1fr; }
+    .sl-ticket__price { border-left: none; border-top: 2px dashed currentColor; justify-content: start; padding: 14px 22px; }
+  }
+</style>
