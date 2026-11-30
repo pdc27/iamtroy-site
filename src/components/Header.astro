@@ -61,8 +61,8 @@ const ext = (i: Item) => (i.external ? { target: '_blank', rel: 'noopener' } : {
       </ul>
     </nav>
 
-    <a class="btn btn--sm btn--bone bandway-btn" href={bandway.url || '/musica'} {...(bandway.url ? { target: '_blank', rel: 'noopener' } : {})}>
-      <Icon name="bolt" size={16} /> BandWay
+    <a class="btn btn--sm cta-btn" href="/setlist">
+      <Icon name="download" size={16} /> E-book Setlist
     </a>
 
     <details class="mnav">
@@ -77,7 +77,7 @@ const ext = (i: Item) => (i.external ? { target: '_blank', rel: 'noopener' } : {
             )}
           </div>
         ))}
-        <a class="btn btn--bone" href={bandway.url || '/musica'}><Icon name="bolt" size={16} /> BandWay</a>
+        <a class="btn" href="/setlist"><Icon name="download" size={16} /> E-book Setlist</a>
       </div>
     </details>
   </div>
@@ -112,7 +112,7 @@ const ext = (i: Item) => (i.external ? { target: '_blank', rel: 'noopener' } : {
   .mnav__group li a { display: block; padding: 10px 0; font: 700 1.05rem/1.2 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
   .mnav .btn { margin-top: 16px; }
   @media (max-width: 960px) {
-    .nav, .bandway-btn { display: none; }
+    .nav, .cta-btn { display: none; }
     .mnav { display: block; }
   }
 </style>
