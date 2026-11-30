@@ -52,7 +52,7 @@ async function handlePedido(request, env) {
     `Reply-To: <${email}>`,
     `Subject: ${encWord(assunto)}`,
     `Date: ${new Date().toUTCString()}`,
-    `Message-ID: <${crypto.randomUUID()}@iamtroy.com.br>`,
+    `Message-ID: <${crypto.randomUUID()}@pedidos.iamtroy.com.br>`,
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: base64',
