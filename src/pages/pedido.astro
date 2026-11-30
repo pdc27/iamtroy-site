@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { ebook, orderForm } from '../data/site';
+const ready = !!orderForm.accessKey;
+---
+<Base title="Seu pedido: me conta sobre o seu deck" description="Formulário para clientes dos pacotes de montagem de deck." noindex>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="kicker">Pagamento confirmado</span>
+      <h1>Bora montar essa banda</h1>
+      <p class="lead">Obrigada pela confiança! Preencha o formulário abaixo com o máximo de detalhes. Assim que eu receber, começo a montar o seu deck.</p>
+    </div>
+  </header>
+
+  <section class="section section--tight">
+    <div class="wrap pd-wrap">
+      {!ready && <p class="pd-warn">Formulário em configuração. Se você chegou aqui depois de comprar, me chama no Instagram @iamtroy_27.</p>}
+      <form class="pd-form" id="pedido" novalidate>
+        <input type="hidden" name="access_key" value={orderForm.accessKey} />
+        <input type="hidden" name="subject" value="Novo pedido de deck — iamtroy.com.br" />
+        <input type="hidden" name="from_name" value="Site da Troy" />
+        <input type="checkbox" name="botcheck" class="pd-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset>
+          <legend>Seu pacote</legend>
+          <div class="pd-tickets">
+            {ebook.services.map((s, i) => (
+              <label class="pd-ticket">
+                <input type="radio" name="pacote" value={`${s.name} (${s.price})`} required checked={i === 0} />
+                <span class="pd-ticket__tier">{s.tier}</span>
+                <span class="pd-ticket__name">{s.name}</span>
+                <span class="pd-ticket__price">{s.price}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Quem é você</legend>
+          <div class="pd-grid">
+            <label>Nome<input name="nome" required autocomplete="name" /></label>
+            <label>E-mail usado na compra<input name="email" type="email" required autocomplete="email" /></label>
+            <label>WhatsApp (opcional)<input name="whatsapp" type="tel" autocomplete="tel" placeholder="(11) 90000-0000" /></label>
+            <label>Instagram (opcional)<input name="instagram" placeholder="@seuuser" /></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>O seu deck</legend>
+          <div class="pd-grid">
+            <label>Comandante<input name="comandante" required placeholder="Ex.: Tidus, Yuna's Guardian" /></label>
+            <label>Bracket desejado
+              <select name="bracket" required>
+                <option value="">Escolha</option>
+                <option>1 — Exhibition</option><option>2 — Core</option><option>3 — Upgraded</option><option>4 — Optimized</option><option>Não sei, me ajuda a decidir</option>
+              </select>
+            </label>
+            <label>Orçamento pra comprar cartas
+              <select name="orcamento" required>
+                <option value="">Escolha</option>
+                <option>Até R$ 100</option><option>R$ 100 a R$ 300</option><option>R$ 300 a R$ 600</option><option>Acima de R$ 600</option><option>Só quero usar cartas que já tenho</option>
+              </select>
+            </label>
+            <label>Onde você joga
+              <select name="mesa">
+                <option>Mesão casual (3–4 jogadores)</option><option>Duel Commander (1x1)</option><option>Two-Headed Giant</option><option>cEDH</option>
+              </select>
+            </label>
+          </div>
+          <label>Link do deck atual (Moxfield, Archidekt…) — obrigatório no Ajuste<input name="link_deck" type="url" placeholder="https://moxfield.com/decks/..." /></label>
+          <label>Como você quer que o deck jogue? O "som da banda"<textarea name="som_da_banda" rows="3" required placeholder="Ex.: quero espalhar marcadores e atacar com tudo, sem combo infinito."></textarea></label>
+          <label>Cartas que você já tem e quer usar (opcional)<textarea name="cartas_que_tenho" rows="3"></textarea></label>
+          <label>O que você NÃO quer no deck (opcional)<textarea name="nao_quero" rows="2" placeholder="Ex.: nada de lock, nada de turnos extras."></textarea></label>
+        </fieldset>
+
+        <fieldset class="pd-call">
+          <legend>Só pro Backstage</legend>
+          <label>Melhores dias e horários pra nossa call de 30 min<input name="horarios_call" placeholder="Ex.: dias úteis depois das 19h" /></label>
+        </fieldset>
+
+        <label class="pd-check"><input type="checkbox" name="confirmo" value="sim" required /> Confirmo que já fiz o pagamento na Kiwify com o e-mail informado.</label>
+
+        <button class="btn" type="submit" disabled={!ready}>Enviar meu pedido</button>
+        <p class="pd-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="pd-done" hidden>
+        <p class="pd-done__t">Pedido recebido! 🤘</p>
+        <p>Já chegou aqui. Vou montar o seu deck e te mando tudo por e-mail no prazo combinado. Qualquer dúvida, me chama no Instagram @iamtroy_27.</p>
+        <p class="pd-hand">Stay metal!</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pd-wrap { max-width: 860px; }
+  .pd-warn { padding: 14px 18px; border: 2px dashed var(--red-hot); border-radius: var(--radius); background: rgb(160 20 20 / .12); }
+  .pd-form { display: grid; gap: 28px; }
+  .pd-form fieldset { border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; margin: 0; display: grid; gap: 16px; background: var(--surface); }
+  .pd-form legend { padding: 0 8px; font: 400 1.6rem/1 var(--font-display); color: var(--bone); }
+  .pd-form label { display: grid; gap: 8px; font: 700 .85rem/1.3 var(--font-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .pd-form input:not([type=radio]):not([type=checkbox]), .pd-form select, .pd-form textarea { font: 400 1rem/1.4 var(--font-body); color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: 4px; padding: 12px 14px; min-height: 48px; text-transform: none; letter-spacing: 0; }
+  .pd-form input:focus, .pd-form select:focus, .pd-form textarea:focus { outline: 2px solid var(--red-hot); outline-offset: 1px; }
+  .pd-grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-tickets { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pd-ticket { position: relative; display: grid !important; gap: 4px !important; padding: 16px; border: 2px solid var(--line-strong); border-radius: var(--radius); cursor: pointer; background: var(--bg); }
+  .pd-ticket input { position: absolute; opacity: 0; }
+  .pd-ticket:has(input:checked) { border-color: var(--red-hot); background: rgb(160 20 20 / .18); }
+  .pd-ticket:has(input:focus-visible) { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+  .pd-ticket__name { font: 400 1.5rem/1 var(--font-display); color: var(--bone); text-transform: none; letter-spacing: 0; }
+  .pd-ticket__price { font: 400 1.2rem/1 var(--font-display); color: var(--red-hot); text-transform: none; letter-spacing: 0; }
+  .pd-hp { display: none; }
+  .pd-check { display: flex !important; align-items: center; gap: 10px !important; text-transform: none !important; letter-spacing: 0 !important; font: 400 1rem/1.4 var(--font-body) !important; color: var(--text) !important; }
+  .pd-check input { width: 20px; height: 20px; accent-color: var(--red); }
+  .pd-form .btn { justify-self: start; }
+  .pd-form .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .pd-status { margin: 0; color: var(--muted); }
+  .pd-done { text-align: center; padding: 48px 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .pd-done__t { font: 400 clamp(2rem, 5vw, 3rem)/1 var(--font-display); color: var(--bone); }
+  .pd-hand { font: 400 1.8rem/1 var(--font-hand); color: var(--red-hot); }
+  @media (max-width: 700px) { .pd-grid, .pd-tickets { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const form = document.getElementById('pedido') as HTMLFormElement;
+  const status = form.querySelector('.pd-status') as HTMLElement;
+  const done = document.querySelector('.pd-done') as HTMLElement;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const btn = form.querySelector('button') as HTMLButtonElement;
+    btn.disabled = true; status.textContent = 'Enviando…';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'erro');
+      form.hidden = true; done.hidden = false; done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch {
+      status.textContent = 'Não deu pra enviar agora. Tenta de novo em instantes ou me chama no Instagram @iamtroy_27.';
+      btn.disabled = false;
+    }
+  });
+</script>
