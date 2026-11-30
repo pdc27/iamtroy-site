@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import DeckCard from '../components/DeckCard.astro';
-import Pips from '../components/Pips.astro';
 import Icon from '../components/Icon.astro';
-import { site, apps, partners, rpg } from '../data/site';
-import { decks, latestDecks, colorCategories, decksIn, categoryPath, GROUPS } from '../lib/data';
+import { site } from '../data/site';
+import { decks, latestDecks } from '../lib/data';
 
 const latest = latestDecks(8);
 const total = decks.length;
@@ -60,6 +59,48 @@ const jsonLd = [
     </div>
   </section>
 
+  <!-- MUNDOS -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Escolha sua porta</span>
+          <h2 class="h2">Os mundos da Troy</h2>
+        </div>
+      </div>
+      <ul class="worlds">
+        <li><a class="world world--magic" href="/decks-commander">
+          <img src="/img/setlist/art-red.webp" alt="" width="900" height="863" loading="lazy" />
+          <span class="world__k">Magic</span><span class="world__t">Decks & deckbuilding</span>
+          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper e o e-book Setlist.</span></a></li>
+        <li><a class="world world--music" href="/musica">
+          <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
+          <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
+          <span class="world__d">Riffs, a música autoral i am troy, TABS by Troy e BandWay.</span></a></li>
+        <li><a class="world world--games" href="/ordo-custodum">
+          <img src="/img/setlist/art-swamp.webp" alt="" width="900" height="1033" loading="lazy" />
+          <span class="world__k">Jogos & RPG</span><span class="world__t">Ordo Custodum</span>
+          <span class="world__d">Meu jogo de puzzle em pixel art e as mesas de RPG.</span></a></li>
+        <li><a class="world world--shop" href="/loja">
+          <img src="/img/setlist/art-purple.webp" alt="" width="900" height="863" loading="lazy" />
+          <span class="world__k">Loja</span><span class="world__t">E-book & serviço</span>
+          <span class="world__d">Aprenda a montar deck ou deixe que eu monte com você.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DESTAQUE E-BOOK -->
+  <section class="section section--red">
+    <div class="wrap feat">
+      <div>
+        <span class="kicker kicker--bone">Novo · e-book</span>
+        <h2 class="h2">Setlist: monte seu deck de Commander como quem monta uma banda</h2>
+        <p>Guia ilustrado pra quem tá começando. Regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa.</p>
+      </div>
+      <a class="btn btn--bone" href="/setlist">Conhecer o e-book <Icon name="arrow" /></a>
+    </div>
+  </section>
+
   <!-- ÚLTIMOS DECKS -->
   <section class="section">
     <div class="wrap">
@@ -77,110 +118,6 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- POR COR -->
-  <section class="section section--panel" id="cores">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker">My command zone</span>
-          <h2 class="h2">Escolha suas cores</h2>
-          <p>Se tem uma coisa que me faz perder a noção do tempo (além de solar na guitarra), é montar deck. Aqui ficam todas as listas, separadas por cor.</p>
-        </div>
-      </div>
-      {GROUPS.map((g) => (
-        <div class="color-group">
-          <h3><a href={`/decks-commander/${g.slug}`}>{g.name}</a></h3>
-          <ul class="color-grid">
-            {colorCategories.filter((c) => c.group === g.slug).map((c) => (
-              <li>
-                <a class="color-tile" href={categoryPath(c.slug)}>
-                  <Pips colors={c.colors} size="1.15rem" />
-                  <span class="color-tile__name">{c.name}</span>
-                  <span class="color-tile__count">{decksIn(c.slug).length}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <div class="color-group">
-        <h3>Mais</h3>
-        <ul class="color-grid">
-          <li><a class="color-tile" href="/decks-commander/wubrg"><Pips colors="WUBRG" size="1.15rem" /><span class="color-tile__name">WUBRG</span><span class="color-tile__count">{decksIn('wubrg').length}</span></a></li>
-          <li><a class="color-tile" href="/decks-pauper"><span class="pauper-mark">C</span><span class="color-tile__name">Pauper</span><span class="color-tile__count">{decksIn('decks-pauper').length}</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- APPS -->
-  <section class="section" id="apps">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Feito por mim</span>
-          <h2 class="h2">Meus apps</h2>
-        </div>
-      </div>
-      <div class="apps">
-        {apps.map((a, i) => (
-          <article class={`app app--${a.id}`}>
-            <div class="app__mark" aria-hidden="true">{a.icon ? <img src={a.icon} alt="" width="64" height="64" /> : <Icon name={i === 0 ? 'guitar' : 'bolt'} size={34} />}</div>
-            <span class="app__kicker">{a.kicker}</span>
-            <h3 class="app__name">{a.name}</h3>
-            <p class="app__tag">{a.tagline}</p>
-            <p class="muted">{a.description}</p>
-            {a.url
-              ? <a class={`btn ${i === 0 ? '' : 'btn--bone'}`} href={a.url} target="_blank" rel="noopener">{a.cta} <Icon name="external" size={16} /></a>
-              : <span class="btn btn--ghost" aria-disabled="true">Em breve</span>}
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- MÚSICA E RPG -->
-  <section class="section section--red">
-    <div class="wrap duo">
-      <article class="duo__item">
-        <img src="/img/amp.webp" alt="Amplificador com onda sonora em neon vermelho" width="700" height="933" loading="lazy" />
-        <div>
-          <span class="kicker kicker--bone">Distorção no talo</span>
-          <h2>Metal, rock e metalcore</h2>
-          <p>Os riffs dos meus vídeos são meus. Em breve tem série nova juntando guitarra e Magic: <strong>cada cor de mana vira um riff</strong>.</p>
-          <a class="btn btn--bone btn--sm" href={site.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" size={16} /> Ouvir no YouTube</a>
-        </div>
-      </article>
-      <article class="duo__item">
-        <img src="/img/d20.webp" alt="Dado d20 vermelho" width="700" height="929" loading="lazy" />
-        <div>
-          <span class="kicker kicker--bone">RPG de mesa</span>
-          <h2>Quando não estou montando deck…</h2>
-          <p>…estou numa mesa de RPG. Por aqui aparecem {rpg.map((r, i) => <>{i > 0 && (i === rpg.length - 1 ? ' e ' : ', ')}<a href={r.url} target="_blank" rel="noopener">{r.name}</a></>)}.</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- PARCERIAS -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Cupons e parcerias</span>
-          <h2 class="h2">Economize com o cupom <span class="coupon-word">{site.coupon}</span></h2>
-          <p>As lojas e marcas que eu uso e recomendo. Usando meu cupom você economiza e ainda fortalece o conteúdo.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="/parcerias">Ver parcerias <Icon name="arrow" size={16} /></a>
-      </div>
-      <ul class="logos">
-        {partners.map((p) => (
-          <li><a href={p.url} target="_blank" rel="noopener sponsored" title={p.name}><img src={p.logo} alt={p.name} width="140" height="140" loading="lazy" /></a></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
   <!-- CONTATO -->
   <section class="section section--tight section--panel">
     <div class="wrap contact">
@@ -191,6 +128,21 @@ const jsonLd = [
 </Base>
 
 <style>
+
+  .worlds { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .world { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 340px; padding: 22px; border-radius: var(--radius); overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+  .world img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .4s; }
+  .world::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(12 10 10 / .1) 20%, rgb(12 10 10 / .92) 75%); }
+  .world:hover { transform: translateY(-4px); border-color: var(--red-hot); color: inherit; }
+  .world:hover img { transform: scale(1.05); }
+  .world__k { font: 400 1.3rem/1 var(--font-hand); color: var(--red-hot); }
+  .world__t { font: 400 1.9rem/1.05 var(--font-display); color: var(--bone); }
+  .world__d { font-size: .95rem; color: var(--muted); }
+  .feat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .feat p { margin: 0; max-width: 60ch; }
+  .feat h2 { max-width: 22ch; }
+  @media (max-width: 1000px) { .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .worlds { grid-template-columns: 1fr; } .world { min-height: 240px; } }
   .hero { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0 clamp(48px, 6vw, 80px); }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
   .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 70% at 78% 40%, rgb(160 20 20 / .45), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(110 12 12 / .35), transparent 70%); }

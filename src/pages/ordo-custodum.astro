@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const pillars = [
+  { t: 'Investigação de verdade', d: 'Cifras reais, símbolos, inscrições e mapas antigos. Você anota tudo no diário e decifra com a própria cabeça, sem botão de "resolver".' },
+  { t: 'A loucura mente pra você', d: 'Errar cobra um preço. Quanto mais a sanidade cai, mais a tela distorce e menos dá pra confiar no que você vê.' },
+  { t: 'Os círculos de Dante', d: 'Cada círculo do inferno tem seus caídos, seus enigmas e seu guardião, em pixel art inspirada em arte medieval.' },
+];
+---
+<Base title="Ordo Custodum: o jogo de puzzle da Troy"
+  description="Ordo Custodum é um jogo de investigação e puzzle em pixel art inspirado no Inferno de Dante, criado pela Troy. Em desenvolvimento para PC.">
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  </Fragment>
+
+  <header class="oc-hero">
+    <div class="oc-scan" aria-hidden="true"></div>
+    <div class="wrap oc-hero__in">
+      <Breadcrumbs items={[{ name: 'Jogos & RPG', href: '/rpg' }, { name: 'Ordo Custodum' }]} />
+      <span class="kicker">Meu jogo · em desenvolvimento</span>
+      <h1 class="oc-title" data-text="Ordo Custodum">Ordo Custodum</h1>
+      <p class="oc-type">O mundo vai acabar. Você tem 7 dias.<br />O que você faria?<span class="oc-cursor" aria-hidden="true">_</span></p>
+      <div class="oc-status">
+        <span>Puzzle · Investigação</span><span>Pixel art</span><span>PC</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap oc-about">
+      <div>
+        <span class="kicker">O jogo</span>
+        <h2 class="h2">Uma ordem secreta. Nove círculos. Uma profecia.</h2>
+      </div>
+      <div>
+        <p>Ordo Custodum é um jogo de investigação e puzzle em pixel art inspirado no <em>Inferno</em> de Dante. Você faz parte de uma ordem secreta de guardiões e precisa atravessar os círculos do inferno decifrando enigmas históricos antes que o prazo acabe.</p>
+        <p class="muted">Ele nasceu de uma campanha de RPG que eu mestro com a minha party, e agora está virando jogo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--panel">
+    <div class="wrap">
+      <ul class="oc-pillars">
+        {pillars.map((p, i) => (
+          <li>
+            <span class="oc-num">0{i + 1}</span>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--red">
+    <div class="wrap oc-cta">
+      <div>
+        <h2 class="h2">Quer saber quando lançar?</h2>
+        <p>O diário de desenvolvimento sai no meu Instagram. Segue lá pra acompanhar cada círculo nascendo.</p>
+      </div>
+      <a class="btn btn--bone" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir @iamtroy_27</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .oc-hero { position: relative; overflow: hidden; padding: clamp(48px, 9vw, 120px) 0 clamp(56px, 9vw, 120px); border-bottom: 1px solid var(--line); background: radial-gradient(70% 90% at 50% 0%, rgb(110 12 12 / .55), transparent 70%), #080606; }
+  .oc-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .35) 0 2px, transparent 2px 4px); pointer-events: none; }
+  .oc-hero__in { position: relative; }
+  .oc-title { position: relative; font-size: clamp(3.2rem, 11vw, 8rem); line-height: .95; margin: 16px 0 22px; text-shadow: 4px 4px 0 var(--red-deep); }
+  .oc-title::before, .oc-title::after { content: attr(data-text); position: absolute; left: 0; top: 0; width: 100%; opacity: 0; pointer-events: none; }
+  .oc-title::before { color: var(--red-hot); clip-path: inset(18% 0 62% 0); translate: -4px 0; animation: oc-glitch 3.2s infinite steps(2); }
+  .oc-title::after { color: #7a8cff; clip-path: inset(64% 0 14% 0); translate: 4px 0; animation: oc-glitch 2.6s infinite steps(2) reverse; }
+  @keyframes oc-glitch { 0%, 90%, 97%, 100% { translate: 0 0; opacity: 0; } 92% { translate: -6px 1px; opacity: .85; } 95% { translate: 5px -1px; opacity: .85; } }
+  .oc-type { font: 400 clamp(1.5rem, 3.4vw, 2.3rem)/1.25 'VT323', ui-monospace, monospace; color: var(--bone); max-width: 30ch; }
+  .oc-cursor { color: var(--red-hot); animation: oc-blink 1s infinite steps(1); }
+  @keyframes oc-blink { 50% { opacity: 0; } }
+  .oc-status { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .oc-status span { font: 400 1.25rem/1 'VT323', monospace; letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border: 1px solid var(--line-strong); background: rgb(12 10 10 / .7); }
+  .oc-about { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 24px 56px; align-items: start; }
+  .oc-pillars { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .oc-pillars li { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .oc-num { font: 400 2rem/1 'VT323', monospace; color: var(--red-hot); }
+  .oc-pillars h3 { margin: 10px 0 8px; font-size: 1.05rem; }
+  .oc-pillars p { margin: 0; color: var(--muted); }
+  .oc-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .oc-cta p { margin: 0; max-width: 56ch; }
+  @media (max-width: 860px) { .oc-about { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .oc-title::before, .oc-title::after { display: none; } }
+</style>

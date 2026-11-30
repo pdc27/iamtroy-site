@@ -1,17 +1,42 @@
 ---
 import Icon from './Icon.astro';
 import { apps } from '../data/site';
-const path = Astro.url.pathname;
+const path = Astro.url.pathname.replace(/\.html$/, '');
 const tabs = apps.find((a) => a.id === 'tabs')!;
 const bandway = apps.find((a) => a.id === 'bandway')!;
-const links = [
-  { href: '/decks-commander', label: 'Commander' },
-  { href: '/decks-pauper', label: 'Pauper' },
-  { href: tabs.url || '/#apps', label: 'Tabs', external: !!tabs.url },
-  { href: '/setlist', label: 'E-book' },
-  { href: '/parcerias', label: 'Parcerias' },
+
+type Item = { href: string; label: string; external?: boolean };
+type Group = { label: string; href: string; match: string[]; items?: Item[] };
+
+const nav: Group[] = [
+  {
+    label: 'Magic', href: '/decks-commander', match: ['/decks-commander', '/decks-pauper', '/decks/', '/setlist'],
+    items: [
+      { href: '/decks-commander', label: 'Decks de Commander' },
+      { href: '/decks-pauper', label: 'Decks de Pauper' },
+      { href: '/setlist', label: 'E-book Setlist' },
+    ],
+  },
+  {
+    label: 'Música', href: '/musica', match: ['/musica'],
+    items: [
+      { href: '/musica', label: 'Guitarra & música' },
+      { href: tabs.url, label: 'TABS by Troy', external: true },
+      { href: bandway.url, label: 'BandWay', external: true },
+    ],
+  },
+  {
+    label: 'Jogos & RPG', href: '/ordo-custodum', match: ['/ordo-custodum', '/rpg'],
+    items: [
+      { href: '/ordo-custodum', label: 'Ordo Custodum (meu jogo)' },
+      { href: '/rpg', label: 'RPG de mesa' },
+    ],
+  },
+  { label: 'Loja', href: '/loja', match: ['/loja'] },
+  { label: 'Parcerias', href: '/parcerias', match: ['/parcerias'] },
 ];
-const isActive = (href: string) => href !== '/' && !href.startsWith('http') && !href.startsWith('/#') && (path === href || path.startsWith(href + '/') || (href === '/decks-commander' && path.startsWith('/decks/')));
+const active = (g: Group) => g.match.some((m) => path === m || path.startsWith(m.endsWith('/') ? m : m + '/') || (m.endsWith('/') && path.startsWith(m)));
+const ext = (i: Item) => (i.external ? { target: '_blank', rel: 'noopener' } : {});
 ---
 <header class="site-header">
   <div class="wrap site-header__inner">
@@ -21,24 +46,38 @@ const isActive = (href: string) => href !== '/' && !href.startsWith('http') && !
 
     <nav class="nav" aria-label="Principal">
       <ul>
-        {links.map((l) => (
-          <li><a href={l.href} aria-current={isActive(l.href) ? 'page' : undefined} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>
+        {nav.map((g) => (
+          <li class={g.items ? 'has-sub' : ''}>
+            <a href={g.href} aria-current={active(g) ? 'page' : undefined}>
+              {g.label}{g.items && <svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>}
+            </a>
+            {g.items && (
+              <ul class="sub">
+                {g.items.map((i) => <li><a href={i.href} {...ext(i)}>{i.label}{i.external && <Icon name="external" size={13} />}</a></li>)}
+              </ul>
+            )}
+          </li>
         ))}
       </ul>
     </nav>
 
-    <a class="btn btn--sm btn--bone bandway-btn" href={bandway.url || '/#apps'} {...(bandway.url ? { target: '_blank', rel: 'noopener' } : {})}>
+    <a class="btn btn--sm btn--bone bandway-btn" href={bandway.url || '/musica'} {...(bandway.url ? { target: '_blank', rel: 'noopener' } : {})}>
       <Icon name="bolt" size={16} /> BandWay
     </a>
 
     <details class="mnav">
       <summary aria-label="Abrir menu"><Icon name="menu" size={26} /></summary>
       <div class="mnav__panel">
-        <ul>
-          <li><a href="/">Início</a></li>
-          {links.map((l) => <li><a href={l.href} {...(l.external ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a></li>)}
-        </ul>
-        <a class="btn btn--bone" href={bandway.url || '/#apps'}><Icon name="bolt" size={16} /> BandWay</a>
+        <a class="mnav__home" href="/">Início</a>
+        {nav.map((g) => (
+          <div class="mnav__group">
+            <a class="mnav__title" href={g.href}>{g.label}</a>
+            {g.items && (
+              <ul>{g.items.map((i) => <li><a href={i.href} {...ext(i)}>{i.label}</a></li>)}</ul>
+            )}
+          </div>
+        ))}
+        <a class="btn btn--bone" href={bandway.url || '/musica'}><Icon name="bolt" size={16} /> BandWay</a>
       </div>
     </details>
   </div>
@@ -50,18 +89,29 @@ const isActive = (href: string) => href !== '/' && !href.startsWith('http') && !
   .brand img { width: 84px; height: auto; transition: transform .2s; }
   .brand:hover img { transform: rotate(-3deg) scale(1.04); }
   .nav { margin-left: auto; }
-  .nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
-  .nav a { display: block; padding: 10px 14px; font: 700 1rem/1 var(--font-label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); border-radius: 4px; position: relative; }
-  .nav a:hover { color: #fff; }
+  .nav > ul { list-style: none; display: flex; gap: 2px; margin: 0; padding: 0; }
+  .nav li { position: relative; }
+  .nav > ul > li > a { display: flex; align-items: center; gap: 6px; padding: 10px 13px; font: 700 .95rem/1 var(--font-label); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--muted); border-radius: 4px; position: relative; }
+  .nav > ul > li > a:hover, .has-sub:focus-within > a { color: #fff; }
   .nav a[aria-current='page'] { color: #fff; }
-  .nav a[aria-current='page']::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 2px; height: 2px; background: var(--red-hot); }
+  .nav > ul > li > a[aria-current='page']::after { content: ''; position: absolute; left: 13px; right: 13px; bottom: 2px; height: 2px; background: var(--red-hot); }
+  .caret { opacity: .7; transition: transform .15s; }
+  .has-sub:hover .caret, .has-sub:focus-within .caret { transform: rotate(180deg); }
+  .sub { list-style: none; margin: 0; padding: 8px; position: absolute; top: 100%; left: 0; min-width: 240px; background: var(--bg-2); border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; translate: 0 6px; transition: opacity .15s, translate .15s, visibility .15s; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; translate: 0 0; }
+  .sub a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px; border-radius: 4px; text-decoration: none; font: 600 .98rem/1.2 var(--font-label); color: var(--text); }
+  .sub a:hover { background: var(--surface-2); color: #fff; }
+  .sub a :global(svg) { color: var(--faint); }
   .mnav { display: none; margin-left: auto; position: static; }
   .mnav summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--radius); }
   .mnav summary::-webkit-details-marker { display: none; }
-  .mnav__panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; display: grid; gap: 16px; }
-  .mnav__panel ul { list-style: none; margin: 0; padding: 0; }
-  .mnav__panel li a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); font: 700 1.3rem/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; }
-  @media (max-width: 820px) {
+  .mnav__panel { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100dvh - 68px); overflow-y: auto; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; display: grid; gap: 4px; }
+  .mnav__home, .mnav__title { display: block; padding: 14px 0 8px; font: 400 1.6rem/1 var(--font-display); text-decoration: none; color: var(--bone); }
+  .mnav__group { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+  .mnav__group ul { list-style: none; margin: 0; padding: 0; }
+  .mnav__group li a { display: block; padding: 10px 0; font: 700 1.05rem/1.2 var(--font-label); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; color: var(--muted); }
+  .mnav .btn { margin-top: 16px; }
+  @media (max-width: 960px) {
     .nav, .bandway-btn { display: none; }
     .mnav { display: block; }
   }

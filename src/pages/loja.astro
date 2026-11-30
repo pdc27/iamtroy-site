@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { site, ebook } from '../data/site';
+---
+<Base title="Loja da Troy: e-book e montagem de deck de Commander"
+  description="E-book Setlist de deckbuilding de Commander e pacotes em que a Troy monta ou ajusta o seu deck e explica cada escolha.">
+  <header class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={[{ name: 'Loja' }]} />
+      <span class="kicker">Feito à mão, com distorção</span>
+      <h1>Loja</h1>
+      <p class="lead">Tudo o que eu vendo fica aqui: o e-book pra você aprender a montar deck e os pacotes em que eu monto com você.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap lj-book">
+      <a class="lj-cover" href="/setlist" aria-label="Ver o e-book Setlist">
+        <img src="/img/setlist/art-red.webp" alt="" width="900" height="863" loading="lazy" />
+        <span class="lj-cover__t">Setlist</span>
+      </a>
+      <div>
+        <span class="kicker">E-book</span>
+        <h2 class="h2">Setlist: monte seu deck como quem monta uma banda</h2>
+        <p>Guia ilustrado de deckbuilding de Commander pra iniciantes: regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa.</p>
+        <p class="lj-price">{ebook.price}</p>
+        <div class="lj-cta">
+          {ebook.checkoutUrl && <a class="btn" href={ebook.checkoutUrl} rel="noopener">Comprar agora <Icon name="arrow" /></a>}
+          <a class="btn btn--ghost" href="/setlist">Ver o que tem dentro</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--panel">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Serviço</span>
+          <h2 class="h2">Eu monto o seu deck</h2>
+          <p>Quem comprou o e-book ganha o valor dele ({ebook.price}) de desconto em qualquer pacote. Vagas limitadas por mês.</p>
+        </div>
+      </div>
+      <ul class="lj-tickets">
+        {ebook.services.map((s, i) => (
+          <li class={i === 2 ? 'hot' : ''}>
+            <span class="lj-tier">Ingresso · {s.tier}</span>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+            <span class="lj-tprice">{s.price}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="muted lj-contact">Pra contratar: <a href={`mailto:${site.email}?subject=Quero%20um%20deck`}>{site.email}</a> ou DM no <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lj-book { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .lj-cover { position: relative; display: block; aspect-ratio: 794/1123; overflow: hidden; border-radius: 8px; border: 5px solid #1a1414; box-shadow: var(--shadow); rotate: -2deg; max-width: 340px; justify-self: center; width: 100%; }
+  .lj-cover img { position: absolute; inset: 0; width: 100%; height: 80%; object-fit: cover; object-position: 50% 30%; }
+  .lj-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, #0c0a0a 82%); }
+  .lj-cover__t { position: absolute; z-index: 1; left: 8%; bottom: 9%; font: 400 clamp(2.8rem, 6vw, 4rem)/1 var(--font-display); color: var(--bone); text-shadow: 3px 3px 0 var(--red-deep); rotate: -3deg; }
+  .lj-price { font: 400 2.6rem/1 var(--font-display); color: #fff; margin: 18px 0; }
+  .lj-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lj-tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .lj-tickets li { display: flex; flex-direction: column; gap: 6px; padding: 24px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .lj-tickets li.hot { background: var(--red); border-color: var(--red); }
+  .lj-tier { font: 700 .78rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .hot .lj-tier { color: var(--bone); }
+  .lj-tickets h3 { font: 400 1.8rem/1 var(--font-display); text-transform: none; letter-spacing: .02em; margin: 6px 0 4px; }
+  .lj-tickets p { margin: 0; flex: 1; }
+  .lj-tprice { margin-top: 14px; padding-top: 14px; border-top: 2px dashed currentColor; font: 400 2rem/1 var(--font-display); }
+  .lj-contact { margin-top: 20px; }
+  @media (max-width: 860px) { .lj-book { grid-template-columns: 1fr; } .lj-cover { max-width: 260px; } }
+</style>

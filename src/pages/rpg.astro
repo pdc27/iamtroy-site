@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import { rpg } from '../data/site';
+---
+<Base title="RPG de mesa: as mesas e os sistemas da Troy"
+  description="Quando não estou montando deck, estou numa mesa de RPG. Os sistemas que eu jogo, as minhas campanhas e o jogo que nasceu delas.">
+  <header class="page-hero">
+    <div class="wrap rp-hero">
+      <div>
+        <Breadcrumbs items={[{ name: 'Jogos & RPG' }, { name: 'RPG de mesa' }]} />
+        <span class="kicker">Rolando dados</span>
+        <h1>RPG de mesa</h1>
+        <p class="lead">Quando não estou montando deck, estou numa mesa de RPG. Terror, investigação e história real misturada com sobrenatural é o meu tipo de campanha.</p>
+      </div>
+      <img class="rp-d20" src="/img/d20.webp" alt="Dado d20 vermelho" width="700" height="929" />
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Na minha estante</span>
+          <h2 class="h2">Sistemas que eu jogo</h2>
+          <p>Os RPGs que aparecem no meu conteúdo.</p>
+        </div>
+      </div>
+      <ul class="rp-systems">
+        {rpg.map((r) => (
+          <li><a href={r.url} target="_blank" rel="noopener sponsored"><span>{r.name}</span><Icon name="external" size={16} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--panel">
+    <div class="wrap rp-game">
+      <div>
+        <span class="kicker">Da mesa pra tela</span>
+        <h2 class="h2">Ordo Custodum</h2>
+        <p>Uma das minhas campanhas, inspirada no <em>Inferno</em> de Dante, está virando jogo de puzzle em pixel art.</p>
+      </div>
+      <a class="btn" href="/ordo-custodum">Conhecer o jogo <Icon name="arrow" /></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .rp-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .rp-d20 { border-radius: var(--radius); box-shadow: var(--shadow); max-width: 280px; justify-self: center; rotate: -3deg; }
+  .rp-systems { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+  .rp-systems a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: var(--radius); text-decoration: none; transition: border-color .15s, transform .15s; }
+  .rp-systems a:hover { border-color: var(--red-hot); transform: translateY(-2px); color: #fff; }
+  .rp-systems span { font: 400 1.9rem/1 var(--font-display); }
+  .rp-game { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+  .rp-game p { margin: 0; max-width: 60ch; }
+  @media (max-width: 860px) { .rp-hero { grid-template-columns: 1fr; } .rp-d20 { max-width: 200px; order: -1; } }
+</style>
