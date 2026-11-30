@@ -9,9 +9,16 @@ const pillars = [
   { t: 'A loucura mente pra você', d: 'Errar cobra um preço. Quanto mais a sanidade cai, mais a tela distorce e menos dá pra confiar no que você vê.' },
   { t: 'Os círculos de Dante', d: 'Cada círculo do inferno tem seus caídos, seus enigmas e seu guardião, em pixel art inspirada em arte medieval.' },
 ];
+const shots = [
+  { f: 'arco', c: 'O arco de chegada', alt: 'Tela do jogo: a guardiã chega ao Limbo diante de um arco de pedra iluminado por braseiros' },
+  { f: 'pitagoras', c: 'O pátio de Pitágoras', alt: 'Tela do jogo: pátio de pedra com Pitágoras e um portão cifrado' },
+  { f: 'saladino', c: 'A tenda de Saladino', alt: 'Tela do jogo: uma tenda no meio do prado com Saladino' },
+  { f: 'cesar', c: 'O Rubicão', alt: 'Tela do jogo: o rio vermelho do Rubicão diante de Júlio César' },
+];
 ---
 <Base title="Ordo Custodum: o jogo de puzzle da Troy"
-  description="Ordo Custodum é um jogo de investigação e puzzle em pixel art inspirado no Inferno de Dante, criado pela Troy. Em desenvolvimento para PC.">
+  description="Ordo Custodum é um jogo de investigação e puzzle em pixel art inspirado no Inferno de Dante, criado pela Troy. Em breve na Steam."
+  image="/img/ordo/keyart.png">
   <Fragment slot="head">
     <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
   </Fragment>
@@ -24,10 +31,16 @@ const pillars = [
       <h1 class="oc-title" data-text="Ordo Custodum">Ordo Custodum</h1>
       <p class="oc-type">O mundo vai acabar. Você tem 7 dias.<br />O que você faria?<span class="oc-cursor" aria-hidden="true">_</span></p>
       <div class="oc-status">
-        <span>Puzzle · Investigação</span><span>Pixel art</span><span>PC</span>
+        <span>Puzzle · Investigação</span><span>Pixel art</span><span class="oc-steam">Em breve na Steam</span>
       </div>
     </div>
   </header>
+
+  <section class="oc-key">
+    <div class="wrap">
+      <img src="/img/ordo/keyart.png" alt="Arte de Ordo Custodum: a guardiã diante do arco de chegada do Limbo, entre braseiros, com o título do jogo em pixel art" width="1280" height="720" />
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap oc-about">
@@ -56,11 +69,42 @@ const pillars = [
     </div>
   </section>
 
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Capítulo I · O Reino dos Esquecidos</span>
+          <h2 class="h2">Direto do jogo</h2>
+          <p>Telas do protótipo do primeiro capítulo, o Limbo: os prados, o castelo dos sete muros e o Rubicão.</p>
+        </div>
+      </div>
+      <ul class="oc-shots">
+        {shots.map((s) => (
+          <li><figure><img src={`/img/ordo/shot-${s.f}.png`} alt={s.alt} width="1280" height="720" loading="lazy" /><figcaption>{s.c}</figcaption></figure></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--panel">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Quem você encontra</span>
+          <h2 class="h2">O elenco do Limbo</h2>
+          <p>Você joga como guardiã ou guardião da Ordem e conversa com os sábios que Dante colocou no primeiro círculo.</p>
+        </div>
+      </div>
+      <img class="oc-cast" src="/img/ordo/elenco.png" alt="Sprites em pixel art: a guardiã, o guardião, Sócrates, Orfeu, Platão e César" width="1280" height="240" loading="lazy" />
+    </div>
+  </section>
+
   <section class="section section--red">
     <div class="wrap oc-cta">
       <div>
-        <h2 class="h2">Quer saber quando lançar?</h2>
-        <p>O diário de desenvolvimento sai no meu Instagram. Segue lá pra acompanhar cada círculo nascendo.</p>
+        <h2 class="h2">Vem aí na Steam</h2>
+        <p>O primeiro capítulo está em desenvolvimento. O diário de criação sai no meu Instagram: segue lá pra saber quando abrir a wishlist.</p>
       </div>
       <a class="btn btn--bone" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir @iamtroy_27</a>
     </div>
@@ -68,6 +112,13 @@ const pillars = [
 </Base>
 
 <style>
+  .oc-key { padding-top: clamp(28px, 4vw, 48px); }
+  .oc-key img, .oc-shots img, .oc-cast { image-rendering: pixelated; border-radius: 4px; border: 1px solid var(--line-strong); width: 100%; }
+  .oc-steam { border-color: var(--red-hot) !important; color: #fff; }
+  .oc-shots { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .oc-shots figure { margin: 0; }
+  .oc-shots figcaption { margin-top: 8px; font: 400 1.35rem/1 'VT323', monospace; color: var(--muted); }
+  @media (max-width: 700px) { .oc-shots { grid-template-columns: 1fr; } }
   .oc-hero { position: relative; overflow: hidden; padding: clamp(48px, 9vw, 120px) 0 clamp(56px, 9vw, 120px); border-bottom: 1px solid var(--line); background: radial-gradient(70% 90% at 50% 0%, rgb(110 12 12 / .55), transparent 70%), #080606; }
   .oc-scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .35) 0 2px, transparent 2px 4px); pointer-events: none; }
   .oc-hero__in { position: relative; }
