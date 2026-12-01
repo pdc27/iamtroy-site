@@ -13,7 +13,7 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
 }
-const { title, description = site.description, image = '/og-default.jpg', type = 'website', jsonLd, noindex = false } = Astro.props;
+const { title, description = site.description, image = '/og-troy.jpg', type = 'website', jsonLd, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/', site.domain).href;
 const ogImage = new URL(image, site.domain).href;
 const fullTitle = title.includes('Troy') ? title : `${title} | Troy`;
