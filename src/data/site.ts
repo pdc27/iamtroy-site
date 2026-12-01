@@ -15,6 +15,8 @@ export const site = {
     youtube: 'https://www.youtube.com/@iamtroy_27',
   },
   affiliateRef: 'FU9P9UZN',
+  // Google Analytics 4 (fluxo "Troy"). Eventos em src/components/Analytics.astro.
+  gaId: 'G-Q8HVGC75FM',
 };
 
 // ====== E-BOOK SETLIST ======
