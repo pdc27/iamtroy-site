@@ -65325,5 +65325,370 @@
   "cover": "https://cards.scryfall.io/art_crop/front/9/0/90ebb129-aa8d-4107-8e74-0b04525d76e0.jpg?1783915714",
   "created": "2026-11-23T15:56:57.790912+00:00",
   "updated": "2026-11-23T15:56:57.790912+00:00"
+ },
+ {
+  "name": "Omnath, Locus of Rage",
+  "category": "gruul",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/fb03ef62-542a-40e1-824f-c3272b1626b0?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "omnath-locus-of-rage",
+  "cards": [
+   {
+    "n": "Omnath, Locus of Rage",
+    "q": 1
+   },
+   {
+    "n": "Lotus Cobra",
+    "q": 1
+   },
+   {
+    "n": "Rampaging Baloths",
+    "q": 1
+   },
+   {
+    "n": "Avenger of Zendikar",
+    "q": 1
+   },
+   {
+    "n": "Scute Swarm",
+    "q": 1
+   },
+   {
+    "n": "Tunneling Geopede",
+    "q": 1
+   },
+   {
+    "n": "Akoum Hellhound",
+    "q": 1
+   },
+   {
+    "n": "Retreat to Kazandu",
+    "q": 1
+   },
+   {
+    "n": "Retreat to Valakut",
+    "q": 1
+   },
+   {
+    "n": "Valakut Exploration",
+    "q": 1
+   },
+   {
+    "n": "Zendikar's Roil",
+    "q": 1
+   },
+   {
+    "n": "Druid Class",
+    "q": 1
+   },
+   {
+    "n": "Tireless Provisioner",
+    "q": 1
+   },
+   {
+    "n": "Titania, Protector of Argoth",
+    "q": 1
+   },
+   {
+    "n": "Thrashing Brontodon",
+    "q": 1
+   },
+   {
+    "n": "Sylvan Awakening",
+    "q": 1
+   },
+   {
+    "n": "Exploration",
+    "q": 1
+   },
+   {
+    "n": "Oracle of Mul Daya",
+    "q": 1
+   },
+   {
+    "n": "Dryad of the Ilysian Grove",
+    "q": 1
+   },
+   {
+    "n": "Mina and Denn, Wildborn",
+    "q": 1
+   },
+   {
+    "n": "Ramunap Excavator",
+    "q": 1
+   },
+   {
+    "n": "World Shaper",
+    "q": 1
+   },
+   {
+    "n": "Splendid Reclamation",
+    "q": 1
+   },
+   {
+    "n": "Crop Rotation",
+    "q": 1
+   },
+   {
+    "n": "Springbloom Druid",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Rampant Growth",
+    "q": 1
+   },
+   {
+    "n": "Nature's Lore",
+    "q": 1
+   },
+   {
+    "n": "Three Visits",
+    "q": 1
+   },
+   {
+    "n": "Farseek",
+    "q": 1
+   },
+   {
+    "n": "Cultivate",
+    "q": 1
+   },
+   {
+    "n": "Kodama's Reach",
+    "q": 1
+   },
+   {
+    "n": "Harrow",
+    "q": 1
+   },
+   {
+    "n": "Skyshroud Claim",
+    "q": 1
+   },
+   {
+    "n": "Explosive Vegetation",
+    "q": 1
+   },
+   {
+    "n": "Sakura-Tribe Elder",
+    "q": 1
+   },
+   {
+    "n": "Wood Elves",
+    "q": 1
+   },
+   {
+    "n": "Elvish Mystic",
+    "q": 1
+   },
+   {
+    "n": "Llanowar Elves",
+    "q": 1
+   },
+   {
+    "n": "Burnished Hart",
+    "q": 1
+   },
+   {
+    "n": "Goblin Bombardment",
+    "q": 1
+   },
+   {
+    "n": "Evolutionary Leap",
+    "q": 1
+   },
+   {
+    "n": "Spawning Pit",
+    "q": 1
+   },
+   {
+    "n": "Harmonize",
+    "q": 1
+   },
+   {
+    "n": "Rishkar's Expertise",
+    "q": 1
+   },
+   {
+    "n": "Elemental Bond",
+    "q": 1
+   },
+   {
+    "n": "Return of the Wildspeaker",
+    "q": 1
+   },
+   {
+    "n": "Garruk's Uprising",
+    "q": 1
+   },
+   {
+    "n": "Greater Good",
+    "q": 1
+   },
+   {
+    "n": "Guardian Project",
+    "q": 1
+   },
+   {
+    "n": "Overrun",
+    "q": 1
+   },
+   {
+    "n": "Triumph of the Hordes",
+    "q": 1
+   },
+   {
+    "n": "End-Raze Forerunners",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Beast Within",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Vandalblast",
+    "q": 1
+   },
+   {
+    "n": "Abrade",
+    "q": 1
+   },
+   {
+    "n": "Nature's Claim",
+    "q": 1
+   },
+   {
+    "n": "Heroic Intervention",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Fabled Passage",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Rootbound Crag",
+    "q": 1
+   },
+   {
+    "n": "Game Trail",
+    "q": 1
+   },
+   {
+    "n": "Cinder Glade",
+    "q": 1
+   },
+   {
+    "n": "Sheltered Thicket",
+    "q": 1
+   },
+   {
+    "n": "Rugged Highlands",
+    "q": 1
+   },
+   {
+    "n": "Gruul Guildgate",
+    "q": 1
+   },
+   {
+    "n": "Timber Gorge",
+    "q": 1
+   },
+   {
+    "n": "Krosan Verge",
+    "q": 1
+   },
+   {
+    "n": "Ash Barrens",
+    "q": 1
+   },
+   {
+    "n": "Blighted Woodland",
+    "q": 1
+   },
+   {
+    "n": "Escape Tunnel",
+    "q": 1
+   },
+   {
+    "n": "Mosswort Bridge",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Forest",
+    "q": 12
+   },
+   {
+    "n": "Mountain",
+    "q": 7
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Omnath, Locus of Rage"
+  ],
+  "colors": [
+   "R",
+   "G"
+  ],
+  "curve": [
+   0,
+   8,
+   15,
+   20,
+   10,
+   4,
+   6
+  ],
+  "avgCmc": 3.19,
+  "bracket": 3,
+  "priceUsd": 115.99,
+  "cover": "https://cards.scryfall.io/art_crop/front/6/3/637c5910-f835-496e-b1b9-445bfb71da97.jpg?1783904537",
+  "created": "2026-11-23T14:18:27.027025+00:00",
+  "updated": "2026-11-23T14:18:27.027025+00:00"
  }
 ]
