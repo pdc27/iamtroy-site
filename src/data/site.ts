@@ -71,6 +71,7 @@ export const apps = [
 
 // ====== PARCERIAS ======
 export const partners = [
+  { name: 'Deal Cards', logo: '/img/parceiros/dealcards.webp', url: 'https://www.dealcards.com.br', note: '' },
   { name: 'MagicFinder', logo: '/img/parceiros/magicfinder.webp', url: 'https://www.magicfinder.app/i/FU9P9UZN?utm_source=influencer&utm_medium=affiliate&utm_campaign=fu9p9uzn', note: 'App pra montar e organizar decks. Todas as minhas listas estão lá.' },
   { name: 'NextDraw Card Games', logo: '/img/parceiros/nextdraw.webp', url: 'https://www.nextdraw.com.br', note: '' },
   { name: 'Storm Card Games', logo: '/img/parceiros/storm.webp', url: 'https://mypcards.com/StormCardGames/magic', note: '' },
