@@ -65690,5 +65690,321 @@
   "cover": "https://cards.scryfall.io/art_crop/front/6/3/637c5910-f835-496e-b1b9-445bfb71da97.jpg?1783904537",
   "created": "2026-11-23T14:18:27.027025+00:00",
   "updated": "2026-11-23T14:18:27.027025+00:00"
+ },
+ {
+  "name": "Tomik, Izzet Sparkmage (low budget)",
+  "category": "vermelho",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/29dba620-74a1-46ed-bebb-77c64748426e?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "tomik-izzet-sparkmage-low-budget",
+  "cards": [
+   {
+    "n": "Tomik, Izzet Sparkmage",
+    "q": 1
+   },
+   {
+    "n": "Thermo-Alchemist",
+    "q": 1
+   },
+   {
+    "n": "Spitfire Lagac",
+    "q": 1
+   },
+   {
+    "n": "Guttersnipe",
+    "q": 1
+   },
+   {
+    "n": "Firebrand Archer",
+    "q": 1
+   },
+   {
+    "n": "Kessig Flamebreather",
+    "q": 1
+   },
+   {
+    "n": "Young Pyromancer",
+    "q": 1
+   },
+   {
+    "n": "Electrostatic Field",
+    "q": 1
+   },
+   {
+    "n": "Coruscation Mage",
+    "q": 1
+   },
+   {
+    "n": "Reckless Fireweaver",
+    "q": 1
+   },
+   {
+    "n": "Molten Gatekeeper",
+    "q": 1
+   },
+   {
+    "n": "Goblin Chainwhirler",
+    "q": 1
+   },
+   {
+    "n": "Siege-Gang Commander",
+    "q": 1
+   },
+   {
+    "n": "Fanatic of Mogis",
+    "q": 1
+   },
+   {
+    "n": "Witty Roastmaster",
+    "q": 1
+   },
+   {
+    "n": "Spear Spewer",
+    "q": 1
+   },
+   {
+    "n": "Firespitter Whelp",
+    "q": 1
+   },
+   {
+    "n": "Erebor Flamesmith",
+    "q": 1
+   },
+   {
+    "n": "Tectonic Giant",
+    "q": 1
+   },
+   {
+    "n": "Shocking Sharpshooter",
+    "q": 1
+   },
+   {
+    "n": "Kindlespark Duo",
+    "q": 1
+   },
+   {
+    "n": "Thundering Raiju",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Fire Diamond",
+    "q": 1
+   },
+   {
+    "n": "Staff of Nin",
+    "q": 1
+   },
+   {
+    "n": "Viridian Longbow",
+    "q": 1
+   },
+   {
+    "n": "Triskelion",
+    "q": 1
+   },
+   {
+    "n": "Unstable Amulet",
+    "q": 1
+   },
+   {
+    "n": "Experimental Synthesizer",
+    "q": 1
+   },
+   {
+    "n": "Fiery Inscription",
+    "q": 1
+   },
+   {
+    "n": "Outpost Siege",
+    "q": 1
+   },
+   {
+    "n": "Roiling Vortex",
+    "q": 1
+   },
+   {
+    "n": "Raid Bombardment",
+    "q": 1
+   },
+   {
+    "n": "Shadow of the Goblin",
+    "q": 1
+   },
+   {
+    "n": "Ghirapur Aether Grid",
+    "q": 1
+   },
+   {
+    "n": "Shock",
+    "q": 1
+   },
+   {
+    "n": "Burst Lightning",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Fiery Confluence",
+    "q": 1
+   },
+   {
+    "n": "Electrickery",
+    "q": 1
+   },
+   {
+    "n": "Fire Magic",
+    "q": 1
+   },
+   {
+    "n": "Blazing Volley",
+    "q": 1
+   },
+   {
+    "n": "End the Festivities",
+    "q": 1
+   },
+   {
+    "n": "Lava Dart",
+    "q": 1
+   },
+   {
+    "n": "Galvanic Blast",
+    "q": 1
+   },
+   {
+    "n": "Grapeshot",
+    "q": 1
+   },
+   {
+    "n": "Faithless Looting",
+    "q": 1
+   },
+   {
+    "n": "Tormenting Voice",
+    "q": 1
+   },
+   {
+    "n": "Thrill of Possibility",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Unexpected Windfall",
+    "q": 1
+   },
+   {
+    "n": "Light Up the Stage",
+    "q": 1
+   },
+   {
+    "n": "Reckless Impulse",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Abrade",
+    "q": 1
+   },
+   {
+    "n": "Smash to Dust",
+    "q": 1
+   },
+   {
+    "n": "Cast into the Fire",
+    "q": 1
+   },
+   {
+    "n": "Storm-Kiln Artist",
+    "q": 1
+   },
+   {
+    "n": "Goblin Bombardment",
+    "q": 1
+   },
+   {
+    "n": "Play with Fire",
+    "q": 1
+   },
+   {
+    "n": "Jaya's Greeting",
+    "q": 1
+   },
+   {
+    "n": "Hellrider",
+    "q": 1
+   },
+   {
+    "n": "Vandalblast",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Ash Barrens",
+    "q": 1
+   },
+   {
+    "n": "Mountain",
+    "q": 30
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Tomik, Izzet Sparkmage"
+  ],
+  "colors": [
+   "R"
+  ],
+  "curve": [
+   0,
+   16,
+   25,
+   11,
+   10,
+   1,
+   2
+  ],
+  "avgCmc": 2.4,
+  "bracket": 2,
+  "priceUsd": 36.3,
+  "cover": "https://cards.scryfall.io/art_crop/front/5/c/5c5afd5f-6f37-4c3e-83f0-68fdcea98810.jpg?1789729773",
+  "created": "2026-12-02T14:17:37.972238+00:00",
+  "updated": "2026-12-02T14:17:37.972238+00:00"
  }
 ]
