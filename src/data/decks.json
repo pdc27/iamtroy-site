@@ -66006,5 +66006,379 @@
   "cover": "https://cards.scryfall.io/art_crop/front/5/c/5c5afd5f-6f37-4c3e-83f0-68fdcea98810.jpg?1789729773",
   "created": "2026-12-02T14:17:37.972238+00:00",
   "updated": "2026-12-02T14:17:37.972238+00:00"
+ },
+ {
+  "name": "Zedruu the Greathearted (low budget)",
+  "category": "jeskai",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/f664840b-969d-4fd8-a79a-43836b16eecc?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "zedruu-the-greathearted-low-budget",
+  "cards": [
+   {
+    "n": "Zedruu the Greathearted",
+    "q": 1
+   },
+   {
+    "n": "Drooling Ogre",
+    "q": 1
+   },
+   {
+    "n": "Contested Game Ball",
+    "q": 1
+   },
+   {
+    "n": "Daring Thief",
+    "q": 1
+   },
+   {
+    "n": "Coveted Falcon",
+    "q": 1
+   },
+   {
+    "n": "Conjured Currency",
+    "q": 1
+   },
+   {
+    "n": "Bazaar Trader",
+    "q": 1
+   },
+   {
+    "n": "Akroan Horse",
+    "q": 1
+   },
+   {
+    "n": "Harmless Offering",
+    "q": 1
+   },
+   {
+    "n": "Jinxed Idol",
+    "q": 1
+   },
+   {
+    "n": "Humble Defector",
+    "q": 1
+   },
+   {
+    "n": "Puca's Mischief",
+    "q": 1
+   },
+   {
+    "n": "Shifting Loyalties",
+    "q": 1
+   },
+   {
+    "n": "Switcheroo",
+    "q": 1
+   },
+   {
+    "n": "Juxtapose",
+    "q": 1
+   },
+   {
+    "n": "Avarice Amulet",
+    "q": 1
+   },
+   {
+    "n": "Perplexing Chimera",
+    "q": 1
+   },
+   {
+    "n": "Fractured Loyalty",
+    "q": 1
+   },
+   {
+    "n": "Role Reversal",
+    "q": 1
+   },
+   {
+    "n": "Volatile Stormdrake",
+    "q": 1
+   },
+   {
+    "n": "Spawnbroker",
+    "q": 1
+   },
+   {
+    "n": "Captivating Glance",
+    "q": 1
+   },
+   {
+    "n": "Sky Swallower",
+    "q": 1
+   },
+   {
+    "n": "Steel Golem",
+    "q": 1
+   },
+   {
+    "n": "Gauntlets of Chaos",
+    "q": 1
+   },
+   {
+    "n": "Avarice Totem",
+    "q": 1
+   },
+   {
+    "n": "Eyes Everywhere",
+    "q": 1
+   },
+   {
+    "n": "Risky Move",
+    "q": 1
+   },
+   {
+    "n": "Jinxed Choker",
+    "q": 1
+   },
+   {
+    "n": "Jinxed Ring",
+    "q": 1
+   },
+   {
+    "n": "Eye of Doom",
+    "q": 1
+   },
+   {
+    "n": "Rainbow Vale",
+    "q": 1
+   },
+   {
+    "n": "Contested War Zone",
+    "q": 1
+   },
+   {
+    "n": "Wrong Turn",
+    "q": 1
+   },
+   {
+    "n": "Visions of Duplicity",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Commander's Sphere",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Conviction",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Creativity",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Progress",
+    "q": 1
+   },
+   {
+    "n": "Azorius Signet",
+    "q": 1
+   },
+   {
+    "n": "Izzet Signet",
+    "q": 1
+   },
+   {
+    "n": "Boros Signet",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Propaganda",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Hour of Revelation",
+    "q": 1
+   },
+   {
+    "n": "Evacuation",
+    "q": 1
+   },
+   {
+    "n": "Aetherize",
+    "q": 1
+   },
+   {
+    "n": "Mana Leak",
+    "q": 1
+   },
+   {
+    "n": "Negate",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Kazuul, Tyrant of the Cliffs",
+    "q": 1
+   },
+   {
+    "n": "Windborn Muse",
+    "q": 1
+   },
+   {
+    "n": "Frantic Search",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Unexpected Windfall",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Path of Ancestry",
+    "q": 1
+   },
+   {
+    "n": "Mystic Monastery",
+    "q": 1
+   },
+   {
+    "n": "Thriving Isle",
+    "q": 1
+   },
+   {
+    "n": "Thriving Heath",
+    "q": 1
+   },
+   {
+    "n": "Thriving Bluff",
+    "q": 1
+   },
+   {
+    "n": "Azorius Guildgate",
+    "q": 1
+   },
+   {
+    "n": "Izzet Guildgate",
+    "q": 1
+   },
+   {
+    "n": "Boros Guildgate",
+    "q": 1
+   },
+   {
+    "n": "Swiftwater Cliffs",
+    "q": 1
+   },
+   {
+    "n": "Wind-Scarred Crag",
+    "q": 1
+   },
+   {
+    "n": "Tranquil Cove",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Island",
+    "q": 8
+   },
+   {
+    "n": "Plains",
+    "q": 5
+   },
+   {
+    "n": "Mountain",
+    "q": 5
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Zedruu the Greathearted"
+  ],
+  "colors": [
+   "W",
+   "U",
+   "R"
+  ],
+  "curve": [
+   0,
+   7,
+   20,
+   16,
+   10,
+   6,
+   5
+  ],
+  "avgCmc": 3.09,
+  "bracket": 2,
+  "priceUsd": 49.17,
+  "cover": "https://cards.scryfall.io/art_crop/front/e/9/e9ea2a6b-5aaf-4178-b945-f409fe83c41a.jpg?1783937042",
+  "created": "2026-12-02T14:19:55.368047+00:00",
+  "updated": "2026-12-02T14:19:55.368047+00:00"
  }
 ]
