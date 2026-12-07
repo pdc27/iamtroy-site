@@ -66380,5 +66380,321 @@
   "cover": "https://cards.scryfall.io/art_crop/front/e/9/e9ea2a6b-5aaf-4178-b945-f409fe83c41a.jpg?1783937042",
   "created": "2026-12-02T14:19:55.368047+00:00",
   "updated": "2026-12-02T14:19:55.368047+00:00"
+ },
+ {
+  "name": "Patron of the Nezumi",
+  "category": "preto",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/91aa877b-7f10-485d-a2ee-53b47bc80e57?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "patron-of-the-nezumi",
+  "cards": [
+   {
+    "n": "Patron of the Nezumi",
+    "q": 1
+   },
+   {
+    "n": "Accursed Marauder",
+    "q": 1
+   },
+   {
+    "n": "Blood Artist",
+    "q": 1
+   },
+   {
+    "n": "Butcher of Malakir",
+    "q": 1
+   },
+   {
+    "n": "Chittering Rats",
+    "q": 1
+   },
+   {
+    "n": "Crypt Rats",
+    "q": 1
+   },
+   {
+    "n": "Erebos, God of the Dead",
+    "q": 1
+   },
+   {
+    "n": "Falkenrath Noble",
+    "q": 1
+   },
+   {
+    "n": "Fate Unraveler",
+    "q": 1
+   },
+   {
+    "n": "Fleshbag Marauder",
+    "q": 1
+   },
+   {
+    "n": "Graveborn Muse",
+    "q": 1
+   },
+   {
+    "n": "Gray Merchant of Asphodel",
+    "q": 1
+   },
+   {
+    "n": "Harvester of Souls",
+    "q": 1
+   },
+   {
+    "n": "Massacre Girl",
+    "q": 1
+   },
+   {
+    "n": "Massacre Wurm",
+    "q": 1
+   },
+   {
+    "n": "Merciless Executioner",
+    "q": 1
+   },
+   {
+    "n": "Midnight Reaper",
+    "q": 1
+   },
+   {
+    "n": "Morbid Opportunist",
+    "q": 1
+   },
+   {
+    "n": "Pitiless Plunderer",
+    "q": 1
+   },
+   {
+    "n": "Plaguecrafter",
+    "q": 1
+   },
+   {
+    "n": "Royal Assassin",
+    "q": 1
+   },
+   {
+    "n": "Syr Konrad, the Grim",
+    "q": 1
+   },
+   {
+    "n": "Vampire Nighthawk",
+    "q": 1
+   },
+   {
+    "n": "Vindictive Vampire",
+    "q": 1
+   },
+   {
+    "n": "Viscera Seer",
+    "q": 1
+   },
+   {
+    "n": "Dictate of Erebos",
+    "q": 1
+   },
+   {
+    "n": "Feed the Swarm",
+    "q": 1
+   },
+   {
+    "n": "Go for the Throat",
+    "q": 1
+   },
+   {
+    "n": "Hero's Downfall",
+    "q": 1
+   },
+   {
+    "n": "Infernal Grasp",
+    "q": 1
+   },
+   {
+    "n": "Murder",
+    "q": 1
+   },
+   {
+    "n": "Animate Dead",
+    "q": 1
+   },
+   {
+    "n": "Black Sun's Zenith",
+    "q": 1
+   },
+   {
+    "n": "Crux of Fate",
+    "q": 1
+   },
+   {
+    "n": "Deadly Tempest",
+    "q": 1
+   },
+   {
+    "n": "Diabolic Tutor",
+    "q": 1
+   },
+   {
+    "n": "Fell",
+    "q": 1
+   },
+   {
+    "n": "Final Act",
+    "q": 1
+   },
+   {
+    "n": "Languish",
+    "q": 1
+   },
+   {
+    "n": "Liliana's Triumph",
+    "q": 1
+   },
+   {
+    "n": "Myrkul's Edict",
+    "q": 1
+   },
+   {
+    "n": "Night's Whisper",
+    "q": 1
+   },
+   {
+    "n": "Peer into the Abyss",
+    "q": 1
+   },
+   {
+    "n": "Read the Bones",
+    "q": 1
+   },
+   {
+    "n": "Sign in Blood",
+    "q": 1
+   },
+   {
+    "n": "Toxic Deluge",
+    "q": 1
+   },
+   {
+    "n": "Unearth",
+    "q": 1
+   },
+   {
+    "n": "Bastion of Remembrance",
+    "q": 1
+   },
+   {
+    "n": "Grave Pact",
+    "q": 1
+   },
+   {
+    "n": "Pestilence",
+    "q": 1
+   },
+   {
+    "n": "Phyrexian Arena",
+    "q": 1
+   },
+   {
+    "n": "Revel in Riches",
+    "q": 1
+   },
+   {
+    "n": "Underworld Dreams",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Charcoal Diamond",
+    "q": 1
+   },
+   {
+    "n": "Commander's Sphere",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Skullclamp",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Thought Vessel",
+    "q": 1
+   },
+   {
+    "n": "Wayfarer's Bauble",
+    "q": 1
+   },
+   {
+    "n": "Bojuka Bog",
+    "q": 1
+   },
+   {
+    "n": "Cabal Coffers",
+    "q": 1
+   },
+   {
+    "n": "Castle Locthwain",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Reliquary Tower",
+    "q": 1
+   },
+   {
+    "n": "Urborg, Tomb of Yawgmoth",
+    "q": 1
+   },
+   {
+    "n": "Swamp",
+    "q": 30
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Patron of the Nezumi"
+  ],
+  "colors": [
+   "B"
+  ],
+  "curve": [
+   0,
+   5,
+   19,
+   17,
+   10,
+   6,
+   7
+  ],
+  "avgCmc": 3.27,
+  "bracket": 2,
+  "priceUsd": 226.21,
+  "cover": "https://cards.scryfall.io/art_crop/front/6/1/61740668-9f85-43ed-aaa0-33ce7101da6e.jpg?1783934754",
+  "created": "2026-12-07T11:23:46.67415+00:00",
+  "updated": "2026-12-07T11:23:46.67415+00:00"
  }
 ]
