@@ -66696,5 +66696,366 @@
   "cover": "https://cards.scryfall.io/art_crop/front/6/1/61740668-9f85-43ed-aaa0-33ce7101da6e.jpg?1783934754",
   "created": "2026-12-07T11:23:46.67415+00:00",
   "updated": "2026-12-07T11:23:46.67415+00:00"
+ },
+ {
+  "name": "Niv-Mizzet, Parun (low budget)",
+  "category": "izzet",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/7cb0845e-9b6d-4119-b672-317dd2a2dae0?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "niv-mizzet-parun-low-budget",
+  "cards": [
+   {
+    "n": "Niv-Mizzet, Parun",
+    "q": 1
+   },
+   {
+    "n": "Dualcaster Mage",
+    "q": 1
+   },
+   {
+    "n": "Twinflame",
+    "q": 1
+   },
+   {
+    "n": "Heat Shimmer",
+    "q": 1
+   },
+   {
+    "n": "Psychosis Crawler",
+    "q": 1
+   },
+   {
+    "n": "Niv-Mizzet, the Firemind",
+    "q": 1
+   },
+   {
+    "n": "Niv-Mizzet, Visionary",
+    "q": 1
+   },
+   {
+    "n": "Curiosity",
+    "q": 1
+   },
+   {
+    "n": "Ophidian Eye",
+    "q": 1
+   },
+   {
+    "n": "Tandem Lookout",
+    "q": 1
+   },
+   {
+    "n": "The Locust God",
+    "q": 1
+   },
+   {
+    "n": "Guttersnipe",
+    "q": 1
+   },
+   {
+    "n": "Young Pyromancer",
+    "q": 1
+   },
+   {
+    "n": "Talrand, Sky Summoner",
+    "q": 1
+   },
+   {
+    "n": "Murmuring Mystic",
+    "q": 1
+   },
+   {
+    "n": "Archmage Emeritus",
+    "q": 1
+   },
+   {
+    "n": "Third Path Iconoclast",
+    "q": 1
+   },
+   {
+    "n": "Storm-Kiln Artist",
+    "q": 1
+   },
+   {
+    "n": "Kessig Flamebreather",
+    "q": 1
+   },
+   {
+    "n": "Solve the Equation",
+    "q": 1
+   },
+   {
+    "n": "Merchant Scroll",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Opt",
+    "q": 1
+   },
+   {
+    "n": "Consider",
+    "q": 1
+   },
+   {
+    "n": "Gitaxian Probe",
+    "q": 1
+   },
+   {
+    "n": "Frantic Search",
+    "q": 1
+   },
+   {
+    "n": "Faithless Looting",
+    "q": 1
+   },
+   {
+    "n": "Thrill of Possibility",
+    "q": 1
+   },
+   {
+    "n": "Tormenting Voice",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Expressive Iteration",
+    "q": 1
+   },
+   {
+    "n": "Chart a Course",
+    "q": 1
+   },
+   {
+    "n": "Fact or Fiction",
+    "q": 1
+   },
+   {
+    "n": "Windfall",
+    "q": 1
+   },
+   {
+    "n": "Reforge the Soul",
+    "q": 1
+   },
+   {
+    "n": "Treasure Cruise",
+    "q": 1
+   },
+   {
+    "n": "Dig Through Time",
+    "q": 1
+   },
+   {
+    "n": "Counterspell",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Negate",
+    "q": 1
+   },
+   {
+    "n": "Swan Song",
+    "q": 1
+   },
+   {
+    "n": "Saw It Coming",
+    "q": 1
+   },
+   {
+    "n": "Dive Down",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Abrade",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Pongify",
+    "q": 1
+   },
+   {
+    "n": "Rapid Hybridization",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Comet Storm",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Izzet Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Creativity",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Commander's Sphere",
+    "q": 1
+   },
+   {
+    "n": "Thought Vessel",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Reliquary Tower",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Sulfur Falls",
+    "q": 1
+   },
+   {
+    "n": "Spirebluff Canal",
+    "q": 1
+   },
+   {
+    "n": "Shivan Reef",
+    "q": 1
+   },
+   {
+    "n": "Izzet Boilerworks",
+    "q": 1
+   },
+   {
+    "n": "Izzet Guildgate",
+    "q": 1
+   },
+   {
+    "n": "Swiftwater Cliffs",
+    "q": 1
+   },
+   {
+    "n": "Frostboil Snarl",
+    "q": 1
+   },
+   {
+    "n": "Fiery Islet",
+    "q": 1
+   },
+   {
+    "n": "Riverglide Pathway // Lavaglide Pathway",
+    "q": 1
+   },
+   {
+    "n": "Temple of Epiphany",
+    "q": 1
+   },
+   {
+    "n": "Prismari Campus",
+    "q": 1
+   },
+   {
+    "n": "Path of Ancestry",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Island",
+    "q": 11
+   },
+   {
+    "n": "Mountain",
+    "q": 9
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Niv-Mizzet, Parun"
+  ],
+  "colors": [
+   "U",
+   "R"
+  ],
+  "curve": [
+   0,
+   14,
+   22,
+   11,
+   6,
+   2,
+   7
+  ],
+  "avgCmc": 2.81,
+  "bracket": 2,
+  "priceUsd": 122.71,
+  "cover": "https://cards.scryfall.io/art_crop/front/8/6/86c5c337-d25f-4c3e-9762-09ed0c2d36d7.jpg?1783911897",
+  "created": "2026-12-08T00:34:23.972295+00:00",
+  "updated": "2026-12-08T00:34:23.972295+00:00"
  }
 ]
