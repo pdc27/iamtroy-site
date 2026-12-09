@@ -67057,5 +67057,345 @@
   "cover": "https://cards.scryfall.io/art_crop/front/8/6/86c5c337-d25f-4c3e-9762-09ed0c2d36d7.jpg?1783911897",
   "created": "2026-12-08T00:34:23.972295+00:00",
   "updated": "2026-12-08T00:34:23.972295+00:00"
+ },
+ {
+  "name": "Mondrak, Glory Dominus",
+  "category": "branco",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/17144a15-f958-42a8-8090-5891f4a7b704?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "mondrak-glory-dominus",
+  "cards": [
+   {
+    "n": "Mondrak, Glory Dominus",
+    "q": 1
+   },
+   {
+    "n": "Esper Sentinel",
+    "q": 1
+   },
+   {
+    "n": "Delney, Streetwise Lookout",
+    "q": 1
+   },
+   {
+    "n": "Ocelot Pride",
+    "q": 1
+   },
+   {
+    "n": "Mentor of the Meek",
+    "q": 1
+   },
+   {
+    "n": "Welcoming Vampire",
+    "q": 1
+   },
+   {
+    "n": "Adeline, Resplendent Cathar",
+    "q": 1
+   },
+   {
+    "n": "Hero of Bladehold",
+    "q": 1
+   },
+   {
+    "n": "Brimaz, King of Oreskos",
+    "q": 1
+   },
+   {
+    "n": "Ojer Taq, Deepest Foundation // Temple of Civilization",
+    "q": 1
+   },
+   {
+    "n": "Monastery Mentor",
+    "q": 1
+   },
+   {
+    "n": "Archivist of Oghma",
+    "q": 1
+   },
+   {
+    "n": "Ranger-Captain of Eos",
+    "q": 1
+   },
+   {
+    "n": "Mangara, the Diplomat",
+    "q": 1
+   },
+   {
+    "n": "Knight of the White Orchid",
+    "q": 1
+   },
+   {
+    "n": "Myrel, Shield of Argive",
+    "q": 1
+   },
+   {
+    "n": "Moonshaker Cavalry",
+    "q": 1
+   },
+   {
+    "n": "Battle Angels of Tyr",
+    "q": 1
+   },
+   {
+    "n": "Mite Overseer",
+    "q": 1
+   },
+   {
+    "n": "Rumor Gatherer",
+    "q": 1
+   },
+   {
+    "n": "Heliod, Sun-Crowned",
+    "q": 1
+   },
+   {
+    "n": "Walking Ballista",
+    "q": 1
+   },
+   {
+    "n": "Mirror Entity",
+    "q": 1
+   },
+   {
+    "n": "Darien, King of Kjeldor",
+    "q": 1
+   },
+   {
+    "n": "Tithe Taker",
+    "q": 1
+   },
+   {
+    "n": "Enduring Innocence",
+    "q": 1
+   },
+   {
+    "n": "Grand Abolisher",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Mana Vault",
+    "q": 1
+   },
+   {
+    "n": "Mox Diamond",
+    "q": 1
+   },
+   {
+    "n": "Chrome Mox",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Phyrexian Altar",
+    "q": 1
+   },
+   {
+    "n": "Ashnod's Altar",
+    "q": 1
+   },
+   {
+    "n": "Skullclamp",
+    "q": 1
+   },
+   {
+    "n": "Archaeomancer's Map",
+    "q": 1
+   },
+   {
+    "n": "Sensei's Divining Top",
+    "q": 1
+   },
+   {
+    "n": "Smothering Tithe",
+    "q": 1
+   },
+   {
+    "n": "Anointed Procession",
+    "q": 1
+   },
+   {
+    "n": "Divine Visitation",
+    "q": 1
+   },
+   {
+    "n": "Intangible Virtue",
+    "q": 1
+   },
+   {
+    "n": "Cathars' Crusade",
+    "q": 1
+   },
+   {
+    "n": "Land Tax",
+    "q": 1
+   },
+   {
+    "n": "Rabble Rousing",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Enlightened Tutor",
+    "q": 1
+   },
+   {
+    "n": "Teferi's Protection",
+    "q": 1
+   },
+   {
+    "n": "Flawless Maneuver",
+    "q": 1
+   },
+   {
+    "n": "Akroma's Will",
+    "q": 1
+   },
+   {
+    "n": "Secure the Wastes",
+    "q": 1
+   },
+   {
+    "n": "Finale of Glory",
+    "q": 1
+   },
+   {
+    "n": "Martial Coup",
+    "q": 1
+   },
+   {
+    "n": "White Sun's Twilight",
+    "q": 1
+   },
+   {
+    "n": "Hour of Reckoning",
+    "q": 1
+   },
+   {
+    "n": "Austere Command",
+    "q": 1
+   },
+   {
+    "n": "Increasing Devotion",
+    "q": 1
+   },
+   {
+    "n": "Emeria's Call // Emeria, Shattered Skyclave",
+    "q": 1
+   },
+   {
+    "n": "Elspeth, Storm Slayer",
+    "q": 1
+   },
+   {
+    "n": "Elspeth, Sun's Champion",
+    "q": 1
+   },
+   {
+    "n": "Elspeth Tirel",
+    "q": 1
+   },
+   {
+    "n": "Elspeth Resplendent",
+    "q": 1
+   },
+   {
+    "n": "Gaea's Cradle",
+    "q": 1
+   },
+   {
+    "n": "Urza's Saga",
+    "q": 1
+   },
+   {
+    "n": "Ancient Tomb",
+    "q": 1
+   },
+   {
+    "n": "Castle Ardenvale",
+    "q": 1
+   },
+   {
+    "n": "Emeria, the Sky Ruin",
+    "q": 1
+   },
+   {
+    "n": "Kor Haven",
+    "q": 1
+   },
+   {
+    "n": "Eiganjo, Seat of the Empire",
+    "q": 1
+   },
+   {
+    "n": "War Room",
+    "q": 1
+   },
+   {
+    "n": "Mishra's Factory",
+    "q": 1
+   },
+   {
+    "n": "Strip Mine",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Plains",
+    "q": 24
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Mondrak, Glory Dominus"
+  ],
+  "colors": [
+   "W"
+  ],
+  "curve": [
+   3,
+   11,
+   11,
+   17,
+   9,
+   7,
+   5
+  ],
+  "avgCmc": 2.98,
+  "bracket": 4,
+  "priceUsd": 2942.29,
+  "cover": "https://cards.scryfall.io/art_crop/front/8/2/8296a455-21d5-498e-9029-2bdf0da855a8.jpg?1783918077",
+  "created": "2026-12-08T17:16:55.425028+00:00",
+  "updated": "2026-12-08T17:16:55.425028+00:00"
  }
 ]
