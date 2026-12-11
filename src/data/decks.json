@@ -67397,5 +67397,325 @@
   "cover": "https://cards.scryfall.io/art_crop/front/8/2/8296a455-21d5-498e-9029-2bdf0da855a8.jpg?1783918077",
   "created": "2026-12-08T17:16:55.425028+00:00",
   "updated": "2026-12-08T17:16:55.425028+00:00"
+ },
+ {
+  "name": "Ghalta the Unstoppable",
+  "category": "verde",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/8584b42d-597c-40c9-b3e0-32372c534472?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "ghalta-the-unstoppable",
+  "cards": [
+   {
+    "n": "Ghalta the Unstoppable",
+    "q": 1
+   },
+   {
+    "n": "Ancient Brontodon",
+    "q": 1
+   },
+   {
+    "n": "Annoyed Altisaur",
+    "q": 1
+   },
+   {
+    "n": "Carnage Tyrant",
+    "q": 1
+   },
+   {
+    "n": "Colossal Dreadmaw",
+    "q": 1
+   },
+   {
+    "n": "Defiant Greatmaw",
+    "q": 1
+   },
+   {
+    "n": "Earthshaker Dreadmaw",
+    "q": 1
+   },
+   {
+    "n": "Ghalta, Primal Hunger",
+    "q": 1
+   },
+   {
+    "n": "Gigantosaurus",
+    "q": 1
+   },
+   {
+    "n": "Hulking Raptor",
+    "q": 1
+   },
+   {
+    "n": "Ixalli's Lorekeeper",
+    "q": 1
+   },
+   {
+    "n": "Overgrown Armasaur",
+    "q": 1
+   },
+   {
+    "n": "Pugnacious Hammerskull",
+    "q": 1
+   },
+   {
+    "n": "Rampaging Brontodon",
+    "q": 1
+   },
+   {
+    "n": "Ranging Raptors",
+    "q": 1
+   },
+   {
+    "n": "Regal Imperiosaur",
+    "q": 1
+   },
+   {
+    "n": "Ripjaw Raptor",
+    "q": 1
+   },
+   {
+    "n": "Snapping Sailback",
+    "q": 1
+   },
+   {
+    "n": "Thrashing Brontodon",
+    "q": 1
+   },
+   {
+    "n": "Thundering Spineback",
+    "q": 1
+   },
+   {
+    "n": "Topiary Stomper",
+    "q": 1
+   },
+   {
+    "n": "Verdant Sun's Avatar",
+    "q": 1
+   },
+   {
+    "n": "Wayward Swordtooth",
+    "q": 1
+   },
+   {
+    "n": "Acidic Slime",
+    "q": 1
+   },
+   {
+    "n": "Elvish Mystic",
+    "q": 1
+   },
+   {
+    "n": "Elvish Visionary",
+    "q": 1
+   },
+   {
+    "n": "Eternal Witness",
+    "q": 1
+   },
+   {
+    "n": "Fyndhorn Elves",
+    "q": 1
+   },
+   {
+    "n": "Llanowar Elves",
+    "q": 1
+   },
+   {
+    "n": "Pathbreaker Ibex",
+    "q": 1
+   },
+   {
+    "n": "Wood Elves",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Burgeoning",
+    "q": 1
+   },
+   {
+    "n": "Cultivate",
+    "q": 1
+   },
+   {
+    "n": "Explosive Vegetation",
+    "q": 1
+   },
+   {
+    "n": "Grow from the Ashes",
+    "q": 1
+   },
+   {
+    "n": "Kodama's Reach",
+    "q": 1
+   },
+   {
+    "n": "Migration Path",
+    "q": 1
+   },
+   {
+    "n": "Nature's Lore",
+    "q": 1
+   },
+   {
+    "n": "Rampant Growth",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Three Visits",
+    "q": 1
+   },
+   {
+    "n": "Commune with Dinosaurs",
+    "q": 1
+   },
+   {
+    "n": "Elemental Bond",
+    "q": 1
+   },
+   {
+    "n": "Garruk's Uprising",
+    "q": 1
+   },
+   {
+    "n": "Greater Good",
+    "q": 1
+   },
+   {
+    "n": "Harmonize",
+    "q": 1
+   },
+   {
+    "n": "Hunter's Insight",
+    "q": 1
+   },
+   {
+    "n": "Return of the Wildspeaker",
+    "q": 1
+   },
+   {
+    "n": "Rishkar's Expertise",
+    "q": 1
+   },
+   {
+    "n": "Shamanic Revelation",
+    "q": 1
+   },
+   {
+    "n": "Beast Within",
+    "q": 1
+   },
+   {
+    "n": "Bite Down",
+    "q": 1
+   },
+   {
+    "n": "Kenrith's Transformation",
+    "q": 1
+   },
+   {
+    "n": "Krosan Grip",
+    "q": 1
+   },
+   {
+    "n": "Nature's Claim",
+    "q": 1
+   },
+   {
+    "n": "Ram Through",
+    "q": 1
+   },
+   {
+    "n": "Savage Stomp",
+    "q": 1
+   },
+   {
+    "n": "Heroic Intervention",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Snakeskin Veil",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Tamiyo's Safekeeping",
+    "q": 1
+   },
+   {
+    "n": "Worldly Tutor",
+    "q": 1
+   },
+   {
+    "n": "Overwhelming Stampede",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Unclaimed Territory",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Castle Garenbrig",
+    "q": 1
+   },
+   {
+    "n": "Yavimaya Hollow",
+    "q": 1
+   },
+   {
+    "n": "Forest",
+    "q": 29
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Ghalta the Unstoppable"
+  ],
+  "colors": [
+   "G"
+  ],
+  "curve": [
+   0,
+   11,
+   11,
+   18,
+   6,
+   7,
+   12
+  ],
+  "avgCmc": 3.58,
+  "bracket": 3,
+  "priceUsd": 226.58,
+  "cover": "https://cards.scryfall.io/art_crop/front/1/d/1d535b5f-c916-4f16-89a7-9477578826d2.jpg?1788878290",
+  "created": "2026-12-08T18:55:32.072943+00:00",
+  "updated": "2026-12-08T18:55:32.072943+00:00"
  }
 ]
