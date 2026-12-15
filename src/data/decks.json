@@ -67717,5 +67717,378 @@
   "cover": "https://cards.scryfall.io/art_crop/front/1/d/1d535b5f-c916-4f16-89a7-9477578826d2.jpg?1788878290",
   "created": "2026-12-08T18:55:32.072943+00:00",
   "updated": "2026-12-08T18:55:32.072943+00:00"
+ },
+ {
+  "name": "Jori En, Ruin Diver",
+  "category": "izzet",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/cb77d7ff-743c-4a65-8429-f238866d55e6?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "jori-en-ruin-diver",
+  "cards": [
+   {
+    "n": "Jori En, Ruin Diver",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Izzet Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Creativity",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Storm-Kiln Artist",
+    "q": 1
+   },
+   {
+    "n": "Birgi, God of Storytelling // Harnfel, Horn of Bounty",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Opt",
+    "q": 1
+   },
+   {
+    "n": "Consider",
+    "q": 1
+   },
+   {
+    "n": "Gitaxian Probe",
+    "q": 1
+   },
+   {
+    "n": "Frantic Search",
+    "q": 1
+   },
+   {
+    "n": "Faithless Looting",
+    "q": 1
+   },
+   {
+    "n": "Thrill of Possibility",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Unexpected Windfall",
+    "q": 1
+   },
+   {
+    "n": "Expressive Iteration",
+    "q": 1
+   },
+   {
+    "n": "Chart a Course",
+    "q": 1
+   },
+   {
+    "n": "Sleight of Hand",
+    "q": 1
+   },
+   {
+    "n": "Serum Visions",
+    "q": 1
+   },
+   {
+    "n": "Strike It Rich",
+    "q": 1
+   },
+   {
+    "n": "Guttersnipe",
+    "q": 1
+   },
+   {
+    "n": "Young Pyromancer",
+    "q": 1
+   },
+   {
+    "n": "Third Path Iconoclast",
+    "q": 1
+   },
+   {
+    "n": "Archmage Emeritus",
+    "q": 1
+   },
+   {
+    "n": "Veyran, Voice of Duality",
+    "q": 1
+   },
+   {
+    "n": "Talrand, Sky Summoner",
+    "q": 1
+   },
+   {
+    "n": "Kessig Flamebreather",
+    "q": 1
+   },
+   {
+    "n": "Firebrand Archer",
+    "q": 1
+   },
+   {
+    "n": "Dualcaster Mage",
+    "q": 1
+   },
+   {
+    "n": "Murmuring Mystic",
+    "q": 1
+   },
+   {
+    "n": "Electrostatic Field",
+    "q": 1
+   },
+   {
+    "n": "Saheeli, Sublime Artificer",
+    "q": 1
+   },
+   {
+    "n": "Twinflame",
+    "q": 1
+   },
+   {
+    "n": "Thousand-Year Storm",
+    "q": 1
+   },
+   {
+    "n": "Reverberate",
+    "q": 1
+   },
+   {
+    "n": "Increasing Vengeance",
+    "q": 1
+   },
+   {
+    "n": "Galvanic Iteration",
+    "q": 1
+   },
+   {
+    "n": "Aetherflux Reservoir",
+    "q": 1
+   },
+   {
+    "n": "Counterspell",
+    "q": 1
+   },
+   {
+    "n": "Swan Song",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Negate",
+    "q": 1
+   },
+   {
+    "n": "Fierce Guardianship",
+    "q": 1
+   },
+   {
+    "n": "Deflecting Swat",
+    "q": 1
+   },
+   {
+    "n": "Pyroblast",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Abrade",
+    "q": 1
+   },
+   {
+    "n": "Pongify",
+    "q": 1
+   },
+   {
+    "n": "Rapid Hybridization",
+    "q": 1
+   },
+   {
+    "n": "Cyclonic Rift",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Past in Flames",
+    "q": 1
+   },
+   {
+    "n": "Snapcaster Mage",
+    "q": 1
+   },
+   {
+    "n": "Mnemonic Wall",
+    "q": 1
+   },
+   {
+    "n": "Archaeomancer",
+    "q": 1
+   },
+   {
+    "n": "Ghostly Flicker",
+    "q": 1
+   },
+   {
+    "n": "Mystic Remora",
+    "q": 1
+   },
+   {
+    "n": "Treasure Cruise",
+    "q": 1
+   },
+   {
+    "n": "Fact or Fiction",
+    "q": 1
+   },
+   {
+    "n": "Brain Freeze",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Shivan Reef",
+    "q": 1
+   },
+   {
+    "n": "Sulfur Falls",
+    "q": 1
+   },
+   {
+    "n": "Spirebluff Canal",
+    "q": 1
+   },
+   {
+    "n": "Steam Vents",
+    "q": 1
+   },
+   {
+    "n": "Izzet Boilerworks",
+    "q": 1
+   },
+   {
+    "n": "Swiftwater Cliffs",
+    "q": 1
+   },
+   {
+    "n": "Frostboil Snarl",
+    "q": 1
+   },
+   {
+    "n": "Riverglide Pathway // Lavaglide Pathway",
+    "q": 1
+   },
+   {
+    "n": "Stormcarved Coast",
+    "q": 1
+   },
+   {
+    "n": "Temple of Epiphany",
+    "q": 1
+   },
+   {
+    "n": "Fiery Islet",
+    "q": 1
+   },
+   {
+    "n": "Training Center",
+    "q": 1
+   },
+   {
+    "n": "Reliquary Tower",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Island",
+    "q": 9
+   },
+   {
+    "n": "Mountain",
+    "q": 8
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Jori En, Ruin Diver"
+  ],
+  "colors": [
+   "U",
+   "R"
+  ],
+  "curve": [
+   0,
+   17,
+   24,
+   11,
+   10,
+   1,
+   3
+  ],
+  "avgCmc": 2.52,
+  "bracket": 3,
+  "priceUsd": 344.85,
+  "cover": "https://cards.scryfall.io/art_crop/front/4/0/40c020f2-5809-4aa6-a6f5-6030568058aa.jpg?1783936572",
+  "created": "2026-12-15T11:50:02.85978+00:00",
+  "updated": "2026-12-15T11:50:02.85978+00:00"
  }
 ]
