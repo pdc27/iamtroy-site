@@ -68090,5 +68090,387 @@
   "cover": "https://cards.scryfall.io/art_crop/front/4/0/40c020f2-5809-4aa6-a6f5-6030568058aa.jpg?1783936572",
   "created": "2026-12-15T11:50:02.85978+00:00",
   "updated": "2026-12-15T11:50:02.85978+00:00"
+ },
+ {
+  "name": "Ruhan of the Fomori",
+  "category": "jeskai",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/c34350db-a049-4f11-9754-298742b514cd?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "ruhan-of-the-fomori",
+  "cards": [
+   {
+    "n": "Ruhan of the Fomori",
+    "q": 1
+   },
+   {
+    "n": "Relentless Assault",
+    "q": 1
+   },
+   {
+    "n": "Seize the Day",
+    "q": 1
+   },
+   {
+    "n": "World at War",
+    "q": 1
+   },
+   {
+    "n": "Waves of Aggression",
+    "q": 1
+   },
+   {
+    "n": "Savage Beating",
+    "q": 1
+   },
+   {
+    "n": "Fury of the Horde",
+    "q": 1
+   },
+   {
+    "n": "Combat Celebrant",
+    "q": 1
+   },
+   {
+    "n": "Aurelia, the Warleader",
+    "q": 1
+   },
+   {
+    "n": "Hellkite Charger",
+    "q": 1
+   },
+   {
+    "n": "Port Razer",
+    "q": 1
+   },
+   {
+    "n": "Karlach, Fury of Avernus",
+    "q": 1
+   },
+   {
+    "n": "Moraug, Fury of Akoum",
+    "q": 1
+   },
+   {
+    "n": "Scourge of the Throne",
+    "q": 1
+   },
+   {
+    "n": "Embercleave",
+    "q": 1
+   },
+   {
+    "n": "Fireshrieker",
+    "q": 1
+   },
+   {
+    "n": "Duelist's Heritage",
+    "q": 1
+   },
+   {
+    "n": "Berserkers' Onslaught",
+    "q": 1
+   },
+   {
+    "n": "Sword of Fire and Ice",
+    "q": 1
+   },
+   {
+    "n": "Fiery Emancipation",
+    "q": 1
+   },
+   {
+    "n": "Loxodon Warhammer",
+    "q": 1
+   },
+   {
+    "n": "Akroma's Will",
+    "q": 1
+   },
+   {
+    "n": "Boros Charm",
+    "q": 1
+   },
+   {
+    "n": "Brion Stoutarm",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Whispersilk Cloak",
+    "q": 1
+   },
+   {
+    "n": "Shadowspear",
+    "q": 1
+   },
+   {
+    "n": "Mithril Coat",
+    "q": 1
+   },
+   {
+    "n": "Mother of Runes",
+    "q": 1
+   },
+   {
+    "n": "Giver of Runes",
+    "q": 1
+   },
+   {
+    "n": "Sigarda's Aid",
+    "q": 1
+   },
+   {
+    "n": "Disrupt Decorum",
+    "q": 1
+   },
+   {
+    "n": "Bloodthirsty Blade",
+    "q": 1
+   },
+   {
+    "n": "Vengeful Ancestor",
+    "q": 1
+   },
+   {
+    "n": "Chaos Wand",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Conviction",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Creativity",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Progress",
+    "q": 1
+   },
+   {
+    "n": "Boros Signet",
+    "q": 1
+   },
+   {
+    "n": "Izzet Signet",
+    "q": 1
+   },
+   {
+    "n": "Azorius Signet",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Bident of Thassa",
+    "q": 1
+   },
+   {
+    "n": "Coastal Piracy",
+    "q": 1
+   },
+   {
+    "n": "Reconnaissance Mission",
+    "q": 1
+   },
+   {
+    "n": "Mask of Memory",
+    "q": 1
+   },
+   {
+    "n": "Fact or Fiction",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Unexpectedly Absent",
+    "q": 1
+   },
+   {
+    "n": "Counterspell",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Swan Song",
+    "q": 1
+   },
+   {
+    "n": "Cyclonic Rift",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Path of Ancestry",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Sacred Foundry",
+    "q": 1
+   },
+   {
+    "n": "Steam Vents",
+    "q": 1
+   },
+   {
+    "n": "Hallowed Fountain",
+    "q": 1
+   },
+   {
+    "n": "Clifftop Retreat",
+    "q": 1
+   },
+   {
+    "n": "Sulfur Falls",
+    "q": 1
+   },
+   {
+    "n": "Glacial Fortress",
+    "q": 1
+   },
+   {
+    "n": "Inspiring Vantage",
+    "q": 1
+   },
+   {
+    "n": "Spirebluff Canal",
+    "q": 1
+   },
+   {
+    "n": "Seachrome Coast",
+    "q": 1
+   },
+   {
+    "n": "Battlefield Forge",
+    "q": 1
+   },
+   {
+    "n": "Shivan Reef",
+    "q": 1
+   },
+   {
+    "n": "Adarkar Wastes",
+    "q": 1
+   },
+   {
+    "n": "Mystic Monastery",
+    "q": 1
+   },
+   {
+    "n": "Raugrin Triome",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Mountain",
+    "q": 6
+   },
+   {
+    "n": "Plains",
+    "q": 5
+   },
+   {
+    "n": "Island",
+    "q": 4
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Ruhan of the Fomori"
+  ],
+  "colors": [
+   "W",
+   "U",
+   "R"
+  ],
+  "curve": [
+   0,
+   12,
+   18,
+   10,
+   11,
+   6,
+   7
+  ],
+  "avgCmc": 3.05,
+  "bracket": 3,
+  "priceUsd": 325.86,
+  "cover": "https://cards.scryfall.io/art_crop/front/7/f/7fa40fde-2c11-4dec-b788-01f8d90198df.jpg?1783941169",
+  "created": "2026-12-16T11:41:40.325771+00:00",
+  "updated": "2026-12-16T11:41:40.325771+00:00"
  }
 ]
