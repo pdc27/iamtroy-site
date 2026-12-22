@@ -68472,5 +68472,399 @@
   "cover": "https://cards.scryfall.io/art_crop/front/7/f/7fa40fde-2c11-4dec-b788-01f8d90198df.jpg?1783941169",
   "created": "2026-12-16T11:41:40.325771+00:00",
   "updated": "2026-12-16T11:41:40.325771+00:00"
+ },
+ {
+  "name": "Sek'Kuar, Deathkeeper",
+  "category": "jund",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/76815ed1-4f62-49d3-978f-b78619ca41eb?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "sekkuar-deathkeeper",
+  "cards": [
+   {
+    "n": "Sek'Kuar, Deathkeeper",
+    "q": 1
+   },
+   {
+    "n": "Nantuko Husk",
+    "q": 1
+   },
+   {
+    "n": "Viscera Seer",
+    "q": 1
+   },
+   {
+    "n": "Carrion Feeder",
+    "q": 1
+   },
+   {
+    "n": "Ashnod's Altar",
+    "q": 1
+   },
+   {
+    "n": "Phyrexian Altar",
+    "q": 1
+   },
+   {
+    "n": "Goblin Bombardment",
+    "q": 1
+   },
+   {
+    "n": "Altar of Dementia",
+    "q": 1
+   },
+   {
+    "n": "Yahenni, Undying Partisan",
+    "q": 1
+   },
+   {
+    "n": "Kitchen Finks",
+    "q": 1
+   },
+   {
+    "n": "Murderous Redcap",
+    "q": 1
+   },
+   {
+    "n": "Geralf's Messenger",
+    "q": 1
+   },
+   {
+    "n": "Young Wolf",
+    "q": 1
+   },
+   {
+    "n": "Strangleroot Geist",
+    "q": 1
+   },
+   {
+    "n": "Butcher Ghoul",
+    "q": 1
+   },
+   {
+    "n": "Bloodghast",
+    "q": 1
+   },
+   {
+    "n": "Gravecrawler",
+    "q": 1
+   },
+   {
+    "n": "Reassembling Skeleton",
+    "q": 1
+   },
+   {
+    "n": "Nether Traitor",
+    "q": 1
+   },
+   {
+    "n": "Vengevine",
+    "q": 1
+   },
+   {
+    "n": "Gutterbones",
+    "q": 1
+   },
+   {
+    "n": "Blood Artist",
+    "q": 1
+   },
+   {
+    "n": "Zulaport Cutthroat",
+    "q": 1
+   },
+   {
+    "n": "Mayhem Devil",
+    "q": 1
+   },
+   {
+    "n": "Pitiless Plunderer",
+    "q": 1
+   },
+   {
+    "n": "Midnight Reaper",
+    "q": 1
+   },
+   {
+    "n": "Grim Haruspex",
+    "q": 1
+   },
+   {
+    "n": "Morbid Opportunist",
+    "q": 1
+   },
+   {
+    "n": "Bastion of Remembrance",
+    "q": 1
+   },
+   {
+    "n": "Grave Pact",
+    "q": 1
+   },
+   {
+    "n": "Dictate of Erebos",
+    "q": 1
+   },
+   {
+    "n": "Fleshbag Marauder",
+    "q": 1
+   },
+   {
+    "n": "Plaguecrafter",
+    "q": 1
+   },
+   {
+    "n": "Woe Strider",
+    "q": 1
+   },
+   {
+    "n": "Siege-Gang Commander",
+    "q": 1
+   },
+   {
+    "n": "Sakura-Tribe Elder",
+    "q": 1
+   },
+   {
+    "n": "Eternal Witness",
+    "q": 1
+   },
+   {
+    "n": "Animate Dead",
+    "q": 1
+   },
+   {
+    "n": "Victimize",
+    "q": 1
+   },
+   {
+    "n": "Phyrexian Reclamation",
+    "q": 1
+   },
+   {
+    "n": "Living Death",
+    "q": 1
+   },
+   {
+    "n": "Unearth",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Indulgence",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Resilience",
+    "q": 1
+   },
+   {
+    "n": "Rakdos Signet",
+    "q": 1
+   },
+   {
+    "n": "Golgari Signet",
+    "q": 1
+   },
+   {
+    "n": "Cultivate",
+    "q": 1
+   },
+   {
+    "n": "Kodama's Reach",
+    "q": 1
+   },
+   {
+    "n": "Farseek",
+    "q": 1
+   },
+   {
+    "n": "Nature's Lore",
+    "q": 1
+   },
+   {
+    "n": "Skullclamp",
+    "q": 1
+   },
+   {
+    "n": "Night's Whisper",
+    "q": 1
+   },
+   {
+    "n": "Read the Bones",
+    "q": 1
+   },
+   {
+    "n": "Village Rites",
+    "q": 1
+   },
+   {
+    "n": "Deadly Dispute",
+    "q": 1
+   },
+   {
+    "n": "Terminate",
+    "q": 1
+   },
+   {
+    "n": "Assassin's Trophy",
+    "q": 1
+   },
+   {
+    "n": "Putrefy",
+    "q": 1
+   },
+   {
+    "n": "Bedevil",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Beast Within",
+    "q": 1
+   },
+   {
+    "n": "Infernal Grasp",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Path of Ancestry",
+    "q": 1
+   },
+   {
+    "n": "Jund Panorama",
+    "q": 1
+   },
+   {
+    "n": "Savage Lands",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Llanowar Wastes",
+    "q": 1
+   },
+   {
+    "n": "Sulfurous Springs",
+    "q": 1
+   },
+   {
+    "n": "Karplusan Forest",
+    "q": 1
+   },
+   {
+    "n": "Dragonskull Summit",
+    "q": 1
+   },
+   {
+    "n": "Woodland Cemetery",
+    "q": 1
+   },
+   {
+    "n": "Rootbound Crag",
+    "q": 1
+   },
+   {
+    "n": "Blood Crypt",
+    "q": 1
+   },
+   {
+    "n": "Overgrown Tomb",
+    "q": 1
+   },
+   {
+    "n": "Stomping Ground",
+    "q": 1
+   },
+   {
+    "n": "Twilight Mire",
+    "q": 1
+   },
+   {
+    "n": "Graven Cairns",
+    "q": 1
+   },
+   {
+    "n": "Fire-Lit Thicket",
+    "q": 1
+   },
+   {
+    "n": "Ziatora's Proving Ground",
+    "q": 1
+   },
+   {
+    "n": "High Market",
+    "q": 1
+   },
+   {
+    "n": "Swamp",
+    "q": 5
+   },
+   {
+    "n": "Mountain",
+    "q": 4
+   },
+   {
+    "n": "Forest",
+    "q": 4
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Sek'Kuar, Deathkeeper"
+  ],
+  "colors": [
+   "B",
+   "R",
+   "G"
+  ],
+  "curve": [
+   0,
+   10,
+   23,
+   23,
+   4,
+   4,
+   1
+  ],
+  "avgCmc": 2.62,
+  "bracket": 2,
+  "priceUsd": 232.93,
+  "cover": "https://cards.scryfall.io/art_crop/front/a/8/a873dbe5-d95a-4ecb-ac0a-8dc6c40f3576.jpg?1783915610",
+  "created": "2026-12-22T00:28:05.864385+00:00",
+  "updated": "2026-12-22T00:28:05.864385+00:00"
  }
 ]
