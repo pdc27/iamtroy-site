@@ -2,32 +2,55 @@
 import Base from '../layouts/Base.astro';
 import DeckCard from '../components/DeckCard.astro';
 import Icon from '../components/Icon.astro';
-import { site, twoHG } from '../data/site';
+import Pips from '../components/Pips.astro';
+import Playlist from '../components/Playlist.astro';
+import RecadoForm from '../components/RecadoForm.astro';
+import { site, twoHG, ebook, partners, playlist } from '../data/site';
 import { decks, latestDecks } from '../lib/data';
 
 const latest = latestDecks(8);
 const total = decks.length;
 const commanderCount = decks.filter((d) => d.format === 'commander').length;
 const pauperCount = decks.filter((d) => d.format === 'pauper').length;
+const newest = latest[0];
+const listening = playlist.listening || playlist.covers;
+const isListening = Boolean(playlist.listening);
 
 const jsonLd = [
   {
     '@context': 'https://schema.org', '@type': 'WebSite', name: 'I am Troy', url: site.domain, inLanguage: 'pt-BR',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${site.domain}/decks-commander?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
   },
   {
     '@context': 'https://schema.org', '@type': 'Person', name: 'Troy', url: site.domain,
     image: `${site.domain}/img/troy.webp`,
     jobTitle: 'Criadora de conteúdo de Magic: The Gathering e guitarrista',
     sameAs: Object.values(site.social), email: `mailto:${site.email}`,
-    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Pauper', 'Heavy metal', 'Guitarra', 'RPG de mesa'],
+    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Pauper', 'Heavy metal', 'Guitarra', 'RPG de mesa', 'Desenvolvimento de jogos'],
   },
+];
+
+const sheet = [
+  { k: 'Classe', v: 'Bardo metaleiro: guitarra no colo, deck na mesa' },
+  { k: 'Formato', v: 'Commander, com uma quedinha por Pauper' },
+  { k: 'Mesa', v: 'Mestra de RPG. Uma campanha minha virou jogo' },
+  { k: 'Side quests', v: 'Apps TABS, BandWay e 2HG, e o jogo Ordo Custodum' },
+  { k: 'Lema', v: site.tagline },
 ];
 ---
 <Base
   title="Troy: decks de Commander e Pauper, metal e RPG"
-  description={`Hey, I'm Troy! ${total} decks de Magic (Commander e Pauper) prontos pra copiar e montar, separados por cor. Riff pesado, RPG de mesa e cupons de desconto.`}
+  description={`Hey, I'm Troy! ${total} decks de Magic (Commander e Pauper) prontos pra copiar e montar, separados por cor. Riff pesado, RPG de mesa, e-book de deckbuilding e cupons de desconto.`}
   jsonLd={jsonLd}
 >
+  <Fragment slot="head">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
+  </Fragment>
+
   <!-- HERO -->
   <section class="hero">
     <div class="hero__bg" aria-hidden="true">
@@ -38,70 +61,170 @@ const jsonLd = [
         <span class="kicker">Magic · Metal · RPG</span>
         <h1 class="display">Hey, I’m Troy! <span aria-hidden="true">🤘</span></h1>
         <p class="hero__lead">
-          Bem-vindo ao meu caos particular. Sou guitarrista, metaleira e nerd assumida. Toda semana trago
-          <strong>decks de Commander novos</strong>, e no meio disso tem riff pesado, RPG de mesa e muita bagunça criativa.
+          Guitarrista, metaleira e nerd assumida. Toda semana eu monto <strong>um deck de Commander novo</strong>
+          e deixo a lista aqui, completa e pronta pra copiar.
         </p>
-        <p class="muted">Pega sua carta favorita, aumenta o volume e vem junto.</p>
-        <div class="hero__cta">
-          <a class="btn" href="/decks-commander">Ver os decks <Icon name="arrow" /></a>
-          <a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener me"><Icon name="instagram" /> Seguir no Instagram</a>
+
+        <form class="finder" action="/decks-commander" method="get" role="search">
+          <label class="finder__box">
+            <Icon name="search" />
+            <span class="sr-only">Buscar deck pelo comandante</span>
+            <input type="search" name="q" placeholder="Qual comandante você procura?" autocomplete="off" />
+          </label>
+          <button class="btn" type="submit">Achar deck</button>
+        </form>
+        <div class="finder__colors" aria-label="Ou escolha pela cor">
+          <span>ou pela cor:</span>
+          {['W', 'U', 'B', 'R', 'G'].map((c) => (
+            <a href={`/decks-commander?cores=${c}`} class="finder__pip"><Pips colors={[c]} size="1.35rem" /></a>
+          ))}
+          <a href="/decks-pauper" class="finder__pauper">Pauper</a>
         </div>
+
         <dl class="stats">
           <div><dt>Decks Commander</dt><dd>{commanderCount}</dd></div>
           <div><dt>Decks Pauper</dt><dd>{pauperCount}</dd></div>
-          <div><dt>Cupom</dt><dd>{site.coupon}</dd></div>
+          <div><dt>Cupom nas lojas</dt><dd>{site.coupon}</dd></div>
         </dl>
       </div>
       <figure class="hero__photo">
         <img src="/img/troy.webp" alt="Troy fazendo o sinal do metal e segurando uma carta de Magic" width="900" height="1259" fetchpriority="high" />
         <figcaption>{site.tagline}</figcaption>
+        {newest && (
+          <a class="hero__new" href={`/decks/${newest.slug}`}>
+            <span class="hero__new-k">Deck novo</span>
+            <span class="hero__new-t">{newest.name}</span>
+          </a>
+        )}
       </figure>
     </div>
   </section>
 
-  <!-- MUNDOS -->
-  <section class="section section--tight">
+  <!-- ÚLTIMOS DECKS -->
+  <section class="section section--tight latest">
     <div class="wrap">
       <div class="section-head">
         <div>
-          <span class="kicker">Escolha sua porta</span>
-          <h2 class="h2">Os mundos da Troy</h2>
+          <span class="kicker">Saiu do forno</span>
+          <h2 class="h2">Decks mais recentes</h2>
+          <p>As listas dos últimos vídeos. Abre, copia e leva pra mesa.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/decks-commander">Todos os {commanderCount} decks <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="deck-grid">
+        {latest.map((d, i) => <DeckCard deck={d} eager={i < 4} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAZER, TROY -->
+  <section class="section section--panel me">
+    <div class="wrap me__grid">
+      <figure class="me__art">
+        <img src="/img/troy-command-zone.webp" alt="Ilustração da Troy cercada de cartas de Magic, dados, guitarra e fogo" width="900" height="1338" loading="lazy" />
+      </figure>
+      <div class="me__copy">
+        <span class="kicker">Prazer, Troy</span>
+        <h2 class="h2">Eu monto deck como quem monta uma banda</h2>
+        <p class="me__lead">
+          Cada carta tem uma função, igual a cada instrumento: tem a base que segura o ritmo, o riff que
+          chama atenção e o solo que vira o jogo. É assim que eu penso Commander, e é isso que eu mostro nos vídeos.
+        </p>
+        <p class="muted">
+          Fora da mesa de Magic eu toco guitarra, mestro RPG e crio coisas: apps pra músicos e jogadores e um jogo
+          de puzzle em pixel art. Tudo com volume alto.
+        </p>
+
+        <dl class="sheet" aria-label="Ficha de personagem da Troy">
+          {sheet.map((r) => <div><dt>{r.k}</dt><dd>{r.v}</dd></div>)}
+        </dl>
+
+        <div class="me__social">
+          <a class="btn" href={site.social.instagram} target="_blank" rel="noopener me"><Icon name="instagram" /> Instagram</a>
+          <a class="btn btn--ghost" href={site.social.youtube} target="_blank" rel="noopener me"><Icon name="youtube" /> YouTube</a>
+          <a class="btn btn--ghost" href={site.social.tiktok} target="_blank" rel="noopener me"><Icon name="tiktok" /> TikTok</a>
         </div>
       </div>
-      <ul class="worlds">
-        <li><a class="world world--magic" href="/decks-commander">
-          <img src="/img/setlist/art-red.webp" alt="" width="900" height="863" loading="lazy" />
-          <span class="world__k">Magic</span><span class="world__t">Decks & deckbuilding</span>
-          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper, o app 2HG by Troy e o e-book Setlist.</span></a></li>
-        <li><a class="world world--music" href="/musica">
-          <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
-          <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
-          <span class="world__d">Riffs, a música autoral i am troy, TABS by Troy e BandWay.</span></a></li>
-        <li><a class="world world--games" href="/ordo-custodum">
-          <img src="/img/ordo/keyart.png" alt="" width="1280" height="720" loading="lazy" style="image-rendering: pixelated" />
-          <span class="world__k">Jogos & RPG</span><span class="world__t">Ordo Custodum</span>
-          <span class="world__d">Meu jogo de puzzle em pixel art, em breve na Steam, e as mesas de RPG.</span></a></li>
-        <li><a class="world world--shop" href="/loja">
-          <img src="/img/setlist/art-purple.webp" alt="" width="900" height="863" loading="lazy" />
-          <span class="world__k">Loja</span><span class="world__t">E-book & serviço</span>
-          <span class="world__d">Aprenda a montar deck ou deixe que eu monte com você.</span></a></li>
-      </ul>
     </div>
   </section>
 
-  <!-- DESTAQUE E-BOOK -->
-  <section class="section section--red">
-    <div class="wrap feat">
-      <div>
-        <span class="kicker kicker--bone">Novo · e-book</span>
-        <h2 class="h2">Setlist: monte seu deck de Commander como quem monta uma banda</h2>
-        <p>Guia ilustrado pra quem tá começando. Regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa.</p>
+  <!-- LOJA -->
+  <section class="section shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Da Troy pra sua mesa</span>
+          <h2 class="h2">Aprenda comigo ou deixe que eu monto</h2>
+          <p>Pra quem quer entender o porquê de cada carta, não só copiar a lista.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/loja">Ver a loja <Icon name="arrow" size={16} /></a>
       </div>
-      <a class="btn btn--bone" href="/setlist">Conhecer o e-book <Icon name="arrow" /></a>
+
+      <div class="shop__grid">
+        <article class="book">
+          <a class="book__cover" href="/setlist" aria-label="Ver o e-book Setlist">
+            <img src="/img/setlist/art-red.webp" alt="" width="900" height="863" loading="lazy" />
+            <span class="book__title">Setlist</span>
+            <span class="book__sub">Deckbuilding de Commander</span>
+          </a>
+          <div class="book__body">
+            <span class="book__tag">E-book</span>
+            <h3>Setlist: monte seu deck como quem monta uma banda</h3>
+            <ul class="ticks">
+              <li><Icon name="check" size={16} /> Regra do 8 e curva de mana sem mistério</li>
+              <li><Icon name="check" size={16} /> Brackets explicados</li>
+              <li><Icon name="check" size={16} /> Um deck real desmontado faixa por faixa</li>
+            </ul>
+            <div class="book__buy">
+              <span class="price">{ebook.price}</span>
+              {ebook.checkoutUrl
+                ? <a class="btn" href={ebook.checkoutUrl} rel="noopener" data-track="ebook_checkout">Quero o e-book <Icon name="arrow" /></a>
+                : <a class="btn" href="/setlist">Conhecer <Icon name="arrow" /></a>}
+            </div>
+            <a class="book__more" href="/setlist">Ver o que tem dentro</a>
+          </div>
+        </article>
+
+        <div class="tickets">
+          <p class="tickets__head"><span class="kicker">Serviço</span> Eu monto o seu deck</p>
+          <ul>
+            {ebook.services.map((s, i) => (
+              <li class={i === 1 ? 'hot' : ''}>
+                <span class="tickets__tier">Ingresso · {s.tier}</span>
+                <span class="tickets__name">{s.name}</span>
+                <span class="tickets__price">{s.price}</span>
+                <span class="tickets__text">{s.text}</span>
+              </li>
+            ))}
+          </ul>
+          <a class="btn btn--bone" href="/pedido">Pedir meu deck <Icon name="arrow" /></a>
+          <p class="tickets__note">Comprou o e-book? O valor dele vira desconto em qualquer pacote.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- APP 2HG -->
+  <!-- ORDO CUSTODUM -->
+  <section class="ordo">
+    <div class="ordo__scan" aria-hidden="true"></div>
+    <div class="wrap ordo__grid">
+      <a class="ordo__art" href="/ordo-custodum" aria-label="Conhecer o Ordo Custodum">
+        <img src="/img/ordo/keyart.png" alt="" width="1280" height="720" loading="lazy" />
+      </a>
+      <div class="ordo__copy">
+        <span class="kicker">Meu jogo · em desenvolvimento</span>
+        <h2 class="ordo__title">Ordo Custodum</h2>
+        <p class="ordo__type">O mundo vai acabar. Você tem 7 dias.<span aria-hidden="true">_</span></p>
+        <p class="muted">Puzzle e investigação em pixel art, inspirado no Inferno de Dante. Nasceu de uma campanha de RPG que eu mestro e vai sair na Steam.</p>
+        <div class="ordo__cta">
+          <a class="btn" href="/ordo-custodum">Conhecer o jogo <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="/ordo-custodum#lista">Avise-me no lançamento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2HG -->
   <section class="section section--tight section--panel">
     <div class="wrap hg">
       <img class="hg__logo" src={twoHG.icon} alt="" width="400" height="330" loading="lazy" />
@@ -115,42 +238,198 @@ const jsonLd = [
     </div>
   </section>
 
-  <!-- ÚLTIMOS DECKS -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Saiu do forno</span>
-          <h2 class="h2">Decks mais recentes</h2>
-          <p>As listas dos últimos vídeos, completas e prontas pra copiar.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="/decks-commander">Todos os decks <Icon name="arrow" size={16} /></a>
+  <!-- PLAYLIST + FALA COMIGO -->
+  <section class="section talk">
+    <div class="wrap talk__grid">
+      <div>
+        <span class="kicker">{isListening ? 'No meu fone agora' : 'Trilha sonora da Troy'}</span>
+        <h2 class="h2">{isListening ? 'O que eu tô ouvindo' : 'Meus riffs e covers'}</h2>
+        <p class="muted">{isListening
+          ? 'A playlist que toca enquanto eu monto deck. Dá o play e me conta qual banda faltou.'
+          : 'Guitarra, covers e a minha música autoral. Dá o play enquanto escolhe o próximo deck.'}</p>
+        <Playlist url={listening} title={isListening ? 'Playlist da Troy' : 'Música e Covers'} />
       </div>
-      <div class="deck-grid">
-        {latest.map((d, i) => <DeckCard deck={d} eager={i < 4} />)}
+      <div class="talk__form">
+        <span class="kicker">Sua vez</span>
+        <h2 class="h2">Qual comandante eu monto agora?</h2>
+        <p class="muted">Manda a sua sugestão. Eu leio tudo, e as melhores viram vídeo e lista aqui no site.</p>
+        <RecadoForm tipo="sugestao" submit="Mandar sugestão" done="Sugestão anotada!" doneHand="Fica de olho nos próximos vídeos 🤘" />
       </div>
     </div>
   </section>
 
-  <!-- CONTATO -->
+  <!-- MUNDOS -->
   <section class="section section--tight section--panel">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Escolha sua porta</span>
+          <h2 class="h2">Os mundos da Troy</h2>
+        </div>
+      </div>
+      <ul class="worlds">
+        <li><a class="world" href="/decks-commander">
+          <img src="/img/setlist/art-purple.webp" alt="" width="900" height="863" loading="lazy" />
+          <span class="world__k">Magic</span><span class="world__t">Decks & deckbuilding</span>
+          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper, o app 2HG e o e-book Setlist.</span></a></li>
+        <li><a class="world" href="/musica">
+          <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
+          <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
+          <span class="world__d">Riffs, a música autoral i am troy, TABS by Troy e BandWay.</span></a></li>
+        <li><a class="world" href="/rpg">
+          <img src="/img/d20.webp" alt="" width="700" height="929" loading="lazy" />
+          <span class="world__k">Jogos & RPG</span><span class="world__t">Mesa e pixel art</span>
+          <span class="world__d">As campanhas que eu mestro e o Ordo Custodum.</span></a></li>
+        <li><a class="world" href="/parcerias">
+          <img src="/img/setlist/art-forest.webp" alt="" width="900" height="863" loading="lazy" />
+          <span class="world__k">Parcerias</span><span class="world__t">Cupom {site.coupon}</span>
+          <span class="world__d">Lojas e marcas que eu uso de verdade, com desconto pra você.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Quem anda comigo</span>
+          <h2 class="h2">Lojas e marcas parceiras</h2>
+          <p>Use o cupom <button class="coupon" type="button" data-copy={site.coupon} title="Copiar cupom">{site.coupon} <Icon name="copy" size={15} /></button> e apoie o canal.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="/parcerias">Todas as parcerias <Icon name="arrow" size={16} /></a>
+      </div>
+      <ul class="logos">
+        {partners.map((p) => (
+          <li><a href={p.url} target="_blank" rel="noopener sponsored" title={p.name}><img src={p.logo} alt={p.name} width="400" height="400" loading="lazy" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="section section--tight section--red">
     <div class="wrap contact">
-      <h2 class="h2">Sua marca no meu command zone?</h2>
-      <a class="btn" href={`mailto:${site.email}`}><Icon name="mail" /> Falar com a Troy</a>
+      <div>
+        <span class="kicker kicker--bone">Pra marcas e lojas</span>
+        <h2 class="h2">Sua marca no meu command zone?</h2>
+      </div>
+      <a class="btn btn--bone" href={`mailto:${site.email}`}><Icon name="mail" /> Falar com a Troy</a>
     </div>
   </section>
 </Base>
 
 <style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 5vw, 72px); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 70% at 78% 40%, rgb(160 20 20 / .45), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(110 12 12 / .35), transparent 70%); }
+  .hero__bg { position: absolute; right: -6%; top: 50%; translate: 0 -50%; width: min(70vw, 900px); opacity: .06; filter: grayscale(1) brightness(2); pointer-events: none; }
+  .hero__bg img { width: 100%; }
+  .hero__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .hero h1 { margin: 18px 0 18px; }
+  .hero__lead { font-size: clamp(1.15rem, 1.7vw, 1.35rem); max-width: 50ch; }
+  .hero__lead strong { color: #fff; }
+
+  .finder { display: flex; gap: 10px; margin-top: 26px; max-width: 560px; }
+  .finder__box { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 16px; background: rgb(26 20 20 / .9); border: 1px solid var(--line-strong); border-radius: var(--radius); color: var(--muted); }
+  .finder__box:focus-within { border-color: var(--red-hot); box-shadow: 0 0 0 3px rgb(236 59 48 / .2); }
+  .finder__box input { flex: 1; min-width: 0; height: 52px; background: none; border: 0; outline: none; color: var(--text); font: inherit; font-size: 1.05rem; }
+  .finder .btn { min-height: 54px; }
+  .finder__colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font: 400 1.25rem/1 var(--font-hand); color: var(--muted); }
+  .finder__pip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, border-color .15s; }
+  .finder__pip:hover { transform: translateY(-2px); border-color: var(--red-hot); }
+  .finder__pauper { font: 700 .8rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; padding: 0 14px; height: 40px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); }
+  .finder__pauper:hover { border-color: var(--red-hot); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 30px 0 0; border-top: 1px solid var(--line); padding-top: 20px; }
+  .stats div { padding-right: clamp(20px, 3vw, 40px); margin-right: clamp(20px, 3vw, 40px); border-right: 1px solid var(--line); }
+  .stats div:last-child { border: 0; margin: 0; padding: 0; }
+  .stats dt { font: 700 .78rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+  .stats dd { margin: 8px 0 0; font: 400 2.1rem/1 var(--font-display); color: var(--bone); }
+
+  .hero__photo { margin: 0; position: relative; justify-self: center; max-width: 420px; rotate: 2deg; }
+  .hero__photo::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; background: var(--red); border-radius: var(--radius); z-index: -1; }
+  .hero__photo img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 900/1259; object-fit: cover; }
+  .hero__photo figcaption { position: absolute; left: -24px; bottom: 28px; rotate: -4deg; background: var(--bg); border: 1px solid var(--line-strong); padding: 10px 14px; font: 400 1.25rem/1.15 var(--font-hand); color: var(--bone); max-width: 80%; box-shadow: var(--shadow); }
+  .hero__new { position: absolute; right: -22px; top: 26px; rotate: 3deg; display: grid; gap: 4px; max-width: 220px; padding: 10px 14px; background: var(--bone); color: #140f0f; border-radius: 4px; text-decoration: none; box-shadow: var(--shadow); transition: rotate .2s, transform .2s; }
+  .hero__new:hover { color: #140f0f; rotate: 0deg; transform: scale(1.04); }
+  .hero__new-k { font: 700 .7rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--red); }
+  .hero__new-k::before { content: '● '; animation: blink 1.4s infinite; }
+  .hero__new-t { font: 700 1rem/1.2 var(--font-label); }
+  @keyframes blink { 50% { opacity: .2; } }
+
+  /* ---------- Prazer, Troy ---------- */
+  .me__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .me__art { margin: 0; position: relative; rotate: -2deg; }
+  .me__art img { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line-strong); }
+  .me__lead { font-size: clamp(1.1rem, 1.5vw, 1.25rem); color: var(--text); }
+  .sheet { margin: 26px 0; padding: 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); }
+  .sheet div { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 12px 18px; }
+  .sheet div + div { border-top: 1px dashed var(--line); }
+  .sheet dt { font: 400 1.3rem/1.1 var(--font-hand); color: var(--red-hot); }
+  .sheet dd { margin: 0; color: var(--text); }
+  .me__social { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Loja ---------- */
+  .shop__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(18px, 3vw, 32px); }
+  .book { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+  .book__cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; text-decoration: none; min-height: 320px; isolation: isolate; }
+  .book__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .4s; }
+  .book__cover::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 45%, rgb(12 10 10 / .9)); }
+  .book__cover:hover img { transform: scale(1.05); }
+  .book__title { font: 400 2.6rem/1 var(--font-display); color: var(--bone); }
+  .book__sub { font: 400 1.2rem/1 var(--font-hand); color: var(--red-hot); }
+  .book__body { padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 12px; }
+  .book__tag { font: 700 .75rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--red-hot); }
+  .book h3 { text-transform: none; letter-spacing: 0; font-size: 1.3rem; line-height: 1.2; margin: 0; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; color: var(--muted); }
+  .ticks li { display: flex; gap: 10px; align-items: baseline; }
+  .ticks :global(svg) { color: var(--red-hot); flex: none; translate: 0 2px; }
+  .book__buy { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; padding-top: 8px; }
+  .price { font: 400 2rem/1 var(--font-display); color: var(--bone); }
+  .book__more { font-size: .95rem; color: var(--muted); }
+
+  .tickets { padding: clamp(20px, 3vw, 28px); border-radius: var(--radius); background: linear-gradient(160deg, var(--red-deep), #2a0606); border: 1px solid #7a1a1a; display: flex; flex-direction: column; gap: 14px; }
+  .tickets__head { margin: 0; font: 400 1.9rem/1.1 var(--font-display); color: var(--bone); display: grid; gap: 6px; }
+  .tickets__head .kicker { color: var(--bone); font-size: 1.15rem; }
+  .tickets ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .tickets li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-radius: 4px; background: rgb(12 10 10 / .45); border: 1px dashed rgb(237 229 219 / .25); }
+  .tickets li.hot { border-style: solid; border-color: var(--bone); }
+  .tickets__tier { grid-column: 1 / -1; font: 700 .68rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: rgb(237 229 219 / .7); }
+  .tickets__name { font: 700 1.05rem/1.2 var(--font-label); color: #fff; }
+  .tickets__price { font: 400 1.25rem/1 var(--font-display); color: var(--bone); }
+  .tickets__text { grid-column: 1 / -1; font-size: .9rem; color: rgb(237 229 219 / .75); }
+  .tickets .btn { align-self: flex-start; }
+  .tickets__note { margin: 0; font-size: .85rem; color: rgb(237 229 219 / .7); }
+
+  /* ---------- Ordo ---------- */
+  .ordo { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 100px) 0; background: radial-gradient(60% 90% at 20% 50%, rgb(110 12 12 / .5), transparent 70%), #080606; border-block: 1px solid var(--line); }
+  .ordo__scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .35) 0 2px, transparent 2px 4px); pointer-events: none; }
+  .ordo__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .ordo__art { display: block; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 6px rgb(12 10 10), 0 0 60px -10px rgb(236 59 48 / .5); }
+  .ordo__art img { image-rendering: pixelated; width: 100%; transition: transform .5s; }
+  .ordo__art:hover img { transform: scale(1.03); }
+  .ordo__title { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 12px 0 8px; text-shadow: 3px 3px 0 var(--red-deep); }
+  .ordo__type { font: 400 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 'VT323', ui-monospace, monospace; color: var(--bone); }
+  .ordo__type span { color: var(--red-hot); animation: blink 1s infinite steps(1); }
+  .ordo__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+  /* ---------- 2HG ---------- */
   .hg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 48px); align-items: center; }
   .hg__logo { width: clamp(110px, 14vw, 170px); height: auto; }
   .hg__copy h2 { margin: 8px 0 6px; }
   .hg__tag { font: 700 1.05rem/1.3 var(--font-label); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px; }
   .hg__copy p.muted { margin: 0; max-width: 60ch; }
-  @media (max-width: 760px) { .hg { grid-template-columns: 1fr; justify-items: start; } }
 
+  /* ---------- Playlist + recado ---------- */
+  .talk__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .talk__form { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .talk h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+
+  /* ---------- Mundos ---------- */
   .worlds { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .world { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 340px; padding: 22px; border-radius: var(--radius); overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
+  .world { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 300px; padding: 22px; border-radius: var(--radius); overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid var(--line); transition: transform .2s, border-color .2s; }
   .world img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .4s; }
   .world::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(12 10 10 / .1) 20%, rgb(12 10 10 / .92) 75%); }
   .world:hover { transform: translateY(-4px); border-color: var(--red-hot); color: inherit; }
@@ -158,85 +437,59 @@ const jsonLd = [
   .world__k { font: 400 1.3rem/1 var(--font-hand); color: var(--red-hot); }
   .world__t { font: 400 1.9rem/1.05 var(--font-display); color: var(--bone); }
   .world__d { font-size: .95rem; color: var(--muted); }
-  .feat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .feat p { margin: 0; max-width: 60ch; }
-  .feat h2 { max-width: 22ch; }
-  @media (max-width: 1000px) { .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .worlds { grid-template-columns: 1fr; } .world { min-height: 240px; } }
-  .hero { position: relative; overflow: hidden; padding: clamp(36px, 6vw, 80px) 0 clamp(48px, 6vw, 80px); }
-  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
-  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 70% at 78% 40%, rgb(160 20 20 / .45), transparent 70%), radial-gradient(40% 50% at 0% 100%, rgb(110 12 12 / .35), transparent 70%); }
-  .hero__bg { position: absolute; right: -6%; top: 50%; translate: 0 -50%; width: min(70vw, 900px); opacity: .06; filter: grayscale(1) brightness(2); pointer-events: none; }
-  .hero__bg img { width: 100%; }
-  .hero__grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
-  .hero h1 { margin: 18px 0 20px; }
-  .hero__lead { font-size: clamp(1.15rem, 1.7vw, 1.35rem); max-width: 54ch; }
-  .hero__lead strong { color: #fff; }
-  .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
-  .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 0; border-top: 1px solid var(--line); padding-top: 22px; }
-  .stats div { padding-right: clamp(20px, 3vw, 40px); margin-right: clamp(20px, 3vw, 40px); border-right: 1px solid var(--line); }
-  .stats div:last-child { border: 0; margin: 0; padding: 0; }
-  .stats dt { font: 700 .78rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
-  .stats dd { margin: 8px 0 0; font: 400 2.1rem/1 var(--font-display); color: var(--bone); }
-  .hero__photo { margin: 0; position: relative; justify-self: center; max-width: 420px; rotate: 2deg; }
-  .hero__photo::before { content: ''; position: absolute; inset: 14px -14px -14px 14px; background: var(--red); border-radius: var(--radius); z-index: -1; }
-  .hero__photo img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 900/1259; object-fit: cover; }
-  .hero__photo figcaption { position: absolute; left: -24px; bottom: 28px; rotate: -4deg; background: var(--bg); border: 1px solid var(--line-strong); padding: 10px 14px; font: 400 1.25rem/1.15 var(--font-hand); color: var(--bone); max-width: 80%; box-shadow: var(--shadow); }
 
-  .color-group + .color-group { margin-top: 32px; }
-  .color-group h3 { font-size: 1rem; letter-spacing: .16em; color: var(--faint); margin-bottom: 12px; }
-  .color-group h3 a { text-decoration: none; }
-  .color-group h3 a:hover { color: var(--red-hot); }
-  .color-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); }
-  .color-tile { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: border-color .15s, background-color .15s, transform .15s; }
-  .color-tile:hover { border-color: var(--red-hot); background: var(--surface-2); color: #fff; transform: translateY(-2px); }
-  .color-tile__name { font: 700 1.1rem/1 var(--font-label); letter-spacing: .04em; text-transform: uppercase; }
-  .color-tile__count { margin-left: auto; font: 600 .9rem/1 var(--font-label); color: var(--faint); }
-  .pauper-mark { width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; background: #2b2b2b; color: var(--bone); font: 700 .75rem/1 var(--font-label); box-shadow: 0 0 0 1px var(--line-strong); }
-
-  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
-  .app { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; }
-  .app::after { content: ''; position: absolute; width: 360px; height: 360px; right: -140px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgb(236 59 48 / .28), transparent 65%); pointer-events: none; }
-  .app--bandway { background: linear-gradient(150deg, #241a1a, #140f0f); }
-  .app--bandway::after { background: radial-gradient(circle, rgb(237 229 219 / .14), transparent 65%); }
-  .app__mark { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 14px; background: var(--red); color: #fff; margin-bottom: 22px; rotate: -4deg; overflow: hidden; }
-  .app__mark img { width: 100%; height: 100%; object-fit: cover; }
-  .app--bandway .app__mark img { object-fit: contain; padding: 6px; }
-  .app--bandway .app__mark { background: var(--bone); color: #140f0f; }
-  .app__kicker { font: 400 1.3rem/1 var(--font-hand); color: var(--faint); }
-  .app__name { font: 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-display); text-transform: none; letter-spacing: 0; margin: 10px 0 8px; }
-  .app__tag { font: 700 1.15rem/1.3 var(--font-label); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
-  .app .btn { margin-top: auto; }
-  .app p.muted { margin-bottom: 26px; }
-
-  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 56px); }
-  .duo__item { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
-  .duo__item img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 3/4; object-fit: cover; }
-  .duo__item h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-top: 12px; }
-  .duo__item a:not(.btn) { color: #fff; text-decoration-color: var(--bone); }
-  .kicker--bone { color: var(--bone); }
-
-  .coupon-word { color: var(--red-hot); }
-  .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+  /* ---------- Parceiros ---------- */
+  .logos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
   .logos a { display: block; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); transition: transform .15s, border-color .15s; }
   .logos a:hover { transform: translateY(-3px); border-color: var(--red-hot); }
   .logos img { aspect-ratio: 1; object-fit: cover; width: 100%; }
+  .coupon { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px dashed var(--red-hot); border-radius: 4px; font: 700 1rem/1.5 var(--font-label); letter-spacing: .1em; color: var(--red-hot); }
+  .coupon:hover, .coupon:focus-visible { background: rgb(160 20 20 / .2); color: #fff; }
 
   .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .contact h2 { margin: 0; }
+  .contact h2 { margin: 8px 0 0; }
+  .kicker--bone { color: var(--bone); }
 
-  @media (max-width: 900px) {
-    .hero__grid { grid-template-columns: 1fr; }
-    .hero__photo { order: -1; max-width: 300px; }
-    .apps, .duo { grid-template-columns: 1fr; }
-    .logos { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 1000px) {
+    .worlds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shop__grid, .talk__grid { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
-  @media (max-width: 520px) {
-    .duo__item { grid-template-columns: 110px 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 900px) {
+    .hero__grid, .me__grid, .ordo__grid { grid-template-columns: 1fr; }
+    .hero__photo { order: -1; max-width: 300px; }
+    .me__art { max-width: 340px; justify-self: center; }
+    .hg { grid-template-columns: 1fr; justify-items: start; }
+  }
+  @media (max-width: 620px) {
+    .book { grid-template-columns: 1fr; }
+    .book__cover { min-height: 220px; }
+    .sheet div { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (max-width: 560px) {
+    .worlds { grid-template-columns: 1fr; }
+    .world { min-height: 200px; }
+    .finder { flex-direction: column; }
     .stats dd { font-size: 1.6rem; }
     .stats div { padding-right: 14px; margin-right: 14px; }
-    .stats dt { font-size: .68rem; letter-spacing: .1em; }
-    .hero__photo { max-width: 240px; }
+    .stats dt { font-size: .66rem; letter-spacing: .1em; }
+    .hero__photo { max-width: 210px; }
+    .latest .deck-grid > :nth-child(n+5) { display: none; }
+    .me__art { max-width: 240px; }
     .hero__photo figcaption { left: -10px; font-size: .8rem; }
+    .hero__new { right: -8px; max-width: 160px; }
+    .hero__new-t { font-size: .85rem; }
   }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy!); } catch {}
+      const old = b.innerHTML;
+      b.textContent = 'Copiado! 🤘';
+      setTimeout(() => (b.innerHTML = old), 1600);
+      (window as any).troyTrack?.('copy_coupon', { place: 'home' });
+    });
+  });
+</script>

@@ -39,11 +39,14 @@ async function handlePedido(request, env) {
   const pacote = oneLine(form.get('pacote')) || 'pacote';
   const assunto = `Novo pedido: ${pacote} — ${nome}`;
 
+  return sendMail(env, { nome, email, assunto, texto, tag: 'pedido' });
+}
+
+async function sendMail(env, { nome, email, assunto, texto, tag }) {
   if (!env.SMTP_PASSWORD) {
-    console.error('pedido: secret SMTP_PASSWORD não configurado');
+    console.error(`${tag}: secret SMTP_PASSWORD não configurado`);
     return json({ success: false, message: 'envio não configurado' }, 503);
   }
-
   try {
     const mailer = await WorkerMailer.connect({
       host: env.SMTP_HOST,
@@ -64,9 +67,47 @@ async function handlePedido(request, env) {
     await mailer.close?.();
     return json({ success: true });
   } catch (err) {
-    console.error('pedido: falha ao enviar', err);
+    console.error(`${tag}: falha ao enviar`, err);
     return json({ success: false, message: 'falha no envio' }, 502);
   }
+}
+
+// Recados do site: sugestão de comandante, lista do Ordo Custodum e "fala comigo".
+const RECADO = {
+  sugestao: { assunto: 'Sugestão de comandante', campos: { comandante: 'Comandante sugerido', mensagem: 'Por quê' } },
+  ordo: { assunto: 'Lista do Ordo Custodum', campos: { mensagem: 'Recado' } },
+  recado: { assunto: 'Recado pelo site', campos: { mensagem: 'Mensagem' } },
+};
+
+async function handleRecado(request, env) {
+  const origin = request.headers.get('origin');
+  if (origin && !/^https:\/\/(www\.)?iamtroy\.com\.br$/.test(origin)) return json({ success: false }, 403);
+
+  let form;
+  try { form = await request.formData(); } catch { return json({ success: false, message: 'formato inválido' }, 400); }
+  if (form.get('botcheck')) return json({ success: true });
+
+  const tipo = RECADO[form.get('tipo')] ? form.get('tipo') : 'recado';
+  const cfg = RECADO[tipo];
+  const nome = oneLine(form.get('nome')) || 'Sem nome';
+  const email = oneLine(form.get('email'));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return json({ success: false, message: 'Coloca um e-mail válido.' }, 400);
+  }
+  const linhas = [`Nome:\n${nome}\n`, `E-mail:\n${email}\n`];
+  for (const [key, label] of Object.entries(cfg.campos)) {
+    const v = clean(form.get(key), 2000);
+    if (v) linhas.push(`${label}:\n${v}\n`);
+  }
+  if (tipo === 'sugestao' && !clean(form.get('comandante'))) {
+    return json({ success: false, message: 'Qual comandante?' }, 400);
+  }
+  const destaque = tipo === 'sugestao' ? ` — ${oneLine(form.get('comandante'))}` : '';
+  return sendMail(env, {
+    nome, email, tag: `recado:${tipo}`,
+    assunto: `${cfg.assunto}${destaque} (${nome})`,
+    texto: `${cfg.assunto} pelo site\n\n${linhas.join('\n')}`,
+  });
 }
 
 export default {
@@ -75,6 +116,10 @@ export default {
     if (url.pathname === '/api/pedido') {
       if (request.method !== 'POST') return json({ success: false }, 405);
       return handlePedido(request, env);
+    }
+    if (url.pathname === '/api/recado') {
+      if (request.method !== 'POST') return json({ success: false }, 405);
+      return handleRecado(request, env);
     }
     return env.ASSETS.fetch(request);
   },

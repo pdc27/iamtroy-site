@@ -81,6 +81,23 @@ export const twoHG = {
   cta: 'Abrir o 2HG',
 };
 
+// ====== ORDO CUSTODUM ======
+// Quando a página da Steam abrir, cole o link em steamUrl: o botão principal vira "Adicionar à lista de desejos".
+// trailer: link do vídeo no YouTube (aparece no topo da página do jogo).
+export const ordo = {
+  steamUrl: '',
+  trailer: '',
+};
+
+// ====== PLAYLIST ======
+// "O que eu tô ouvindo": cole o link da playlist do YouTube Music (music.youtube.com/playlist?list=...).
+// O site pega o código depois de "list=" sozinho. Enquanto estiver vazio, a seção mostra
+// a playlist "Música e Covers" do canal.
+export const playlist = {
+  listening: '', // TODO(Troy): link da playlist que você ouve no YouTube Music
+  covers: 'https://www.youtube.com/playlist?list=PLIgU_JB-P4lM',
+};
+
 // ====== PARCERIAS ======
 export const partners = [
   { name: 'Deal Cards', logo: '/img/parceiros/dealcards.webp', url: 'https://www.dealcards.com.br', note: '' },

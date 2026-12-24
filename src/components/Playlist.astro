@@ -1,0 +1,45 @@
+---
+// Player de playlist do YouTube que só carrega quando a pessoa clica (página continua leve).
+interface Props { url: string; title: string; cover?: string }
+const { url, title, cover = '/img/amp.webp' } = Astro.props;
+const list = new URL(url).searchParams.get('list') ?? '';
+const embed = `https://www.youtube-nocookie.com/embed/videoseries?list=${list}&autoplay=1&rel=0`;
+const open = `https://music.youtube.com/playlist?list=${list}`;
+---
+<div class="pl" data-embed={embed}>
+  <button class="pl__play" type="button" aria-label={`Tocar a playlist ${title}`}>
+    <img src={cover} alt="" width="700" height="933" loading="lazy" />
+    <span class="pl__btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+    <span class="pl__label">{title}</span>
+  </button>
+</div>
+<a class="pl__ext" href={open} target="_blank" rel="noopener">Abrir no YouTube Music ↗</a>
+
+<style>
+  .pl { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-strong); background: #000; box-shadow: var(--shadow); }
+  .pl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pl__play { all: unset; position: absolute; inset: 0; cursor: pointer; display: grid; place-items: center; }
+  .pl__play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.55); transition: transform .4s, filter .3s; }
+  .pl__play:hover img { transform: scale(1.04); filter: saturate(1) brightness(.65); }
+  .pl__play:focus-visible { outline: 2px solid var(--red-hot); outline-offset: -4px; }
+  .pl__btn { position: relative; width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; box-shadow: 0 0 0 8px rgb(160 20 20 / .3), 0 12px 30px -8px #000; transition: transform .2s, background-color .2s; }
+  .pl__btn svg { translate: 2px 0; }
+  .pl__play:hover .pl__btn { transform: scale(1.08); background: var(--red-hot); }
+  .pl__label { position: absolute; left: 18px; bottom: 16px; right: 18px; font: 400 1.5rem/1.1 var(--font-hand); color: var(--bone); text-shadow: 0 2px 8px #000; }
+  .pl__ext { display: inline-block; margin-top: 12px; font: 700 .85rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .pl__ext:hover { color: var(--red-hot); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pl').forEach((box) => {
+    box.querySelector('.pl__play')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = box.dataset.embed!;
+      f.title = 'Playlist da Troy';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+      (window as any).troyTrack?.('play_playlist', {});
+    });
+  });
+</script>

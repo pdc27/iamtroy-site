@@ -2,13 +2,22 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import RecadoForm from '../components/RecadoForm.astro';
+import { site, ordo } from '../data/site';
 
 const pillars = [
   { t: 'Investigação de verdade', d: 'Cifras reais, símbolos, inscrições e mapas antigos. Você anota tudo no diário e decifra com a própria cabeça, sem botão de "resolver".' },
   { t: 'A loucura mente pra você', d: 'Errar cobra um preço. Quanto mais a sanidade cai, mais a tela distorce e menos dá pra confiar no que você vê.' },
   { t: 'Os círculos de Dante', d: 'Cada círculo do inferno tem seus caídos, seus enigmas e seu guardião, em pixel art inspirada em arte medieval.' },
 ];
+const facts = [
+  { k: 'Gênero', v: 'Puzzle e investigação' },
+  { k: 'Visual', v: 'Pixel art inspirada em arte medieval' },
+  { k: 'Inspiração', v: 'O Inferno, de Dante' },
+  { k: 'Plataforma', v: ordo.steamUrl ? 'PC, na Steam' : 'PC, em breve na Steam' },
+  { k: 'Status', v: 'Capítulo I em desenvolvimento' },
+];
+const trailerId = ordo.trailer ? (ordo.trailer.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/)?.[1] ?? '') : '';
 const shots = [
   { f: 'arco', c: 'O arco de chegada', alt: 'Tela do jogo: a guardiã chega ao Limbo diante de um arco de pedra iluminado por braseiros' },
   { f: 'pitagoras', c: 'O pátio de Pitágoras', alt: 'Tela do jogo: pátio de pedra com Pitágoras e um portão cifrado' },
@@ -31,14 +40,22 @@ const shots = [
       <h1 class="oc-title" data-text="Ordo Custodum">Ordo Custodum</h1>
       <p class="oc-type">O mundo vai acabar. Você tem 7 dias.<br />O que você faria?<span class="oc-cursor" aria-hidden="true">_</span></p>
       <div class="oc-status">
-        <span>Puzzle · Investigação</span><span>Pixel art</span><span class="oc-steam">Em breve na Steam</span>
+        <span>Puzzle · Investigação</span><span>Pixel art</span><span class="oc-steam">{ordo.steamUrl ? 'Na Steam' : 'Em breve na Steam'}</span>
+      </div>
+      <div class="oc-hero__cta">
+        {ordo.steamUrl
+          ? <a class="btn" href={ordo.steamUrl} target="_blank" rel="noopener">Adicionar à lista de desejos <Icon name="external" size={16} /></a>
+          : <a class="btn" href="#lista">Me avise no lançamento <Icon name="arrow" /></a>}
+        <a class="btn btn--ghost" href="#telas">Ver as telas</a>
       </div>
     </div>
   </header>
 
   <section class="oc-key">
     <div class="wrap">
-      <img src="/img/ordo/keyart.png" alt="Arte de Ordo Custodum: a guardiã diante do arco de chegada do Limbo, entre braseiros, com o título do jogo em pixel art" width="1280" height="720" />
+      {trailerId ? (
+        <div class="oc-trailer"><iframe src={`https://www.youtube-nocookie.com/embed/${trailerId}?rel=0`} title="Trailer de Ordo Custodum" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      ) : <img src="/img/ordo/keyart.png" alt="Arte de Ordo Custodum: a guardiã diante do arco de chegada do Limbo, entre braseiros, com o título do jogo em pixel art" width="1280" height="720" />}
     </div>
   </section>
 
@@ -51,6 +68,9 @@ const shots = [
       <div>
         <p>Ordo Custodum é um jogo de investigação e puzzle em pixel art inspirado no <em>Inferno</em> de Dante. Você faz parte de uma ordem secreta de guardiões e precisa atravessar os círculos do inferno decifrando enigmas históricos antes que o prazo acabe.</p>
         <p class="muted">Ele nasceu de uma campanha de RPG que eu mestro com a minha party, e agora está virando jogo.</p>
+        <dl class="oc-facts">
+          {facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}
+        </dl>
       </div>
     </div>
   </section>
@@ -70,7 +90,7 @@ const shots = [
   </section>
 
 
-  <section class="section">
+  <section class="section" id="telas">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -100,13 +120,32 @@ const shots = [
     </div>
   </section>
 
-  <section class="section section--red">
+  <section class="section oc-dev">
+    <div class="wrap oc-dev__grid">
+      <figure class="oc-dev__img"><img src="/img/troy.webp" alt="Troy fazendo o sinal do metal" width="900" height="1259" loading="lazy" /></figure>
+      <div>
+        <span class="kicker">Por trás do jogo</span>
+        <h2 class="h2">Da mesa de RPG pra tela</h2>
+        <p>Toda semana a minha party sentava pra investigar enigmas da Ordem. Um dia eu pensei: e se isso virasse um jogo que qualquer pessoa pudesse jogar? Desde então eu escrevo a história, desenho os puzzles e acompanho cada pixel.</p>
+        <p class="muted">O diário de criação sai no meu Instagram, com bastidores, telas novas e testes. Quem acompanha vê o jogo nascer.</p>
+        <a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Acompanhar o diário</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--red" id="lista">
     <div class="wrap oc-cta">
       <div>
-        <h2 class="h2">Vem aí na Steam</h2>
-        <p>O primeiro capítulo está em desenvolvimento. O diário de criação sai no meu Instagram: segue lá pra saber quando abrir a wishlist.</p>
+        <span class="kicker kicker--bone">Lista de lançamento</span>
+        <h2 class="h2">{ordo.steamUrl ? 'Já está na Steam' : 'Vem aí na Steam'}</h2>
+        <p>{ordo.steamUrl
+          ? 'Adicione à lista de desejos: é isso que faz a Steam mostrar o jogo pra mais gente. E deixa seu e-mail pra saber das novidades.'
+          : 'Deixa seu e-mail e eu te aviso quando a página da Steam abrir e quando o primeiro capítulo sair. Sem spam, prometo.'}</p>
+        {ordo.steamUrl && <a class="btn btn--bone" href={ordo.steamUrl} target="_blank" rel="noopener">Adicionar à lista de desejos <Icon name="external" size={16} /></a>}
       </div>
-      <a class="btn btn--bone" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Seguir @iamtroy_27</a>
+      <div class="oc-form">
+        <RecadoForm tipo="ordo" submit="Quero ser avisado" done="Você tá na lista!" doneHand="A Ordem vai te chamar 🕯️" compact />
+      </div>
     </div>
   </section>
 </Base>
@@ -138,8 +177,23 @@ const shots = [
   .oc-num { font: 400 2rem/1 'VT323', monospace; color: var(--red-hot); }
   .oc-pillars h3 { margin: 10px 0 8px; font-size: 1.05rem; }
   .oc-pillars p { margin: 0; color: var(--muted); }
-  .oc-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-  .oc-cta p { margin: 0; max-width: 56ch; }
+  .oc-hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .oc-trailer { position: relative; aspect-ratio: 16 / 9; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; background: #000; }
+  .oc-trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .oc-facts { margin: 22px 0 0; padding: 0; border: 1px solid var(--line-strong); background: #080606; }
+  .oc-facts div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 16px; }
+  .oc-facts div + div { border-top: 1px dashed var(--line); }
+  .oc-facts dt { font: 400 1.35rem/1.1 'VT323', monospace; color: var(--red-hot); text-transform: uppercase; }
+  .oc-facts dd { margin: 0; }
+  .oc-dev__grid { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .oc-dev__img { margin: 0; rotate: -2deg; max-width: 300px; }
+  .oc-dev__img img { border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid var(--line-strong); }
+  .oc-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .oc-cta p { max-width: 52ch; }
+  .oc-cta .btn--bone { margin-top: 4px; }
+  .kicker--bone { color: var(--bone); }
+  .oc-form { padding: clamp(20px, 3vw, 28px); background: rgb(12 10 10 / .55); border: 1px solid rgb(237 229 219 / .2); border-radius: var(--radius); }
+  @media (max-width: 860px) { .oc-cta, .oc-dev__grid { grid-template-columns: 1fr; } .oc-dev__img { max-width: 220px; } .oc-facts div { grid-template-columns: 1fr; gap: 0; } }
   @media (max-width: 860px) { .oc-about { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .oc-title::before, .oc-title::after { display: none; } }
 </style>
