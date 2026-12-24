@@ -1,10 +1,19 @@
 ---
 // Player de playlist do YouTube que só carrega quando a pessoa clica (página continua leve).
-interface Props { url: string; title: string; cover?: string }
-const { url, title, cover = '/img/amp.webp' } = Astro.props;
-const list = new URL(url).searchParams.get('list') ?? '';
-const embed = `https://www.youtube-nocookie.com/embed/videoseries?list=${list}&autoplay=1&rel=0`;
-const open = `https://music.youtube.com/playlist?list=${list}`;
+// Aceita o link de uma playlist (url) ou uma lista de vídeos (ids), que vira playlist no próprio player.
+interface Props { url?: string; ids?: string[]; title: string; cover?: string }
+const { url, ids = [], title, cover = '/img/amp.webp' } = Astro.props;
+let embed: string, open: string, openLabel: string;
+if (url) {
+  const list = new URL(url).searchParams.get('list') ?? '';
+  embed = `https://www.youtube-nocookie.com/embed/videoseries?list=${list}&autoplay=1&rel=0`;
+  open = `https://music.youtube.com/playlist?list=${list}`;
+  openLabel = 'Abrir no YouTube Music ↗';
+} else {
+  embed = `https://www.youtube-nocookie.com/embed/${ids[0]}?playlist=${ids.slice(1).join(',')}&autoplay=1&rel=0`;
+  open = `https://www.youtube.com/watch_videos?video_ids=${ids.join(',')}`;
+  openLabel = 'Ouvir no YouTube ↗';
+}
 ---
 <div class="pl" data-embed={embed}>
   <button class="pl__play" type="button" aria-label={`Tocar a playlist ${title}`}>
@@ -13,11 +22,11 @@ const open = `https://music.youtube.com/playlist?list=${list}`;
     <span class="pl__label">{title}</span>
   </button>
 </div>
-<a class="pl__ext" href={open} target="_blank" rel="noopener">Abrir no YouTube Music ↗</a>
+<a class="pl__ext" href={open} target="_blank" rel="noopener">{openLabel}</a>
 
 <style>
   .pl { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line-strong); background: #000; box-shadow: var(--shadow); }
-  .pl iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .pl :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .pl__play { all: unset; position: absolute; inset: 0; cursor: pointer; display: grid; place-items: center; }
   .pl__play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.8) brightness(.55); transition: transform .4s, filter .3s; }
   .pl__play:hover img { transform: scale(1.04); filter: saturate(1) brightness(.65); }

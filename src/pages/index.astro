@@ -11,8 +11,9 @@ import { decks, latestDecks } from '../lib/data';
 const latest = latestDecks(8);
 const commanderCount = decks.filter((d) => d.format === 'commander').length;
 const newest = latest[0];
-const listening = playlist.listening || playlist.covers;
-const isListening = Boolean(playlist.listening);
+const mixIds = playlist.mix.map((m) => m.id);
+const mixBands = [...new Set(playlist.mix.map((m) => m.artist))];
+const isListening = Boolean(playlist.listening) || mixIds.length > 0;
 
 const jsonLd = [
   {
@@ -250,12 +251,13 @@ const sheet = [
   <section class="section talk">
     <div class={`wrap talk__grid ${isListening ? '' : 'talk__grid--solo'}`}>
       {isListening && <div>
-        <span class="kicker">{isListening ? 'No meu fone agora' : 'Trilha sonora da Troy'}</span>
-        <h2 class="h2">{isListening ? 'O que eu tô ouvindo' : 'Meus riffs e covers'}</h2>
-        <p class="muted">{isListening
-          ? 'A playlist que toca enquanto eu monto deck. Dá o play e me conta qual banda faltou.'
-          : 'Guitarra, covers e a minha música autoral. Dá o play enquanto escolhe o próximo deck.'}</p>
-        <Playlist url={listening} title={isListening ? 'Playlist da Troy' : 'Música e Covers'} />
+        <span class="kicker">No meu fone agora</span>
+        <h2 class="h2">O que eu tô ouvindo</h2>
+        <p class="muted">Metalcore no talo: é isso que toca enquanto eu monto deck. Dá o play e me conta qual banda faltou.</p>
+        {playlist.listening
+          ? <Playlist url={playlist.listening} title="Playlist da Troy" />
+          : <Playlist ids={mixIds} title={`${playlist.title} · ${mixIds.length} sons`} />}
+        {!playlist.listening && <p class="talk__bands">{mixBands.join(' · ')}</p>}
       </div>}
       <div class="talk__form">
         <span class="kicker">Sua vez</span>
@@ -446,6 +448,7 @@ const sheet = [
   .hg__copy p.muted { margin: 0; max-width: 60ch; }
 
   /* ---------- Playlist + recado ---------- */
+  .talk__bands { margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
   .talk__grid--solo { grid-template-columns: minmax(0, 760px) !important; justify-content: center; }
   .talk__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
   .talk__form { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }

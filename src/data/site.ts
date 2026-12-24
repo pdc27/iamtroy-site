@@ -101,11 +101,41 @@ export const ordo = {
 };
 
 // ====== PLAYLIST ======
-// "O que eu tô ouvindo": cole o link da playlist do YouTube Music (music.youtube.com/playlist?list=...).
-// O site pega o código depois de "list=" sozinho. Enquanto estiver vazio, a seção mostra
-// a playlist "Música e Covers" do canal.
+// "O que eu tô ouvindo" na home. Duas formas:
+// 1) Cole em `listening` o link de uma playlist sua (youtube.com ou music.youtube.com, com list=...).
+//    Se tiver link, ele tem prioridade.
+// 2) Sem link, o site monta a playlist com os clipes oficiais de `mix` (id = código do vídeo
+//    depois de watch?v=). Pra trocar uma música, é só trocar a linha.
 export const playlist = {
-  listening: '', // TODO(Troy): link da playlist que você ouve no YouTube Music
+  listening: '',
+  title: 'Metalcore no talo',
+  mix: [
+    { artist: 'Bad Omens', song: 'Just Pretend', id: 'GLRFl26Q92s' },
+    { artist: 'I Prevail', song: 'Bad Things', id: '8BMXHQg9WqE' },
+    { artist: 'Spiritbox', song: 'Holy Roller', id: 'cWE0sSZ9yLc' },
+    { artist: 'Bullet For My Valentine', song: "Tears Don't Fall", id: '9sTQ0QdkN3Q' },
+    { artist: 'Architects', song: 'Animals', id: 'jdWhJcrrjQs' },
+    { artist: 'Starset', song: 'My Demons', id: 'nkll0StZJLA' },
+    { artist: 'Bring Me The Horizon', song: 'Can You Feel My Heart', id: 'QJJYpsA5tv8' },
+    { artist: 'Bad Omens', song: 'The Death of Peace of Mind', id: 'ouW_RCAI0sg' },
+    { artist: 'I Prevail', song: 'Body Bag', id: 'zEzYKLLUAI4' },
+    { artist: 'Spiritbox', song: 'Circle With Me', id: 'I0WzT0OJ-E0' },
+    { artist: 'Bullet For My Valentine', song: 'Waking the Demon', id: 'q2I0ulTZWXA' },
+    { artist: 'Motionless In White', song: 'Another Life', id: 'Pj2miRJ6bZs' },
+    { artist: 'Architects', song: 'Doomsday', id: 'RvWbcK3YQ_o' },
+    { artist: 'Starset', song: 'Monster', id: 'Bq6IuZIJhuI' },
+    { artist: 'Asking Alexandria', song: 'The Final Episode', id: 'b5D9HWDpNSk' },
+    { artist: 'Bad Omens', song: 'Like a Villain', id: 'Aibxit_PpAg' },
+    { artist: 'I Prevail', song: 'Gasoline', id: '0Eh4b0Ge-sM' },
+    { artist: 'Spiritbox', song: 'Jaded', id: 'EjnZVpVvJ-k' },
+    { artist: 'Bullet For My Valentine', song: 'Scream Aim Fire', id: 'gqI-6xag8Mg' },
+    { artist: 'Parkway Drive', song: 'Wishing Wells', id: '5uwyvvxNvqQ' },
+    { artist: 'Architects', song: 'Gone With the Wind', id: '0d-1ZilyKdw' },
+    { artist: 'Starset', song: 'Carnivore', id: '7TkokQjF71Q' },
+    { artist: 'Bring Me The Horizon', song: 'Shadow Moses', id: '-k9qDxyxS3s' },
+    { artist: 'I Prevail', song: 'Deep End', id: 'QbSX8x6d5fs' },
+    { artist: 'Bullet For My Valentine', song: 'Your Betrayal', id: 'IHgFJEJgUrg' },
+  ],
   covers: 'https://www.youtube.com/playlist?list=PLIgU_JB-P4lM',
 };
 
