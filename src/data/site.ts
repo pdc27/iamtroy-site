@@ -6,7 +6,7 @@ export const site = {
   domain: 'https://www.iamtroy.com.br',
   tagline: 'Nothing is true, everything is permitted',
   description:
-    'Decks de Commander e Pauper prontos pra copiar, riffs de metal e RPG de mesa. Listas completas dos vídeos da Troy, separadas por cor.',
+    'Decks de Commander e Pauper prontos pra copiar, riffs de metal e apps pra jogadores e músicos. Listas completas dos vídeos da Troy, separadas por cor.',
   email: 'troy@iamtroy.com.br',
   coupon: 'TROY',
   social: {
@@ -81,6 +81,17 @@ export const twoHG = {
   cta: 'Abrir o 2HG',
 };
 
+// ====== MÚSICA AUTORAL: HURRICANE ======
+// TODO(Troy): preencha quando tiver. Campo vazio não aparece no site.
+export const hurricane = {
+  title: 'Hurricane',
+  status: 'Em produção', // ex.: 'Lançamento em 13/03' ou 'Já disponível'
+  release: '', // data por extenso, ex.: '13 de março de 2027'
+  style: '', // ex.: 'Heavy metal com pegada de metalcore'
+  credits: '', // ex.: 'Composição: Troy · Bateria: Fulano · Mix: Ciclano'
+  links: [] as { name: string; url: string }[], // ex.: { name: 'Spotify', url: 'https://...' }
+};
+
 // ====== ORDO CUSTODUM ======
 // Quando a página da Steam abrir, cole o link em steamUrl: o botão principal vira "Adicionar à lista de desejos".
 // trailer: link do vídeo no YouTube (aparece no topo da página do jogo).
@@ -110,8 +121,3 @@ export const partners = [
   { name: 'Luz Negra Editora', logo: '/img/parceiros/luznegra.webp', url: 'https://luznegra.com.br/2cmww', note: 'Editora dos RPGs Infaernum, Tenebra e Breu.' },
 ];
 
-export const rpg = [
-  { name: 'Infaernum', url: 'https://luznegra.com.br/produto/combo-infaernum/' },
-  { name: 'Tenebra', url: 'https://luznegra.com.br/produto/combo-tenebra/' },
-  { name: 'Breu', url: 'https://luznegra.com.br/produto/combo-breu-rpg/' },
-];

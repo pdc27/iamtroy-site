@@ -30,21 +30,21 @@ const jsonLd = [
     image: `${site.domain}/img/troy.webp`,
     jobTitle: 'Criadora de conteúdo de Magic: The Gathering e guitarrista',
     sameAs: Object.values(site.social), email: `mailto:${site.email}`,
-    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Pauper', 'Heavy metal', 'Guitarra', 'RPG de mesa', 'Desenvolvimento de jogos'],
+    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Pauper', 'Heavy metal', 'Guitarra', 'Desenvolvimento de jogos'],
   },
 ];
 
 const sheet = [
   { k: 'Classe', v: 'Bardo metaleiro: guitarra no colo, deck na mesa' },
   { k: 'Formato', v: 'Commander, com uma quedinha por Pauper' },
-  { k: 'Mesa', v: 'Mestra de RPG. Uma campanha minha virou jogo' },
-  { k: 'Side quests', v: 'Apps TABS, BandWay e 2HG, e o jogo Ordo Custodum' },
+  { k: 'Trilha', v: 'Metal no talo, enquanto embaralha' },
+  { k: 'Side quests', v: 'Apps 2HG, TABS e BandWay, e o jogo Ordo Custodum' },
   { k: 'Lema', v: site.tagline },
 ];
 ---
 <Base
-  title="Troy: decks de Commander e Pauper, metal e RPG"
-  description={`Hey, I'm Troy! ${total} decks de Magic (Commander e Pauper) prontos pra copiar e montar, separados por cor. Riff pesado, RPG de mesa, e-book de deckbuilding e cupons de desconto.`}
+  title="Troy: decks de Commander e Pauper, Magic e metal"
+  description={`Hey, I'm Troy! ${total} decks de Magic (Commander e Pauper) prontos pra copiar e montar, separados por cor. App de 2HG, riff pesado, e-book de deckbuilding e cupons de desconto.`}
   jsonLd={jsonLd}
 >
   <Fragment slot="head">
@@ -58,7 +58,7 @@ const sheet = [
     </div>
     <div class="wrap hero__grid">
       <div class="hero__copy">
-        <span class="kicker">Magic · Metal · RPG</span>
+        <span class="kicker">Magic · Metal</span>
         <h1 class="display">Hey, I’m Troy! <span aria-hidden="true">🤘</span></h1>
         <p class="hero__lead">
           Guitarrista, metaleira e nerd assumida. Toda semana eu monto <strong>um deck de Commander novo</strong>
@@ -117,11 +117,37 @@ const sheet = [
     </div>
   </section>
 
+  <!-- 2HG -->
+  <section class="hg2">
+    <div class="wrap hg2__grid">
+      <div class="hg2__copy">
+        <img class="hg2__logo" src={twoHG.icon} alt="" width="400" height="330" loading="lazy" />
+        <span class="kicker">App grátis · Two-Headed Giant</span>
+        <h2 class="hg2__title">Duas cabeças.<br />Uma vida só.</h2>
+        <p class="hg2__lead">O <strong>2HG by Troy</strong> é o contador de vida feito pra Gigante de Duas Cabeças: coloca o celular no meio da mesa e cada dupla lê o seu lado.</p>
+        <ul class="hg2__feats">
+          <li><b>30</b><span>Vida da dupla, com + e − gigantes</span></li>
+          <li><b>21</b><span>Dano de comandante pra cada um</span></li>
+          <li><b>15</b><span>Contador de veneno</span></li>
+          <li><b>↺</b><span>Desfazer, cronômetro e tela que vira</span></li>
+        </ul>
+        <p class="muted hg2__more">E ainda tem mesas por QR code, ligas, rankings e sinergia entre os precons.</p>
+        <div class="hg2__cta">
+          <a class="btn" href={`${twoHG.url}/contador`} target="_blank" rel="noopener">Abrir o contador <Icon name="external" size={16} /></a>
+          <a class="btn btn--ghost" href={twoHG.url} target="_blank" rel="noopener">Conhecer o 2HG</a>
+        </div>
+      </div>
+      <a class="hg2__phone" href={`${twoHG.url}/contador`} target="_blank" rel="noopener" aria-label="Abrir o contador de vida do 2HG">
+        <img src="/img/2hg-contador.webp" alt="Tela do contador de vida do 2HG by Troy: 30 de vida pra cada dupla, dano de comandante e veneno" width="600" height="1021" loading="lazy" />
+      </a>
+    </div>
+  </section>
+
   <!-- PRAZER, TROY -->
   <section class="section section--panel me">
     <div class="wrap me__grid">
       <figure class="me__art">
-        <img src="/img/troy-command-zone.webp" alt="Ilustração da Troy cercada de cartas de Magic, dados, guitarra e fogo" width="900" height="1338" loading="lazy" />
+        <img src="/img/troy-rock.webp" alt="Troy de língua de fora fazendo o sinal do metal com as duas mãos" width="900" height="1200" loading="lazy" />
       </figure>
       <div class="me__copy">
         <span class="kicker">Prazer, Troy</span>
@@ -131,7 +157,7 @@ const sheet = [
           chama atenção e o solo que vira o jogo. É assim que eu penso Commander, e é isso que eu mostro nos vídeos.
         </p>
         <p class="muted">
-          Fora da mesa de Magic eu toco guitarra, mestro RPG e crio coisas: apps pra músicos e jogadores e um jogo
+          Fora da mesa de Magic eu toco guitarra, componho e crio coisas: apps pra jogadores e músicos e um jogo
           de puzzle em pixel art. Tudo com volume alto.
         </p>
 
@@ -140,9 +166,8 @@ const sheet = [
         </dl>
 
         <div class="me__social">
-          <a class="btn" href={site.social.instagram} target="_blank" rel="noopener me"><Icon name="instagram" /> Instagram</a>
-          <a class="btn btn--ghost" href={site.social.youtube} target="_blank" rel="noopener me"><Icon name="youtube" /> YouTube</a>
-          <a class="btn btn--ghost" href={site.social.tiktok} target="_blank" rel="noopener me"><Icon name="tiktok" /> TikTok</a>
+          <a class="btn btn--sm" href={site.social.instagram} target="_blank" rel="noopener me"><Icon name="instagram" size={16} /> Instagram</a>
+          <a class="btn btn--ghost btn--sm" href={site.social.youtube} target="_blank" rel="noopener me"><Icon name="youtube" size={16} /> YouTube</a>
         </div>
       </div>
     </div>
@@ -215,7 +240,7 @@ const sheet = [
         <span class="kicker">Meu jogo · em desenvolvimento</span>
         <h2 class="ordo__title">Ordo Custodum</h2>
         <p class="ordo__type">O mundo vai acabar. Você tem 7 dias.<span aria-hidden="true">_</span></p>
-        <p class="muted">Puzzle e investigação em pixel art, inspirado no Inferno de Dante. Nasceu de uma campanha de RPG que eu mestro e vai sair na Steam.</p>
+        <p class="muted">Puzzle e investigação em pixel art, inspirado no Inferno de Dante. Eu tô criando cada enigma, e ele vai sair na Steam.</p>
         <div class="ordo__cta">
           <a class="btn" href="/ordo-custodum">Conhecer o jogo <Icon name="arrow" /></a>
           <a class="btn btn--ghost" href="/ordo-custodum#lista">Avise-me no lançamento</a>
@@ -224,31 +249,17 @@ const sheet = [
     </div>
   </section>
 
-  <!-- 2HG -->
-  <section class="section section--tight section--panel">
-    <div class="wrap hg">
-      <img class="hg__logo" src={twoHG.icon} alt="" width="400" height="330" loading="lazy" />
-      <div class="hg__copy">
-        <span class="kicker">{twoHG.kicker}</span>
-        <h2 class="h2">{twoHG.name}</h2>
-        <p class="hg__tag">{twoHG.tagline}</p>
-        <p class="muted">{twoHG.description}</p>
-      </div>
-      <a class="btn" href={twoHG.url} target="_blank" rel="noopener">{twoHG.cta} <Icon name="external" size={16} /></a>
-    </div>
-  </section>
-
   <!-- PLAYLIST + FALA COMIGO -->
   <section class="section talk">
-    <div class="wrap talk__grid">
-      <div>
+    <div class={`wrap talk__grid ${isListening ? '' : 'talk__grid--solo'}`}>
+      {isListening && <div>
         <span class="kicker">{isListening ? 'No meu fone agora' : 'Trilha sonora da Troy'}</span>
         <h2 class="h2">{isListening ? 'O que eu tô ouvindo' : 'Meus riffs e covers'}</h2>
         <p class="muted">{isListening
           ? 'A playlist que toca enquanto eu monto deck. Dá o play e me conta qual banda faltou.'
           : 'Guitarra, covers e a minha música autoral. Dá o play enquanto escolhe o próximo deck.'}</p>
         <Playlist url={listening} title={isListening ? 'Playlist da Troy' : 'Música e Covers'} />
-      </div>
+      </div>}
       <div class="talk__form">
         <span class="kicker">Sua vez</span>
         <h2 class="h2">Qual comandante eu monto agora?</h2>
@@ -275,11 +286,11 @@ const sheet = [
         <li><a class="world" href="/musica">
           <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
           <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
-          <span class="world__d">Riffs, a música autoral i am troy, TABS by Troy e BandWay.</span></a></li>
-        <li><a class="world" href="/rpg">
-          <img src="/img/d20.webp" alt="" width="700" height="929" loading="lazy" />
-          <span class="world__k">Jogos & RPG</span><span class="world__t">Mesa e pixel art</span>
-          <span class="world__d">As campanhas que eu mestro e o Ordo Custodum.</span></a></li>
+          <span class="world__d">Hurricane, minha música autoral, e o app TABS com afinador, acordes e metrônomo.</span></a></li>
+        <li><a class="world" href="/ordo-custodum">
+          <img src="/img/ordo/keyart.png" alt="" width="1280" height="720" loading="lazy" style="image-rendering: pixelated" />
+          <span class="world__k">Meu jogo</span><span class="world__t">Ordo Custodum</span>
+          <span class="world__d">Puzzle em pixel art no Inferno de Dante, em breve na Steam.</span></a></li>
         <li><a class="world" href="/parcerias">
           <img src="/img/setlist/art-forest.webp" alt="" width="900" height="863" loading="lazy" />
           <span class="world__k">Parcerias</span><span class="world__t">Cupom {site.coupon}</span>
@@ -415,6 +426,23 @@ const sheet = [
   .ordo__type span { color: var(--red-hot); animation: blink 1s infinite steps(1); }
   .ordo__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 
+  /* ---------- 2HG em destaque ---------- */
+  .hg2 { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 104px) 0; background: radial-gradient(50% 80% at 80% 50%, rgb(236 59 48 / .35), transparent 70%), linear-gradient(160deg, #3a0707, #140606 70%); border-block: 1px solid #5a1010; }
+  .hg2__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .hg2__logo { width: 92px; margin-bottom: 10px; }
+  .hg2__title { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: .95; margin: 10px 0 18px; text-shadow: 3px 3px 0 #000; }
+  .hg2__lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 48ch; }
+  .hg2__lead strong { color: #fff; }
+  .hg2__feats { list-style: none; margin: 22px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hg2__feats li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius); background: rgb(12 10 10 / .55); border: 1px solid rgb(237 229 219 / .14); }
+  .hg2__feats b { flex: none; min-width: 48px; font: 400 2rem/1 var(--font-display); color: var(--bone); text-align: center; }
+  .hg2__feats span { font-size: .95rem; line-height: 1.3; }
+  .hg2__more { margin-bottom: 22px; }
+  .hg2__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hg2__phone { justify-self: center; display: block; width: min(100%, 300px); padding: 10px; border-radius: 38px; background: #0c0a0a; border: 2px solid #3a2a2a; box-shadow: 0 40px 80px -30px #000, 0 0 0 6px rgb(236 59 48 / .12); rotate: 3deg; transition: rotate .3s, transform .3s; }
+  .hg2__phone:hover { rotate: 0deg; transform: translateY(-4px); }
+  .hg2__phone img { border-radius: 28px; width: 100%; }
+
   /* ---------- 2HG ---------- */
   .hg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 48px); align-items: center; }
   .hg__logo { width: clamp(110px, 14vw, 170px); height: auto; }
@@ -423,6 +451,7 @@ const sheet = [
   .hg__copy p.muted { margin: 0; max-width: 60ch; }
 
   /* ---------- Playlist + recado ---------- */
+  .talk__grid--solo { grid-template-columns: minmax(0, 760px) !important; justify-content: center; }
   .talk__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
   .talk__form { padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
   .talk h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
@@ -456,7 +485,8 @@ const sheet = [
     .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
-    .hero__grid, .me__grid, .ordo__grid { grid-template-columns: 1fr; }
+    .hero__grid, .me__grid, .ordo__grid, .hg2__grid { grid-template-columns: 1fr; }
+    .hg2__phone { width: min(100%, 240px); }
     .hero__photo { order: -1; max-width: 300px; }
     .me__art { max-width: 340px; justify-self: center; }
     .hg { grid-template-columns: 1fr; justify-items: start; }
@@ -465,6 +495,7 @@ const sheet = [
     .book { grid-template-columns: 1fr; }
     .book__cover { min-height: 220px; }
     .sheet div { grid-template-columns: 1fr; gap: 2px; }
+    .hg2__feats { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
     .worlds { grid-template-columns: 1fr; }

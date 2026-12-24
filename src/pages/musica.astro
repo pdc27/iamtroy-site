@@ -2,10 +2,47 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { site, apps } from '../data/site';
+import { site, apps, hurricane } from '../data/site';
+
+const tabs = apps.find((a) => a.id === 'tabs')!;
+const bandway = apps.find((a) => a.id === 'bandway')!;
+
+// Ferramentas do TABS by Troy (prints do app em /img/tabs).
+const tools = [
+  {
+    id: 'tuner', name: 'Tuner', hand: 'afine e destrua',
+    img: '/img/tabs/tuner.webp', w: 640, h: 1034,
+    text: 'Afinador pelo microfone: toca a corda solta e ele acha a nota sozinho. Funciona em afinação padrão, meio tom abaixo, drop e 7 cordas, com o Lá ajustável.',
+    points: ['Detecta a corda sozinho', 'Afinações drop e 7 cordas', 'Toca a nota de referência'],
+  },
+  {
+    id: 'acordes', name: 'Acordes', hand: 'monte, toque, destrua',
+    img: '/img/tabs/acordes.webp', w: 1100, h: 983,
+    text: 'Biblioteca de acordes com power chords, maiores, menores, com sétima, sus, dim e mais. Mostra várias posições no braço e toca o som limpo ou com distorção.',
+    points: ['Várias posições por acorde', 'Som limpo ou com distorção', 'Busca digitando o nome (E5, C#7…)'],
+  },
+  {
+    id: 'braco', name: 'Braço', hand: 'todas as notas, casa por casa',
+    img: '/img/tabs/braco.webp', w: 1400, h: 720,
+    text: 'O mapa do braço da guitarra com todas as notas até a casa 24. Destaca uma nota, uma escala ou um acorde, em qualquer afinação. Toca a nota quando você clica.',
+    points: ['Notas, escalas e acordes', 'Qualquer afinação', 'Até a 24ª casa'],
+  },
+  {
+    id: 'metronomo', name: 'Metrônomo', hand: 'no tempo, sem perder o peso',
+    img: '/img/tabs/metronomo.webp', w: 640, h: 840,
+    text: 'Pra treinar aquele riff até sair limpo. Escolhe o BPM, o compasso e a batida, ou toca em "Bater no ritmo" pra ele descobrir o andamento da música.',
+    points: ['BPM, compasso e subdivisão', 'Descobre o tempo no toque', 'Barra de espaço liga e desliga'],
+  },
+];
+const facts = [
+  hurricane.status && { k: 'Status', v: hurricane.status },
+  hurricane.release && { k: 'Lançamento', v: hurricane.release },
+  hurricane.style && { k: 'Som', v: hurricane.style },
+  hurricane.credits && { k: 'Créditos', v: hurricane.credits },
+].filter(Boolean) as { k: string; v: string }[];
 ---
-<Base title="Guitarra e música: o lado metal da Troy"
-  description="Guitarrista e metaleira: os riffs dos vídeos, a música autoral i am troy e os apps que eu criei pra músicos, TABS by Troy e BandWay.">
+<Base title="Guitarra e música: Hurricane, TABS by Troy e BandWay"
+  description="O lado metal da Troy: Hurricane, a música autoral do projeto i am troy, e o TABS by Troy, com tablatura em Guitar Pro, afinador, acordes, mapa do braço e metrônomo grátis.">
   <header class="page-hero">
     <div class="wrap mu-hero">
       <div>
@@ -14,57 +51,94 @@ import { site, apps } from '../data/site';
         <h1>Guitarra & música</h1>
         <p class="lead">Antes de qualquer carta, tinha uma guitarra. Metal, rock e metalcore: os riffs dos meus vídeos são meus, e é daqui que vem o meu caos criativo.</p>
         <div class="mu-cta">
-          <a class="btn" href={site.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" /> Ouvir no YouTube</a>
-          <a class="btn btn--ghost" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Instagram</a>
+          <a class="btn" href="#hurricane">Hurricane <Icon name="arrow" /></a>
+          <a class="btn btn--ghost" href="#tabs">Ferramentas grátis pra guitarra</a>
         </div>
       </div>
       <img class="mu-amp" src="/img/amp.webp" alt="Amplificador com onda sonora em neon vermelho" width="700" height="933" />
     </div>
   </header>
 
-  <!-- MÚSICA AUTORAL -->
-  <section class="section">
-    <div class="wrap mu-own">
+  <!-- HURRICANE -->
+  <section class="section hur" id="hurricane">
+    <div class="hur__storm" aria-hidden="true"></div>
+    <div class="wrap hur__grid">
       <div>
-        <span class="kicker">Música autoral</span>
-        <h2 class="h2">i am troy</h2>
-        <p>Meu projeto solo de metal, com composição minha e músicos de estúdio. O primeiro lançamento está chegando.</p>
+        <span class="kicker">i am troy · música autoral</span>
+        <h2 class="hur__title">{hurricane.title}</h2>
+        <p class="hur__lead">A primeira música do i am troy, o meu projeto solo de metal, com composição minha.</p>
+        <p class="muted">Os bastidores saem no meu Instagram: quem me segue acompanha a música ganhando forma até o lançamento.</p>
         <p class="mu-hand">Chaos is where I create.</p>
       </div>
-      <div class="mu-soon">
-        <span class="mu-soon__tag">Em breve</span>
-        <p class="mu-soon__title">Primeiro single</p>
-        <p class="muted">Segue no Instagram pra saber o dia do lançamento.</p>
-        <a class="btn btn--bone btn--sm" href={site.social.instagram} target="_blank" rel="noopener">Me avisa</a>
-      </div>
+      <aside class="hur__card">
+        {facts.length > 0 && (
+          <dl class="hur__facts">{facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
+        )}
+        {hurricane.links.length > 0
+          ? <div class="hur__links">{hurricane.links.map((l) => <a class="btn btn--sm" href={l.url} target="_blank" rel="noopener">Ouvir no {l.name} <Icon name="external" size={14} /></a>)}</div>
+          : (
+            <>
+              <p class="hur__soon">Quer ouvir primeiro?</p>
+              <p class="muted">O lançamento sai primeiro no meu Instagram, com bastidores da gravação.</p>
+              <a class="btn btn--bone btn--sm" href={site.social.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={16} /> Me segue pra saber</a>
+            </>
+          )}
+      </aside>
     </div>
   </section>
 
-  <!-- APPS -->
-  <section class="section section--panel" id="apps">
+  <!-- TABS BY TROY -->
+  <section class="section section--panel" id="tabs">
     <div class="wrap">
-      <div class="section-head">
+      <div class="tb-head">
+        <img src={tabs.icon} alt="" width="88" height="88" />
         <div>
-          <span class="kicker">Feito por mim, pra músicos</span>
-          <h2 class="h2">Meus apps</h2>
-          <p>Ferramentas que eu criei porque eu mesma precisava delas.</p>
+          <span class="kicker">App grátis que eu criei</span>
+          <h2 class="h2">TABS by Troy</h2>
+          <p class="tb-lead">Tudo que eu queria ter quando comecei a tocar, num lugar só: transforma música em tablatura do Guitar Pro e ainda tem afinador, acordes, mapa do braço e metrônomo. Abre no navegador, no celular ou no computador.</p>
+        </div>
+        <a class="btn" href={tabs.url} target="_blank" rel="noopener">Abrir o TABS <Icon name="external" size={16} /></a>
+      </div>
+
+      <div class="tb-main">
+        <div class="tb-main__icon" aria-hidden="true">🎼</div>
+        <div>
+          <h3>Música vira tablatura</h3>
+          <p>Envie o áudio e receba a tab no Guitar Pro com os instrumentos separados: guitarra base, riff e solo. Ele detecta a afinação, mostra a cifra por compasso e toca a tab no navegador, com mixer e repetição de trecho. Já tem a tab? Abre arquivos .gp, .gp5, .gpx e MusicXML na hora.</p>
         </div>
       </div>
-      <div class="apps">
-        {apps.map((a, i) => (
-          <article class={`app app--${a.id}`}>
-            <div class="app__mark" aria-hidden="true">{a.icon ? <img src={a.icon} alt="" width="64" height="64" /> : <Icon name={i === 0 ? 'guitar' : 'bolt'} size={34} />}</div>
-            <span class="app__kicker">{a.kicker}</span>
-            <h3 class="app__name">{a.name}</h3>
-            <p class="app__tag">{a.tagline}</p>
-            <p class="muted">{a.description}</p>
-            {a.url
-              ? <a class={`btn ${i === 0 ? '' : 'btn--bone'}`} href={a.url} target="_blank" rel="noopener">{a.cta} <Icon name="external" size={16} /></a>
-              : <span class="btn btn--ghost" aria-disabled="true">Em breve</span>}
-          </article>
+
+      <nav class="tb-tabs" aria-label="Ferramentas do TABS">
+        {tools.map((t, i) => (
+          <button type="button" class="tb-tab" data-tool={t.id} aria-pressed={i === 0 ? 'true' : 'false'}>{t.name}</button>
         ))}
-      </div>
+      </nav>
+      {tools.map((t, i) => (
+        <article class={`tb-tool tb-tool--${t.id}`} data-panel={t.id} hidden={i !== 0}>
+          <figure class="tb-shot"><img src={t.img} alt={`Tela do ${t.name} no TABS by Troy`} width={t.w} height={t.h} loading="lazy" /></figure>
+          <div class="tb-copy">
+            <span class="tb-hand">{t.hand}</span>
+            <h3>{t.name}</h3>
+            <p>{t.text}</p>
+            <ul class="tb-points">{t.points.map((p) => <li><Icon name="check" size={16} /> {p}</li>)}</ul>
+            <a class="btn btn--sm" href={tabs.url} target="_blank" rel="noopener">Usar o {t.name} <Icon name="external" size={14} /></a>
+          </div>
+        </article>
+      ))}
     </div>
+  </section>
+
+  <!-- BANDWAY -->
+  <section class="section">
+    <div class="wrap"><div class="bw">
+      <div class="bw__mark"><img src={bandway.icon} alt="" width="72" height="72" /></div>
+      <div>
+        <span class="kicker">{bandway.kicker}</span>
+        <h2 class="h2">{bandway.name}</h2>
+        <p class="muted">{bandway.description}</p>
+      </div>
+      <a class="btn btn--ghost" href={bandway.url} target="_blank" rel="noopener">{bandway.cta} <Icon name="external" size={16} /></a>
+    </div></div>
   </section>
 
   <!-- MAGIC + MÚSICA -->
@@ -73,7 +147,7 @@ import { site, apps } from '../data/site';
       <div>
         <span class="kicker kicker--bone">Quando os dois mundos se encontram</span>
         <h2 class="h2">Cada cor de mana vira um riff</h2>
-        <p>Série nova juntando guitarra e Magic. E se você curte deckbuilding, o meu e-book ensina a montar deck como quem monta uma banda.</p>
+        <p>E se você curte deckbuilding, o meu e-book ensina a montar deck como quem monta uma banda.</p>
       </div>
       <a class="btn btn--bone" href="/setlist">Conhecer o e-book Setlist <Icon name="arrow" /></a>
     </div>
@@ -83,32 +157,74 @@ import { site, apps } from '../data/site';
 <style>
   .mu-hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
   .mu-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-  .mu-amp { border-radius: var(--radius); box-shadow: var(--shadow); max-width: 320px; justify-self: center; rotate: 2deg; }
-  .mu-own { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-  .mu-own h2 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
-  .mu-hand { font: 400 1.7rem/1.2 var(--font-hand); color: var(--red-hot); rotate: -2deg; }
-  .mu-soon { border: 2px dashed var(--red-hot); border-radius: var(--radius); padding: 26px; background: rgb(160 20 20 / .1); }
-  .mu-soon__tag { font: 700 .8rem/1 var(--font-label); letter-spacing: .16em; text-transform: uppercase; color: var(--red-hot); }
-  .mu-soon__title { font: 400 2rem/1.1 var(--font-display); margin: 10px 0 6px; }
-  .apps { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.5vw, 28px); }
-  .app { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 48px); border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; align-items: flex-start; }
-  .app::after { content: ''; position: absolute; width: 360px; height: 360px; right: -140px; top: -160px; border-radius: 50%; background: radial-gradient(circle, rgb(236 59 48 / .28), transparent 65%); pointer-events: none; }
-  .app--bandway { background: linear-gradient(150deg, #241a1a, #140f0f); }
-  .app--bandway::after { background: radial-gradient(circle, rgb(237 229 219 / .14), transparent 65%); }
-  .app__mark { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 14px; background: var(--red); color: #fff; margin-bottom: 22px; rotate: -4deg; overflow: hidden; }
-  .app__mark img { width: 100%; height: 100%; object-fit: cover; }
-  .app--bandway .app__mark img { object-fit: contain; padding: 6px; }
-  .app--bandway .app__mark { background: var(--bone); color: #140f0f; }
-  .app__kicker { font: 400 1.3rem/1 var(--font-hand); color: var(--faint); }
-  .app__name { font: 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--font-display); text-transform: none; letter-spacing: 0; margin: 10px 0 8px; }
-  .app__tag { font: 700 1.15rem/1.3 var(--font-label); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); }
-  .app .btn { margin-top: auto; }
-  .app p.muted { margin-bottom: 26px; }
+  .mu-amp { border-radius: var(--radius); box-shadow: var(--shadow); max-width: 300px; justify-self: center; rotate: 2deg; }
+  .mu-hand { font: 400 1.7rem/1.2 var(--font-hand); color: var(--red-hot); rotate: -2deg; margin-top: 18px; }
+  .kicker--bone { color: var(--bone); }
+
+  /* Hurricane */
+  .hur { overflow: hidden; }
+  .hur__storm { position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px; border-radius: 50%; background: repeating-radial-gradient(circle, rgb(160 20 20 / .22) 0 2px, transparent 2px 26px); animation: spin 60s linear infinite; pointer-events: none; mask: radial-gradient(circle, #000 30%, transparent 70%); }
+  @keyframes spin { to { rotate: 360deg; } }
+  .hur__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+  .hur__title { font-size: clamp(3.4rem, 10vw, 7rem); line-height: .9; margin: 10px 0 18px; text-shadow: 4px 4px 0 var(--red-deep); }
+  .hur__lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+  .hur__card { padding: clamp(22px, 3vw, 32px); border: 2px dashed var(--red-hot); border-radius: var(--radius); background: rgb(160 20 20 / .1); }
+  .hur__facts { margin: 0 0 18px; }
+  .hur__facts div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .hur__facts dt { font: 400 1.25rem/1.1 var(--font-hand); color: var(--red-hot); }
+  .hur__facts dd { margin: 0; }
+  .hur__soon { font: 400 1.8rem/1.1 var(--font-display); color: var(--bone); margin: 0 0 6px; }
+  .hur__links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* TABS */
+  .tb-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 3vw, 32px); align-items: center; margin-bottom: 28px; }
+  .tb-head img { width: 88px; height: 88px; border-radius: 20px; rotate: -4deg; box-shadow: var(--shadow); }
+  .tb-head h2 { margin: 6px 0 8px; }
+  .tb-lead { margin: 0; color: var(--muted); max-width: 68ch; }
+  .tb-main { display: grid; grid-template-columns: auto 1fr; gap: 18px; padding: 22px 24px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); margin-bottom: 28px; }
+  .tb-main__icon { font-size: 2.2rem; line-height: 1; }
+  .tb-main h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .tb-main p { margin: 0; color: var(--muted); }
+  .tb-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tb-tab { font: 400 1.25rem/1 var(--font-display); letter-spacing: .02em; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: pointer; transition: background-color .15s, border-color .15s; }
+  .tb-tab:hover { border-color: var(--red-hot); }
+  .tb-tab[aria-pressed='true'] { background: var(--red); border-color: var(--red-hot); color: #fff; }
+  .tb-tool { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+  .tb-tool[hidden] { display: none; }
+  .tb-tool--tuner, .tb-tool--metronomo { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+  .tb-tool--braco { grid-template-columns: 1fr; }
+  .tb-shot { margin: 0; }
+  .tb-shot img { border-radius: var(--radius); border: 1px solid var(--line-strong); box-shadow: 0 20px 50px -20px rgb(236 59 48 / .45); width: 100%; }
+  .tb-tool--tuner .tb-shot, .tb-tool--metronomo .tb-shot { max-width: 360px; justify-self: center; }
+  .tb-hand { font: 400 1.4rem/1 var(--font-hand); color: var(--red-hot); }
+  .tb-copy h3 { font: 400 clamp(2.2rem, 4vw, 3rem)/1 var(--font-display); text-transform: none; letter-spacing: 0; margin: 8px 0 12px; }
+  .tb-copy p { color: var(--muted); }
+  .tb-points { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
+  .tb-points li { display: flex; gap: 10px; align-items: baseline; }
+  .tb-points :global(svg) { color: var(--red-hot); flex: none; translate: 0 2px; }
+
+  /* BandWay */
+  .bw { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(16px, 3vw, 32px); align-items: center; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(150deg, #241a1a, #140f0f); }
+  .bw__mark { width: 72px; height: 72px; border-radius: 16px; background: var(--bone); display: grid; place-items: center; rotate: -4deg; }
+  .bw__mark img { width: 56px; height: 56px; object-fit: contain; }
+  .bw h2 { margin: 6px 0 6px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .bw p { margin: 0; max-width: 64ch; }
+
   .mu-mix { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
   .mu-mix p { margin: 0; max-width: 60ch; }
-  .kicker--bone { color: var(--bone); }
   @media (max-width: 860px) {
-    .mu-hero, .mu-own, .apps { grid-template-columns: 1fr; }
-    .mu-amp { max-width: 220px; order: -1; }
+    .mu-hero, .hur__grid, .tb-tool, .tb-tool--tuner, .tb-tool--metronomo, .tb-head, .bw { grid-template-columns: 1fr; }
+    .mu-amp { max-width: 200px; order: -1; }
+    .tb-tool--tuner .tb-shot, .tb-tool--metronomo .tb-shot { max-width: 280px; }
   }
 </style>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.tb-tab')];
+  const panels = [...document.querySelectorAll<HTMLElement>('.tb-tool')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== b.dataset.tool));
+    (window as any).troyTrack?.('tabs_tool_view', { tool: b.dataset.tool });
+  }));
+</script>
