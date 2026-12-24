@@ -9,9 +9,7 @@ import { site, twoHG, ebook, partners, playlist } from '../data/site';
 import { decks, latestDecks } from '../lib/data';
 
 const latest = latestDecks(8);
-const total = decks.length;
 const commanderCount = decks.filter((d) => d.format === 'commander').length;
-const pauperCount = decks.filter((d) => d.format === 'pauper').length;
 const newest = latest[0];
 const listening = playlist.listening || playlist.covers;
 const isListening = Boolean(playlist.listening);
@@ -30,21 +28,21 @@ const jsonLd = [
     image: `${site.domain}/img/troy.webp`,
     jobTitle: 'Criadora de conteúdo de Magic: The Gathering e guitarrista',
     sameAs: Object.values(site.social), email: `mailto:${site.email}`,
-    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Pauper', 'Heavy metal', 'Guitarra', 'Desenvolvimento de jogos'],
+    knowsAbout: ['Magic: The Gathering', 'Commander (EDH)', 'Heavy metal', 'Guitarra', 'Desenvolvimento de jogos'],
   },
 ];
 
 const sheet = [
   { k: 'Classe', v: 'Bardo metaleiro: guitarra no colo, deck na mesa' },
-  { k: 'Formato', v: 'Commander, com uma quedinha por Pauper' },
+  { k: 'Formato', v: 'Commander, sempre. É o meu core' },
   { k: 'Trilha', v: 'Metal no talo, enquanto embaralha' },
   { k: 'Side quests', v: 'Apps 2HG, TABS e BandWay, e o jogo Ordo Custodum' },
   { k: 'Lema', v: site.tagline },
 ];
 ---
 <Base
-  title="Troy: decks de Commander e Pauper, Magic e metal"
-  description={`Hey, I'm Troy! ${total} decks de Magic (Commander e Pauper) prontos pra copiar e montar, separados por cor. App de 2HG, riff pesado, e-book de deckbuilding e cupons de desconto.`}
+  title="Troy: decks de Commander, Magic e metal"
+  description={`Hey, I'm Troy! ${commanderCount} decks de Commander prontos pra copiar e montar, separados por cor. App de 2HG, riff pesado, e-book de deckbuilding e cupons de desconto.`}
   jsonLd={jsonLd}
 >
   <Fragment slot="head">
@@ -78,12 +76,11 @@ const sheet = [
           {['W', 'U', 'B', 'R', 'G'].map((c) => (
             <a href={`/decks-commander?cores=${c}`} class="finder__pip"><Pips colors={[c]} size="1.35rem" /></a>
           ))}
-          <a href="/decks-pauper" class="finder__pauper">Pauper</a>
         </div>
 
         <dl class="stats">
           <div><dt>Decks Commander</dt><dd>{commanderCount}</dd></div>
-          <div><dt>Decks Pauper</dt><dd>{pauperCount}</dd></div>
+          <div><dt>Apps grátis</dt><dd>3</dd></div>
           <div><dt>Cupom nas lojas</dt><dd>{site.coupon}</dd></div>
         </dl>
       </div>
@@ -282,7 +279,7 @@ const sheet = [
         <li><a class="world" href="/decks-commander">
           <img src="/img/setlist/art-purple.webp" alt="" width="900" height="863" loading="lazy" />
           <span class="world__k">Magic</span><span class="world__t">Decks & deckbuilding</span>
-          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper, o app 2HG e o e-book Setlist.</span></a></li>
+          <span class="world__d">{commanderCount} decks de Commander, o app 2HG e o e-book Setlist.</span></a></li>
         <li><a class="world" href="/musica">
           <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
           <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
@@ -350,8 +347,6 @@ const sheet = [
   .finder__colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font: 400 1.25rem/1 var(--font-hand); color: var(--muted); }
   .finder__pip { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); transition: transform .15s, border-color .15s; }
   .finder__pip:hover { transform: translateY(-2px); border-color: var(--red-hot); }
-  .finder__pauper { font: 700 .8rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; padding: 0 14px; height: 40px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); text-decoration: none; color: var(--text); }
-  .finder__pauper:hover { border-color: var(--red-hot); }
 
   .stats { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; margin: 30px 0 0; border-top: 1px solid var(--line); padding-top: 20px; }
   .stats div { padding-right: clamp(20px, 3vw, 40px); margin-right: clamp(20px, 3vw, 40px); border-right: 1px solid var(--line); }

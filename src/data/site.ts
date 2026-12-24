@@ -6,7 +6,7 @@ export const site = {
   domain: 'https://www.iamtroy.com.br',
   tagline: 'Nothing is true, everything is permitted',
   description:
-    'Decks de Commander e Pauper prontos pra copiar, riffs de metal e apps pra jogadores e músicos. Listas completas dos vídeos da Troy, separadas por cor.',
+    'Decks de Commander prontos pra copiar, riffs de metal e apps pra jogadores e músicos. Listas completas dos vídeos da Troy, separadas por cor.',
   email: 'troy@iamtroy.com.br',
   coupon: 'TROY',
   social: {
