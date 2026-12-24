@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import DeckCard from '../components/DeckCard.astro';
 import Icon from '../components/Icon.astro';
-import { site } from '../data/site';
+import { site, twoHG } from '../data/site';
 import { decks, latestDecks } from '../lib/data';
 
 const latest = latestDecks(8);
@@ -72,7 +72,7 @@ const jsonLd = [
         <li><a class="world world--magic" href="/decks-commander">
           <img src="/img/setlist/art-red.webp" alt="" width="900" height="863" loading="lazy" />
           <span class="world__k">Magic</span><span class="world__t">Decks & deckbuilding</span>
-          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper e o e-book Setlist.</span></a></li>
+          <span class="world__d">{commanderCount} decks de Commander, {pauperCount} de Pauper, o app 2HG by Troy e o e-book Setlist.</span></a></li>
         <li><a class="world world--music" href="/musica">
           <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
           <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
@@ -98,6 +98,20 @@ const jsonLd = [
         <p>Guia ilustrado pra quem tá começando. Regra do 8, curva de mana, brackets e um deck real desmontado faixa por faixa.</p>
       </div>
       <a class="btn btn--bone" href="/setlist">Conhecer o e-book <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- APP 2HG -->
+  <section class="section section--tight section--panel">
+    <div class="wrap hg">
+      <img class="hg__logo" src={twoHG.icon} alt="" width="400" height="330" loading="lazy" />
+      <div class="hg__copy">
+        <span class="kicker">{twoHG.kicker}</span>
+        <h2 class="h2">{twoHG.name}</h2>
+        <p class="hg__tag">{twoHG.tagline}</p>
+        <p class="muted">{twoHG.description}</p>
+      </div>
+      <a class="btn" href={twoHG.url} target="_blank" rel="noopener">{twoHG.cta} <Icon name="external" size={16} /></a>
     </div>
   </section>
 
@@ -128,6 +142,12 @@ const jsonLd = [
 </Base>
 
 <style>
+  .hg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(20px, 4vw, 48px); align-items: center; }
+  .hg__logo { width: clamp(110px, 14vw, 170px); height: auto; }
+  .hg__copy h2 { margin: 8px 0 6px; }
+  .hg__tag { font: 700 1.05rem/1.3 var(--font-label); letter-spacing: .04em; text-transform: uppercase; color: var(--bone); margin-bottom: 8px; }
+  .hg__copy p.muted { margin: 0; max-width: 60ch; }
+  @media (max-width: 760px) { .hg { grid-template-columns: 1fr; justify-items: start; } }
 
   .worlds { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .world { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 340px; padding: 22px; border-radius: var(--radius); overflow: hidden; text-decoration: none; isolation: isolate; border: 1px solid var(--line); transition: transform .2s, border-color .2s; }

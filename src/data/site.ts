@@ -69,6 +69,18 @@ export const apps = [
 
 ];
 
+// App de Magic (fica no menu Magic e na home, não na página de música)
+export const twoHG = {
+  name: '2HG by Troy',
+  url: 'https://2hg.iamtroy.com.br',
+  icon: '/img/app-2hg.svg',
+  kicker: 'App de Two-Headed Giant',
+  tagline: '2HG só com decks precon',
+  description:
+    'Contador de vida pra dupla, mesas por QR code, ligas, rankings e sinergia entre os precons. Tudo que a mesa de Gigante de Duas Cabeças precisa.',
+  cta: 'Abrir o 2HG',
+};
+
 // ====== PARCERIAS ======
 export const partners = [
   { name: 'Deal Cards', logo: '/img/parceiros/dealcards.webp', url: 'https://www.dealcards.com.br', note: '' },
