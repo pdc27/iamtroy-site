@@ -7,7 +7,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*", "/rpg", "/rpg.html"]
   },
   // Pedidos do /pedido: o Worker envia pelo SMTP da Titan, de troy@ para troy@.
   // A senha NÃO fica aqui: é o secret SMTP_PASSWORD, cadastrado no painel do Cloudflare

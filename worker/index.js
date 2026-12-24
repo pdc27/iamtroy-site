@@ -121,6 +121,10 @@ export default {
       if (request.method !== 'POST') return json({ success: false }, 405);
       return handleRecado(request, env);
     }
+    // Página de RPG saiu do site (dez/2026): manda pra home.
+    if (url.pathname === '/rpg' || url.pathname === '/rpg.html') {
+      return Response.redirect(`${url.origin}/`, 301);
+    }
     return env.ASSETS.fetch(request);
   },
 };
