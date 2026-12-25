@@ -68866,5 +68866,382 @@
   "cover": "https://cards.scryfall.io/art_crop/front/a/8/a873dbe5-d95a-4ecb-ac0a-8dc6c40f3576.jpg?1783915610",
   "created": "2026-12-22T00:28:05.864385+00:00",
   "updated": "2026-12-22T00:28:05.864385+00:00"
+ },
+ {
+  "name": "Daxos of Meletis",
+  "category": "azorius",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/a60b645f-15d4-4324-ba04-b8b41d21b674?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "daxos-of-meletis",
+  "cards": [
+   {
+    "n": "Daxos of Meletis",
+    "q": 1
+   },
+   {
+    "n": "Approach of the Second Sun",
+    "q": 1
+   },
+   {
+    "n": "Scroll Rack",
+    "q": 1
+   },
+   {
+    "n": "Sensei's Divining Top",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Opt",
+    "q": 1
+   },
+   {
+    "n": "Fact or Fiction",
+    "q": 1
+   },
+   {
+    "n": "Dig Through Time",
+    "q": 1
+   },
+   {
+    "n": "Windfall",
+    "q": 1
+   },
+   {
+    "n": "Echo of Eons",
+    "q": 1
+   },
+   {
+    "n": "Rhystic Study",
+    "q": 1
+   },
+   {
+    "n": "Mystic Remora",
+    "q": 1
+   },
+   {
+    "n": "Mystical Tutor",
+    "q": 1
+   },
+   {
+    "n": "Personal Tutor",
+    "q": 1
+   },
+   {
+    "n": "Counterspell",
+    "q": 1
+   },
+   {
+    "n": "Swan Song",
+    "q": 1
+   },
+   {
+    "n": "Dovin's Veto",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Negate",
+    "q": 1
+   },
+   {
+    "n": "Teferi's Protection",
+    "q": 1
+   },
+   {
+    "n": "Silence",
+    "q": 1
+   },
+   {
+    "n": "Spell Queller",
+    "q": 1
+   },
+   {
+    "n": "Wall of Omens",
+    "q": 1
+   },
+   {
+    "n": "Spirited Companion",
+    "q": 1
+   },
+   {
+    "n": "Esper Sentinel",
+    "q": 1
+   },
+   {
+    "n": "Grand Abolisher",
+    "q": 1
+   },
+   {
+    "n": "Solemn Simulacrum",
+    "q": 1
+   },
+   {
+    "n": "Reflector Mage",
+    "q": 1
+   },
+   {
+    "n": "Deputy of Detention",
+    "q": 1
+   },
+   {
+    "n": "Archon of Emeria",
+    "q": 1
+   },
+   {
+    "n": "Brightling",
+    "q": 1
+   },
+   {
+    "n": "Sun Titan",
+    "q": 1
+   },
+   {
+    "n": "Dream Trawler",
+    "q": 1
+   },
+   {
+    "n": "Thassa's Oracle",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Whispersilk Cloak",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Fateful Absence",
+    "q": 1
+   },
+   {
+    "n": "Cyclonic Rift",
+    "q": 1
+   },
+   {
+    "n": "Oblivion Ring",
+    "q": 1
+   },
+   {
+    "n": "Detention Sphere",
+    "q": 1
+   },
+   {
+    "n": "Elspeth Conquers Death",
+    "q": 1
+   },
+   {
+    "n": "Supreme Verdict",
+    "q": 1
+   },
+   {
+    "n": "Wrath of God",
+    "q": 1
+   },
+   {
+    "n": "Austere Command",
+    "q": 1
+   },
+   {
+    "n": "Ghostly Prison",
+    "q": 1
+   },
+   {
+    "n": "Propaganda",
+    "q": 1
+   },
+   {
+    "n": "Sphere of Safety",
+    "q": 1
+   },
+   {
+    "n": "Teferi, Hero of Dominaria",
+    "q": 1
+   },
+   {
+    "n": "Narset, Parter of Veils",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Azorius Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Progress",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Thought Vessel",
+    "q": 1
+   },
+   {
+    "n": "Commander's Sphere",
+    "q": 1
+   },
+   {
+    "n": "Wayfarer's Bauble",
+    "q": 1
+   },
+   {
+    "n": "Smothering Tithe",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Hallowed Fountain",
+    "q": 1
+   },
+   {
+    "n": "Glacial Fortress",
+    "q": 1
+   },
+   {
+    "n": "Adarkar Wastes",
+    "q": 1
+   },
+   {
+    "n": "Port Town",
+    "q": 1
+   },
+   {
+    "n": "Prairie Stream",
+    "q": 1
+   },
+   {
+    "n": "Irrigated Farmland",
+    "q": 1
+   },
+   {
+    "n": "Azorius Chancery",
+    "q": 1
+   },
+   {
+    "n": "Mystic Gate",
+    "q": 1
+   },
+   {
+    "n": "Celestial Colonnade",
+    "q": 1
+   },
+   {
+    "n": "Deserted Beach",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Reliquary Tower",
+    "q": 1
+   },
+   {
+    "n": "Castle Vantress",
+    "q": 1
+   },
+   {
+    "n": "Castle Ardenvale",
+    "q": 1
+   },
+   {
+    "n": "Otawara, Soaring City",
+    "q": 1
+   },
+   {
+    "n": "Eiganjo, Seat of the Empire",
+    "q": 1
+   },
+   {
+    "n": "Island",
+    "q": 8
+   },
+   {
+    "n": "Plains",
+    "q": 8
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Daxos of Meletis"
+  ],
+  "colors": [
+   "W",
+   "U"
+  ],
+  "curve": [
+   0,
+   15,
+   19,
+   17,
+   5,
+   3,
+   6
+  ],
+  "avgCmc": 2.74,
+  "bracket": 5,
+  "priceUsd": 522.39,
+  "cover": "https://cards.scryfall.io/art_crop/front/d/2/d2eca63b-7fb2-4a69-84dd-aa0a038a2f8a.jpg?1783923230",
+  "created": "2026-12-22T22:24:16.395392+00:00",
+  "updated": "2026-12-22T22:24:16.395392+00:00"
  }
 ]
