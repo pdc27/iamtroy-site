@@ -37,6 +37,17 @@ export const ebook = {
 // ====== FORMULÁRIO DE PEDIDO (página /pedido, não listada) ======
 // Envio pelo próprio Cloudflare (worker/index.js → /api/pedido), via SMTP da Titan.
 // Liga quando o secret SMTP_PASSWORD estiver cadastrado no Worker.
+// ====== CONTADOR PERSONALIZADO (produto físico) ======
+// image: coloque a foto em public/img/loja/ e o caminho aqui (ex.: '/img/loja/contador.webp').
+export const contador = {
+  name: 'Contador personalizado',
+  price: 'R$ 66,66',
+  shipping: '+ frete',
+  image: '',
+  text: 'Um contador feito sob encomenda, do jeito que você pedir, pra levar pra mesa e ninguém confundir com o de mais ninguém.',
+  points: ['Personalizado do seu jeito', 'Feito sob encomenda pela Troy', 'Envio pra todo o Brasil'],
+};
+
 export const orderForm = {
   enabled: true,
 };

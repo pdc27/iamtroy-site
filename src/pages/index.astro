@@ -6,7 +6,7 @@ import Pips from '../components/Pips.astro';
 import Playlist from '../components/Playlist.astro';
 import YouTubeChannel from '../components/YouTubeChannel.astro';
 import RecadoForm from '../components/RecadoForm.astro';
-import { site, twoHG, ebook, partners, playlist } from '../data/site';
+import { site, twoHG, ebook, partners, playlist, contador } from '../data/site';
 import { decks, latestDecks } from '../lib/data';
 
 const latest = latestDecks(8);
@@ -228,6 +228,13 @@ const sheet = [
           <p class="tickets__note">Comprou o e-book? O valor dele vira desconto em qualquer pacote.</p>
         </div>
       </div>
+
+      <a class="ctr" href="/loja#contador">
+        <span class="ctr__new">Novo</span>
+        <span class="ctr__body"><b>{contador.name}</b><span>Feito sob encomenda, do seu jeito, pra sua mesa.</span></span>
+        <span class="ctr__price">{contador.price} <small>{contador.shipping}</small></span>
+        <span class="btn btn--sm">Encomendar <Icon name="arrow" size={16} /></span>
+      </a>
     </div>
   </section>
 
@@ -426,6 +433,16 @@ const sheet = [
   .ordo__type { font: 400 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 'VT323', ui-monospace, monospace; color: var(--bone); }
   .ordo__type span { color: var(--red-hot); animation: blink 1s infinite steps(1); }
   .ordo__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+  /* ---------- Contador na loja ---------- */
+  .ctr { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 18px 22px; border-radius: var(--radius); border: 2px dashed var(--red-hot); background: rgb(160 20 20 / .1); color: var(--text); text-decoration: none; transition: background-color .2s; }
+  .ctr:hover { background: rgb(160 20 20 / .2); }
+  .ctr__new { padding: 6px 12px; border-radius: 999px; background: var(--bone); color: #140f0f; font: 700 .75rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; rotate: -4deg; }
+  .ctr__body { flex: 1 1 260px; display: grid; gap: 2px; }
+  .ctr__body b { font: 400 1.6rem/1.05 var(--font-display); color: var(--bone); }
+  .ctr__body span { color: var(--muted); }
+  .ctr__price { font: 400 2rem/1 var(--font-display); color: #fff; }
+  .ctr__price small { font: 700 .75rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
   /* ---------- 2HG em destaque ---------- */
   .hg2 { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 104px) 0; background: radial-gradient(50% 80% at 80% 50%, rgb(236 59 48 / .35), transparent 70%), linear-gradient(160deg, #3a0707, #140606 70%); border-block: 1px solid #5a1010; }

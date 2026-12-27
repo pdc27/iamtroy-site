@@ -2,16 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
-import { site, ebook } from '../data/site';
+import RecadoForm from '../components/RecadoForm.astro';
+import { site, ebook, contador } from '../data/site';
 ---
-<Base title="Loja da Troy: e-book e montagem de deck de Commander"
-  description="E-book Setlist de deckbuilding de Commander e pacotes em que a Troy monta ou ajusta o seu deck e explica cada escolha.">
+<Base title="Loja da Troy: e-book, contador personalizado e montagem de deck"
+  description="E-book Setlist de deckbuilding de Commander, contador personalizado feito sob encomenda e pacotes em que a Troy monta ou ajusta o seu deck.">
   <header class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Loja' }]} />
       <span class="kicker">Feito à mão, com distorção</span>
       <h1>Loja</h1>
-      <p class="lead">Tudo o que eu vendo fica aqui: o e-book pra você aprender a montar deck e os pacotes em que eu monto com você.</p>
+      <p class="lead">Tudo o que eu vendo fica aqui: o e-book pra você aprender a montar deck, o contador personalizado pra sua mesa e os pacotes em que eu monto com você.</p>
     </div>
   </header>
 
@@ -34,7 +35,31 @@ import { site, ebook } from '../data/site';
     </div>
   </section>
 
-  <section class="section section--panel">
+  <section class="section section--panel" id="contador">
+    <div class="wrap ct">
+      <div class="ct__art">
+        {contador.image
+          ? <img src={contador.image} alt={contador.name} width="900" height="900" loading="lazy" />
+          : <div class="ct__mock" aria-hidden="true"><span class="ct__life">40</span><span class="ct__name">seu nome aqui</span></div>}
+        <span class="ct__badge">Novo</span>
+      </div>
+      <div>
+        <span class="kicker">Feito sob encomenda</span>
+        <h2 class="h2">{contador.name}</h2>
+        <p>{contador.text}</p>
+        <ul class="ct__points">{contador.points.map((p) => <li><Icon name="check" size={16} /> {p}</li>)}</ul>
+        <p class="ct__price">{contador.price} <small>{contador.shipping}</small></p>
+        <div class="ct__how">
+          <p class="ct__step"><b>1</b> Você me conta como quer o seu e manda o CEP.</p>
+          <p class="ct__step"><b>2</b> Eu respondo com o valor do frete e o pagamento.</p>
+          <p class="ct__step"><b>3</b> Faço o seu contador e envio pra você.</p>
+        </div>
+        <RecadoForm tipo="contador" submit="Encomendar o meu" done="Pedido recebido! Em breve eu te respondo com o frete e o pagamento." compact />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <div class="section-head">
         <div>
@@ -75,5 +100,20 @@ import { site, ebook } from '../data/site';
   .lj-tickets p { margin: 0; flex: 1; }
   .lj-tprice { margin-top: 14px; padding-top: 14px; border-top: 2px dashed currentColor; font: 400 2rem/1 var(--font-display); }
   .lj-contact { margin-top: 20px; }
-  @media (max-width: 860px) { .lj-book { grid-template-columns: 1fr; } .lj-cover { max-width: 260px; } }
+  .ct { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+  .ct__art { position: relative; max-width: 380px; width: 100%; justify-self: center; position: sticky; top: 100px; }
+  .ct__art img { border-radius: var(--radius); box-shadow: var(--shadow); rotate: -2deg; }
+  .ct__mock { aspect-ratio: 1; border-radius: 28px; rotate: -3deg; display: grid; place-content: center; text-align: center; gap: 4px; background: radial-gradient(circle at 50% 40%, #3a0707, #120808 70%); border: 3px solid var(--red); box-shadow: var(--shadow), inset 0 0 60px rgb(236 59 48 / .25); }
+  .ct__life { font: 400 clamp(6rem, 18vw, 9rem)/.9 var(--font-display); color: var(--bone); text-shadow: 4px 4px 0 var(--red-deep); }
+  .ct__name { font: 400 1.6rem/1 var(--font-hand); color: var(--red-hot); }
+  .ct__badge { position: absolute; top: -10px; right: -6px; rotate: 8deg; padding: 8px 14px; border-radius: 999px; background: var(--bone); color: #140f0f; font: 700 .8rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; box-shadow: var(--shadow); }
+  .ct__points { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
+  .ct__points li { display: flex; gap: 10px; align-items: baseline; }
+  .ct__points :global(svg) { color: var(--red-hot); flex: none; translate: 0 2px; }
+  .ct__price { font: 400 2.6rem/1 var(--font-display); color: #fff; margin: 18px 0; }
+  .ct__price small { font: 700 .9rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ct__how { display: grid; gap: 8px; margin: 0 0 22px; }
+  .ct__step { margin: 0; display: flex; gap: 12px; align-items: center; color: var(--muted); }
+  .ct__step b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font-size: .85rem; }
+  @media (max-width: 860px) { .lj-book, .ct { grid-template-columns: 1fr; } .lj-cover { max-width: 260px; } .ct__art { position: static; max-width: 260px; } }
 </style>

@@ -2,7 +2,7 @@
 // Formulário curto que chega no e-mail da Troy (worker → /api/recado).
 // tipo: 'sugestao' (comandante pro próximo vídeo), 'ordo' (lista do jogo) ou 'recado'.
 interface Props {
-  tipo: 'sugestao' | 'ordo' | 'recado';
+  tipo: 'sugestao' | 'ordo' | 'recado' | 'contador';
   submit: string;
   done: string;
   doneHand?: string;
@@ -19,11 +19,20 @@ const id = `rf-${tipo}`;
       <label>Qual comandante?<input name="comandante" required maxlength="120" placeholder="Ex.: Atraxa, Grand Unifier" autocomplete="off" /></label>
     )}
     <div class="rf__row">
-      <label>Seu nome<input name="nome" maxlength="80" autocomplete="given-name" placeholder="Como te chamo?" /></label>
+      <label>Seu nome<input name="nome" required={tipo === 'contador'} maxlength="80" autocomplete="given-name" placeholder="Como te chamo?" /></label>
       <label>Seu e-mail<input name="email" type="email" required maxlength="120" autocomplete="email" placeholder="voce@email.com" /></label>
     </div>
     {tipo === 'sugestao' && (
       <label>Por que esse? <span class="rf__opt">(opcional)</span><textarea name="mensagem" rows="2" maxlength="1000" placeholder="Orçamento, estilo, aquela carta que você ama…"></textarea></label>
+    )}
+    {tipo === 'contador' && (
+      <>
+        <div class="rf__row">
+          <label>CEP<input name="cep" required inputmode="numeric" maxlength="9" pattern="\d{5}-?\d{3}" autocomplete="postal-code" placeholder="00000-000" /></label>
+          <label>WhatsApp <span class="rf__opt">(opcional)</span><input name="whatsapp" type="tel" maxlength="20" autocomplete="tel" placeholder="(11) 90000-0000" /></label>
+        </div>
+        <label>Como você quer o seu?<textarea name="mensagem" rows="3" maxlength="2000" required placeholder="Nome, comandante, cores, frase… me conta a sua ideia"></textarea></label>
+      </>
     )}
     {tipo === 'recado' && (
       <label>Mensagem<textarea name="mensagem" rows="3" maxlength="2000" required placeholder="Pode mandar: dúvida de deck, banda pra eu ouvir, parceria…"></textarea></label>
