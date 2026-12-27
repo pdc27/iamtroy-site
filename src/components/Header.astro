@@ -25,7 +25,13 @@ const nav: Group[] = [
       { href: bandway.url, label: 'BandWay', external: true },
     ],
   },
-  { label: 'Meu jogo', href: '/ordo-custodum', match: ['/ordo-custodum'] },
+  {
+    label: 'Jogos', href: '/ritual-errado', match: ['/ritual-errado', '/ordo-custodum'],
+    items: [
+      { href: '/ritual-errado', label: 'Ritual Errado' },
+      { href: '/ordo-custodum', label: 'Ordo Custodum' },
+    ],
+  },
   { label: 'Loja', href: '/loja', match: ['/loja'] },
   { label: 'Parcerias', href: '/parcerias', match: ['/parcerias'] },
 ];
