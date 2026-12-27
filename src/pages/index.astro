@@ -4,6 +4,7 @@ import DeckCard from '../components/DeckCard.astro';
 import Icon from '../components/Icon.astro';
 import Pips from '../components/Pips.astro';
 import Playlist from '../components/Playlist.astro';
+import YouTubeChannel from '../components/YouTubeChannel.astro';
 import RecadoForm from '../components/RecadoForm.astro';
 import { site, twoHG, ebook, partners, playlist } from '../data/site';
 import { decks, latestDecks } from '../lib/data';
@@ -170,6 +171,9 @@ const sheet = [
       </div>
     </div>
   </section>
+
+  <!-- YOUTUBE -->
+  <YouTubeChannel />
 
   <!-- LOJA -->
   <section class="section shop">

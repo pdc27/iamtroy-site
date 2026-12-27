@@ -110,12 +110,36 @@ async function handleRecado(request, env) {
   });
 }
 
+import { fetchVideos } from './youtube.js';
+
+// Lista de vídeos do canal, guardada no cache da Cloudflare por 30 min.
+async function handleVideos(request, ctx) {
+  const cache = caches.default;
+  const key = new Request(new URL('/api/videos', request.url).toString());
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  try {
+    const list = await fetchVideos();
+    const res = new Response(JSON.stringify(list), {
+      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=1800' },
+    });
+    ctx.waitUntil(cache.put(key, res.clone()));
+    return res;
+  } catch {
+    return json({ success: false }, 502);
+  }
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/pedido') {
       if (request.method !== 'POST') return json({ success: false }, 405);
       return handlePedido(request, env);
+    }
+    if (url.pathname === '/api/videos') {
+      if (request.method !== 'GET') return json({ success: false }, 405);
+      return handleVideos(request, ctx);
     }
     if (url.pathname === '/api/recado') {
       if (request.method !== 'POST') return json({ success: false }, 405);
