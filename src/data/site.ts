@@ -85,6 +85,7 @@ export const twoHG = {
 // TODO(Troy): preencha quando tiver. Campo vazio não aparece no site.
 export const hurricane = {
   title: 'Hurricane',
+  ep: 'Shattered',
   status: 'Em produção', // ex.: 'Lançamento em 13/03' ou 'Já disponível'
   release: '', // data por extenso, ex.: '13 de março de 2027'
   style: '', // ex.: 'Heavy metal com pegada de metalcore'
