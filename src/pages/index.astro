@@ -38,7 +38,7 @@ const sheet = [
   { k: 'Classe', v: 'Bardo metaleiro: guitarra no colo, deck na mesa' },
   { k: 'Formato', v: 'Commander, sempre. É o meu core' },
   { k: 'Trilha', v: 'Metal no talo, enquanto embaralha' },
-  { k: 'Side quests', v: 'Apps 2HG, TABS e BandWay, e o jogo Ordo Custodum' },
+  { k: 'Side quests', v: 'Apps 2HG, TABS e BandWay, e o jogo Ritual Errado' },
   { k: 'Lema', v: site.tagline },
 ];
 ---
@@ -47,10 +47,6 @@ const sheet = [
   description={`Hey, I'm Troy! ${commanderCount} decks de Commander prontos pra copiar e montar, separados por cor. App de 2HG, riff pesado, e-book de deckbuilding e cupons de desconto.`}
   jsonLd={jsonLd}
 >
-  <Fragment slot="head">
-    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
-  </Fragment>
-
   <!-- HERO -->
   <section class="hero">
     <div class="hero__bg" aria-hidden="true">
@@ -112,6 +108,28 @@ const sheet = [
       </div>
       <div class="deck-grid">
         {latest.map((d, i) => <DeckCard deck={d} eager={i < 4} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUAL ERRADO -->
+  <section class="ritual">
+    <div class="wrap ritual__grid">
+      <a class="ritual__art" href="/ritual-errado" aria-label="Entrar no jogo Ritual Errado">
+        <img src="/ritual-errado/capa.jpg" alt="Capa do jogo Ritual Errado, com a Troy e o gato Drogon" width="1200" height="630" loading="lazy" />
+      </a>
+      <div class="ritual__copy">
+        <span class="kicker">Meu jogo novo · grátis</span>
+        <h2 class="h2">Tem um demônio no meu sofá</h2>
+        <p>Belzebeto foi o maior astro do Circo de Brasamarga. Tocou trezentos anos em pé. Na noite em que pediu uma cadeira, a plateia riu. Ele foi embora no meio da música, e a cidade inteira apagou.</p>
+        <p>Aí eu e o Drogon, meu gato, tocamos um disco ao contrário. Abriu um portal na sala, e adivinha quem sentou no sofá.</p>
+        <ul>
+          <li><b>Explore</b> e junte as pistas com o Drogon, a Valente e a Skye.</li>
+          <li><b>Toque</b> pra acender a cidade: eu na guitarra, ele na bateria.</li>
+          <li><b>Colecione</b> 6 cartas que contam a história desse mundo.</li>
+        </ul>
+        <a class="btn" href="/ritual-errado">Entrar no jogo <Icon name="arrow" /></a>
+        <p class="ritual__note">Capítulo 1 no ar. Joga no celular e no PC, sem instalar nada.</p>
       </div>
     </div>
   </section>
@@ -238,26 +256,6 @@ const sheet = [
     </div>
   </section>
 
-  <!-- ORDO CUSTODUM -->
-  <section class="ordo">
-    <div class="ordo__scan" aria-hidden="true"></div>
-    <div class="wrap ordo__grid">
-      <a class="ordo__art" href="/ordo-custodum" aria-label="Conhecer o Ordo Custodum">
-        <img src="/img/ordo/keyart.png" alt="" width="1280" height="720" loading="lazy" />
-      </a>
-      <div class="ordo__copy">
-        <span class="kicker">Meu jogo · em desenvolvimento</span>
-        <h2 class="ordo__title">Ordo Custodum</h2>
-        <p class="ordo__type">O mundo vai acabar. Você tem 7 dias.<span aria-hidden="true">_</span></p>
-        <p class="muted">Puzzle e investigação em pixel art, inspirado no Inferno de Dante. Eu tô criando cada enigma, e ele vai sair na Steam.</p>
-        <div class="ordo__cta">
-          <a class="btn" href="/ordo-custodum">Conhecer o jogo <Icon name="arrow" /></a>
-          <a class="btn btn--ghost" href="/ordo-custodum#lista">Avise-me no lançamento</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- PLAYLIST + FALA COMIGO -->
   <section class="section talk">
     <div class={`wrap talk__grid ${isListening ? '' : 'talk__grid--solo'}`}>
@@ -297,10 +295,10 @@ const sheet = [
           <img src="/img/amp.webp" alt="" width="700" height="933" loading="lazy" />
           <span class="world__k">Música</span><span class="world__t">Guitarra & apps</span>
           <span class="world__d">Hurricane, minha música autoral, e o app TABS com afinador, acordes e metrônomo.</span></a></li>
-        <li><a class="world" href="/ordo-custodum">
-          <img src="/img/ordo/keyart.png" alt="" width="1280" height="720" loading="lazy" style="image-rendering: pixelated" />
-          <span class="world__k">Meu jogo</span><span class="world__t">Ordo Custodum</span>
-          <span class="world__d">Puzzle em pixel art no Inferno de Dante, em breve na Steam.</span></a></li>
+        <li><a class="world" href="/ritual-errado">
+          <img src="/ritual-errado/capa.jpg" alt="" width="1200" height="630" loading="lazy" style="filter: brightness(.45)" />
+          <span class="world__k">Meu jogo</span><span class="world__t">Ritual Errado</span>
+          <span class="world__d">Eu, três gatos e um demônio que não sai do sofá. Grátis no navegador.</span></a></li>
         <li><a class="world" href="/parcerias">
           <img src="/img/setlist/art-forest.webp" alt="" width="900" height="863" loading="lazy" />
           <span class="world__k">Parcerias</span><span class="world__t">Cupom {site.coupon}</span>
@@ -422,17 +420,18 @@ const sheet = [
   .tickets .btn { align-self: flex-start; }
   .tickets__note { margin: 0; font-size: .85rem; color: rgb(237 229 219 / .7); }
 
-  /* ---------- Ordo ---------- */
-  .ordo { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 100px) 0; background: radial-gradient(60% 90% at 20% 50%, rgb(110 12 12 / .5), transparent 70%), #080606; border-block: 1px solid var(--line); }
-  .ordo__scan { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgb(0 0 0 / .35) 0 2px, transparent 2px 4px); pointer-events: none; }
-  .ordo__grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
-  .ordo__art { display: block; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; box-shadow: 0 0 0 6px rgb(12 10 10), 0 0 60px -10px rgb(236 59 48 / .5); }
-  .ordo__art img { image-rendering: pixelated; width: 100%; transition: transform .5s; }
-  .ordo__art:hover img { transform: scale(1.03); }
-  .ordo__title { font-size: clamp(2.6rem, 6vw, 4.4rem); margin: 12px 0 8px; text-shadow: 3px 3px 0 var(--red-deep); }
-  .ordo__type { font: 400 clamp(1.4rem, 2.6vw, 1.9rem)/1.2 'VT323', ui-monospace, monospace; color: var(--bone); }
-  .ordo__type span { color: var(--red-hot); animation: blink 1s infinite steps(1); }
-  .ordo__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .ritual { padding: clamp(48px, 7vw, 88px) 0; background: repeating-conic-gradient(from 0deg at 50% 110%, #d5503a 0 9deg, #e5b852 9deg 18deg); border-block: 5px solid #1b1216; }
+  .ritual__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; }
+  .ritual__art { display: block; border: 5px solid #1b1216; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 0 #1b1216; transition: transform .2s; }
+  .ritual__art:hover { transform: translateY(-5px) rotate(-1deg); }
+  .ritual__art img { display: block; width: 100%; height: auto; }
+  .ritual__copy { background: #f6f0e1; color: #1b1216; border: 5px solid #1b1216; border-radius: 16px; padding: clamp(20px, 3vw, 34px); }
+  .ritual__copy .kicker { color: #a8252a; }
+  .ritual__copy .h2 { color: #1b1216; margin: 8px 0 12px; }
+  .ritual__copy p { margin: 0 0 12px; }
+  .ritual__copy ul { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 6px; }
+  .ritual__copy li b { color: #a8252a; }
+  .ritual__copy .ritual__note { margin: 14px 0 0; font-size: .92rem; }
 
   /* ---------- Contador na loja ---------- */
   .ctr { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 18px 22px; border-radius: var(--radius); border: 2px dashed var(--red-hot); background: rgb(160 20 20 / .1); color: var(--text); text-decoration: none; transition: background-color .2s; }
@@ -505,7 +504,7 @@ const sheet = [
     .logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
   @media (max-width: 900px) {
-    .hero__grid, .me__grid, .ordo__grid, .hg2__grid { grid-template-columns: 1fr; }
+    .hero__grid, .me__grid, .ritual__grid, .hg2__grid { grid-template-columns: 1fr; }
     .hg2__phone { width: min(100%, 240px); }
     .hero__photo { order: -1; max-width: 300px; }
     .me__art { max-width: 340px; justify-self: center; }
