@@ -5,14 +5,14 @@ import Icon from '../components/Icon.astro';
 import RecadoForm from '../components/RecadoForm.astro';
 import { site, ebook, contador } from '../data/site';
 ---
-<Base title="Loja da Troy: e-book, contador personalizado e montagem de deck"
-  description="E-book Setlist de deckbuilding de Commander, contador personalizado feito sob encomenda e pacotes em que a Troy monta ou ajusta o seu deck.">
+<Base title="Loja da Troy: e-book, contador de vida e montagem de deck"
+  description="E-book Setlist de deckbuilding de Commander, contador de vida em forma de amplificador e pacotes em que a Troy monta ou ajusta o seu deck.">
   <header class="page-hero">
     <div class="wrap">
       <Breadcrumbs items={[{ name: 'Loja' }]} />
       <span class="kicker">Feito à mão, com distorção</span>
       <h1>Loja</h1>
-      <p class="lead">Tudo o que eu vendo fica aqui: o e-book pra você aprender a montar deck, o contador personalizado pra sua mesa e os pacotes em que eu monto com você.</p>
+      <p class="lead">Tudo o que eu vendo fica aqui: o e-book pra você aprender a montar deck, o contador de vida que eu criei pra sua mesa e os pacotes em que eu monto com você.</p>
     </div>
   </header>
 
@@ -37,24 +37,29 @@ import { site, ebook, contador } from '../data/site';
 
   <section class="section section--panel" id="contador">
     <div class="wrap ct">
-      <div class="ct__art">
-        {contador.image
-          ? <img src={contador.image} alt={contador.name} width="900" height="900" loading="lazy" />
-          : <div class="ct__mock" aria-hidden="true"><span class="ct__life">40</span><span class="ct__name">seu nome aqui</span></div>}
+      <div class="ct__gallery">
+        <figure class="ct__main"><img src={contador.images[0].src} alt={contador.images[0].alt} width="900" height="900" data-ct-main /></figure>
         <span class="ct__badge">Novo</span>
+        <div class="ct__thumbs" role="group" aria-label="Fotos do contador">
+          {contador.images.map((im, i) => (
+            <button type="button" class="ct__thumb" data-src={im.src} data-alt={im.alt} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Foto ${i + 1}`}>
+              <img src={im.src} alt="" width="120" height="120" loading="lazy" />
+            </button>
+          ))}
+        </div>
       </div>
       <div>
-        <span class="kicker">Feito sob encomenda</span>
+        <span class="kicker">Design exclusivo da Troy</span>
         <h2 class="h2">{contador.name}</h2>
         <p>{contador.text}</p>
         <ul class="ct__points">{contador.points.map((p) => <li><Icon name="check" size={16} /> {p}</li>)}</ul>
         <p class="ct__price">{contador.price} <small>{contador.shipping}</small></p>
         <div class="ct__how">
-          <p class="ct__step"><b>1</b> Você me conta como quer o seu e manda o CEP.</p>
+          <p class="ct__step"><b>1</b> Você deixa o seu CEP aqui embaixo.</p>
           <p class="ct__step"><b>2</b> Eu respondo com o valor do frete e o pagamento.</p>
-          <p class="ct__step"><b>3</b> Faço o seu contador e envio pra você.</p>
+          <p class="ct__step"><b>3</b> Pagou, eu envio o seu contador.</p>
         </div>
-        <RecadoForm tipo="contador" submit="Encomendar o meu" done="Pedido recebido! Em breve eu te respondo com o frete e o pagamento." compact />
+        <RecadoForm tipo="contador" submit="Quero o meu" done="Pedido recebido! Em breve eu te respondo com o frete e o pagamento." compact />
       </div>
     </div>
   </section>
@@ -101,11 +106,14 @@ import { site, ebook, contador } from '../data/site';
   .lj-tprice { margin-top: 14px; padding-top: 14px; border-top: 2px dashed currentColor; font: 400 2rem/1 var(--font-display); }
   .lj-contact { margin-top: 20px; }
   .ct { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-  .ct__art { position: relative; max-width: 380px; width: 100%; justify-self: center; position: sticky; top: 100px; }
-  .ct__art img { border-radius: var(--radius); box-shadow: var(--shadow); rotate: -2deg; }
-  .ct__mock { aspect-ratio: 1; border-radius: 28px; rotate: -3deg; display: grid; place-content: center; text-align: center; gap: 4px; background: radial-gradient(circle at 50% 40%, #3a0707, #120808 70%); border: 3px solid var(--red); box-shadow: var(--shadow), inset 0 0 60px rgb(236 59 48 / .25); }
-  .ct__life { font: 400 clamp(6rem, 18vw, 9rem)/.9 var(--font-display); color: var(--bone); text-shadow: 4px 4px 0 var(--red-deep); }
-  .ct__name { font: 400 1.6rem/1 var(--font-hand); color: var(--red-hot); }
+  .ct__gallery { position: sticky; top: 100px; width: 100%; max-width: 460px; justify-self: center; }
+  .ct__main { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #dfe2e6; }
+  .ct__main img { width: 100%; display: block; }
+  .ct__thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
+  .ct__thumb { padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; cursor: pointer; background: #dfe2e6; opacity: .7; transition: opacity .2s, border-color .2s; }
+  .ct__thumb:hover { opacity: 1; }
+  .ct__thumb[aria-pressed='true'] { border-color: var(--red-hot); opacity: 1; }
+  .ct__thumb img { width: 100%; display: block; }
   .ct__badge { position: absolute; top: -10px; right: -6px; rotate: 8deg; padding: 8px 14px; border-radius: 999px; background: var(--bone); color: #140f0f; font: 700 .8rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; box-shadow: var(--shadow); }
   .ct__points { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; }
   .ct__points li { display: flex; gap: 10px; align-items: baseline; }
@@ -115,5 +123,15 @@ import { site, ebook, contador } from '../data/site';
   .ct__how { display: grid; gap: 8px; margin: 0 0 22px; }
   .ct__step { margin: 0; display: flex; gap: 12px; align-items: center; color: var(--muted); }
   .ct__step b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font-size: .85rem; }
-  @media (max-width: 860px) { .lj-book, .ct { grid-template-columns: 1fr; } .lj-cover { max-width: 260px; } .ct__art { position: static; max-width: 260px; } }
+  @media (max-width: 860px) { .lj-book, .ct { grid-template-columns: 1fr; } .lj-cover { max-width: 260px; } .ct__gallery { position: static; max-width: 420px; } }
 </style>
+
+<script>
+  const main = document.querySelector<HTMLImageElement>('[data-ct-main]');
+  const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.ct__thumb')];
+  thumbs.forEach((t) => t.addEventListener('click', () => {
+    if (!main) return;
+    main.src = t.dataset.src!; main.alt = t.dataset.alt!;
+    thumbs.forEach((x) => x.setAttribute('aria-pressed', String(x === t)));
+  }));
+</script>

@@ -230,10 +230,10 @@ const sheet = [
       </div>
 
       <a class="ctr" href="/loja#contador">
-        <span class="ctr__new">Novo</span>
-        <span class="ctr__body"><b>{contador.name}</b><span>Feito sob encomenda, do seu jeito, pra sua mesa.</span></span>
+        <img class="ctr__img" src={contador.images[0].src} alt="" width="900" height="900" loading="lazy" />
+        <span class="ctr__body"><span class="ctr__new">Novo</span><b>{contador.name}</b><span>Um mini amp que marca a sua vida na mesa. Design meu, com Stay Metal e tudo.</span></span>
         <span class="ctr__price">{contador.price} <small>{contador.shipping}</small></span>
-        <span class="btn btn--sm">Encomendar <Icon name="arrow" size={16} /></span>
+        <span class="btn btn--sm">Quero o meu <Icon name="arrow" size={16} /></span>
       </a>
     </div>
   </section>
@@ -437,7 +437,8 @@ const sheet = [
   /* ---------- Contador na loja ---------- */
   .ctr { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 18px 22px; border-radius: var(--radius); border: 2px dashed var(--red-hot); background: rgb(160 20 20 / .1); color: var(--text); text-decoration: none; transition: background-color .2s; }
   .ctr:hover { background: rgb(160 20 20 / .2); }
-  .ctr__new { padding: 6px 12px; border-radius: 999px; background: var(--bone); color: #140f0f; font: 700 .75rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; rotate: -4deg; }
+  .ctr__img { width: 92px; height: 92px; border-radius: 12px; object-fit: cover; background: #dfe2e6; rotate: -3deg; flex: none; }
+  .ctr__new { justify-self: start; margin-bottom: 4px; padding: 6px 12px; border-radius: 999px; background: var(--bone); color: #140f0f; font: 700 .75rem/1 var(--font-label); letter-spacing: .14em; text-transform: uppercase; rotate: -4deg; }
   .ctr__body { flex: 1 1 260px; display: grid; gap: 2px; }
   .ctr__body b { font: 400 1.6rem/1.05 var(--font-display); color: var(--bone); }
   .ctr__body span { color: var(--muted); }

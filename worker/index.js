@@ -77,7 +77,7 @@ const RECADO = {
   sugestao: { assunto: 'Sugestão de comandante', campos: { comandante: 'Comandante sugerido', mensagem: 'Por quê' } },
   ordo: { assunto: 'Lista do Ordo Custodum', campos: { mensagem: 'Recado' } },
   recado: { assunto: 'Recado pelo site', campos: { mensagem: 'Mensagem' } },
-  contador: { assunto: 'Pedido de contador personalizado', campos: { cep: 'CEP', whatsapp: 'WhatsApp', mensagem: 'Como quer o contador' } },
+  contador: { assunto: 'Pedido de contador de vida', campos: { quantidade: 'Quantidade', cep: 'CEP', whatsapp: 'WhatsApp', mensagem: 'Observação' } },
 };
 
 async function handleRecado(request, env) {
@@ -105,7 +105,6 @@ async function handleRecado(request, env) {
   }
   if (tipo === 'contador') {
     if (oneLine(form.get('cep')).replace(/\D/g, '').length !== 8) return json({ success: false, message: 'Confere o CEP (8 números).' }, 400);
-    if (!clean(form.get('mensagem'))) return json({ success: false, message: 'Me conta como você quer o contador.' }, 400);
   }
   const destaque = tipo === 'sugestao' ? ` — ${oneLine(form.get('comandante'))}`
     : tipo === 'contador' ? ` — CEP ${oneLine(form.get('cep'))}` : '';

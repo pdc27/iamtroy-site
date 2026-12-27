@@ -37,15 +37,24 @@ export const ebook = {
 // ====== FORMULÁRIO DE PEDIDO (página /pedido, não listada) ======
 // Envio pelo próprio Cloudflare (worker/index.js → /api/pedido), via SMTP da Titan.
 // Liga quando o secret SMTP_PASSWORD estiver cadastrado no Worker.
-// ====== CONTADOR PERSONALIZADO (produto físico) ======
-// image: coloque a foto em public/img/loja/ e o caminho aqui (ex.: '/img/loja/contador.webp').
+// ====== CONTADOR DE VIDA (produto físico, design da Troy) ======
 export const contador = {
-  name: 'Contador personalizado',
+  name: 'Contador de vida Stay Metal',
+  short: 'Contador de vida',
   price: 'R$ 66,66',
   shipping: '+ frete',
-  image: '',
-  text: 'Um contador feito sob encomenda, do jeito que você pedir, pra levar pra mesa e ninguém confundir com o de mais ninguém.',
-  points: ['Personalizado do seu jeito', 'Feito sob encomenda pela Troy', 'Envio pra todo o Brasil'],
+  images: [
+    { src: '/img/loja/contador-3d.webp', alt: 'Contador de vida em forma de amplificador, preto com o logo Troy e Stay Metal em vermelho' },
+    { src: '/img/loja/contador-vida.webp', alt: 'Topo do contador: dois roletes de números entre os knobs Gain e Vol, com a palavra Life' },
+    { src: '/img/loja/contador-frente.webp', alt: 'Frente do contador com a grade de amplificador e o logo Troy' },
+    { src: '/img/loja/contador-costas.webp', alt: 'Traseira do contador com a mão fazendo o sinal do metal' },
+  ],
+  text: 'Um amplificador de guitarra em miniatura que marca a sua vida na mesa. Eu criei cada detalhe: a grade com o logo Troy, o Stay Metal na frente e a mão do metal na traseira.',
+  points: [
+    'Vida no topo, em dois roletes de números, entre os knobs Gain e Vol',
+    'Design exclusivo, criado pela Troy',
+    'Envio pra todo o Brasil',
+  ],
 };
 
 export const orderForm = {
