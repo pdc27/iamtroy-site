@@ -69243,5 +69243,382 @@
   "cover": "https://cards.scryfall.io/art_crop/front/d/2/d2eca63b-7fb2-4a69-84dd-aa0a038a2f8a.jpg?1783923230",
   "created": "2026-12-22T22:24:16.395392+00:00",
   "updated": "2026-12-22T22:24:16.395392+00:00"
+ },
+ {
+  "name": "Taii Wakeen, Perfect Shot",
+  "category": "boros",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/5e99bcf9-3532-4a63-90fd-92162618e474?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "taii-wakeen-perfect-shot",
+  "cards": [
+   {
+    "n": "Taii Wakeen, Perfect Shot",
+    "q": 1
+   },
+   {
+    "n": "Volcano Hellion",
+    "q": 1
+   },
+   {
+    "n": "Arcbond",
+    "q": 1
+   },
+   {
+    "n": "Worship",
+    "q": 1
+   },
+   {
+    "n": "Angel's Grace",
+    "q": 1
+   },
+   {
+    "n": "Fortune Thief",
+    "q": 1
+   },
+   {
+    "n": "Sustaining Spirit",
+    "q": 1
+   },
+   {
+    "n": "Platinum Angel",
+    "q": 1
+   },
+   {
+    "n": "Brash Taunter",
+    "q": 1
+   },
+   {
+    "n": "Stuffy Doll",
+    "q": 1
+   },
+   {
+    "n": "Boros Reckoner",
+    "q": 1
+   },
+   {
+    "n": "Spitemare",
+    "q": 1
+   },
+   {
+    "n": "Mogg Maniac",
+    "q": 1
+   },
+   {
+    "n": "Truefire Captain",
+    "q": 1
+   },
+   {
+    "n": "Coalhauler Swine",
+    "q": 1
+   },
+   {
+    "n": "Repercussion",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Star of Extinction",
+    "q": 1
+   },
+   {
+    "n": "Chain Reaction",
+    "q": 1
+   },
+   {
+    "n": "Anger of the Gods",
+    "q": 1
+   },
+   {
+    "n": "Slagstorm",
+    "q": 1
+   },
+   {
+    "n": "Fiery Confluence",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Lightning Helix",
+    "q": 1
+   },
+   {
+    "n": "Boros Charm",
+    "q": 1
+   },
+   {
+    "n": "Comet Storm",
+    "q": 1
+   },
+   {
+    "n": "Crackle with Power",
+    "q": 1
+   },
+   {
+    "n": "Char",
+    "q": 1
+   },
+   {
+    "n": "Goblin Sharpshooter",
+    "q": 1
+   },
+   {
+    "n": "Walking Ballista",
+    "q": 1
+   },
+   {
+    "n": "Guttersnipe",
+    "q": 1
+   },
+   {
+    "n": "Solphim, Mayhem Dominus",
+    "q": 1
+   },
+   {
+    "n": "Torbran, Thane of Red Fell",
+    "q": 1
+   },
+   {
+    "n": "Enlightened Tutor",
+    "q": 1
+   },
+   {
+    "n": "Idyllic Tutor",
+    "q": 1
+   },
+   {
+    "n": "Gamble",
+    "q": 1
+   },
+   {
+    "n": "Imperial Recruiter",
+    "q": 1
+   },
+   {
+    "n": "Recruiter of the Guard",
+    "q": 1
+   },
+   {
+    "n": "Faithless Looting",
+    "q": 1
+   },
+   {
+    "n": "Thrill of Possibility",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Unexpected Windfall",
+    "q": 1
+   },
+   {
+    "n": "Tome of Legends",
+    "q": 1
+   },
+   {
+    "n": "Esper Sentinel",
+    "q": 1
+   },
+   {
+    "n": "Archivist of Oghma",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Chaos Warp",
+    "q": 1
+   },
+   {
+    "n": "Deflecting Swat",
+    "q": 1
+   },
+   {
+    "n": "Teferi's Protection",
+    "q": 1
+   },
+   {
+    "n": "Flawless Maneuver",
+    "q": 1
+   },
+   {
+    "n": "Grand Abolisher",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Boros Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Conviction",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Thought Vessel",
+    "q": 1
+   },
+   {
+    "n": "Wayfarer's Bauble",
+    "q": 1
+   },
+   {
+    "n": "Solemn Simulacrum",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Sacred Foundry",
+    "q": 1
+   },
+   {
+    "n": "Battlefield Forge",
+    "q": 1
+   },
+   {
+    "n": "Clifftop Retreat",
+    "q": 1
+   },
+   {
+    "n": "Rugged Prairie",
+    "q": 1
+   },
+   {
+    "n": "Inspiring Vantage",
+    "q": 1
+   },
+   {
+    "n": "Sunbaked Canyon",
+    "q": 1
+   },
+   {
+    "n": "Needleverge Pathway // Pillarverge Pathway",
+    "q": 1
+   },
+   {
+    "n": "Spectator Seating",
+    "q": 1
+   },
+   {
+    "n": "Sundown Pass",
+    "q": 1
+   },
+   {
+    "n": "Boros Garrison",
+    "q": 1
+   },
+   {
+    "n": "Temple of Triumph",
+    "q": 1
+   },
+   {
+    "n": "Wind-Scarred Crag",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Gargoyle Castle",
+    "q": 1
+   },
+   {
+    "n": "War Room",
+    "q": 1
+   },
+   {
+    "n": "Eiganjo, Seat of the Empire",
+    "q": 1
+   },
+   {
+    "n": "Sokenzan, Crucible of Defiance",
+    "q": 1
+   },
+   {
+    "n": "Mountain",
+    "q": 8
+   },
+   {
+    "n": "Plains",
+    "q": 8
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Taii Wakeen, Perfect Shot"
+  ],
+  "colors": [
+   "W",
+   "R"
+  ],
+  "curve": [
+   1,
+   10,
+   19,
+   16,
+   11,
+   3,
+   4
+  ],
+  "avgCmc": 2.88,
+  "bracket": 4,
+  "priceUsd": 474.26,
+  "cover": "https://cards.scryfall.io/art_crop/front/1/6/1643af0b-fcbf-4636-8c50-77ec77eaa34d.jpg?1783911784",
+  "created": "2026-12-28T15:07:50.122808+00:00",
+  "updated": "2026-12-28T15:07:50.122808+00:00"
  }
 ]
