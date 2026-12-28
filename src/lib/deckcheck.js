@@ -72,25 +72,30 @@ const canPair = (a, b) =>
   (a.pair === 1 && b.pair === 1) || (a.pair === 2 && b.pair === 3) || (a.pair === 3 && b.pair === 2) ||
   (a.pair === 4 && b.pair === 5) || (a.pair === 5 && b.pair === 4);
 
-function pickCommanders(entries) {
-  const pool = entries.filter((e) => e.q === 1 && e.c.flags & F.CMD).map((e) => e.c);
-  if (!pool.length) return [];
-  const all = entries.reduce((m, e) => m | e.c.ci, 0);
-  const fits = (...cs) => !(all & ~cs.reduce((m, c) => m | c.ci, 0));
-  const first = entries[0].c, second = entries[1]?.c, last = entries.at(-1).c;
-  const isCmd = (c) => pool.includes(c);
-  if (second && isCmd(first) && isCmd(second) && canPair(first, second)) return [first, second];
-  // Lista em ordem alfabética não diz quem é o comandante: fica com quem mais combina com o resto
-  const sorted = entries.length > 20 && entries.slice(0, 20).every((e, i, l) => !i || l[i - 1].c.name.localeCompare(e.c.name) <= 0);
-  if (!sorted && isCmd(first) && fits(first)) return [first];
-  if (!sorted && isCmd(last) && fits(last)) return [last];
-  const solo = pool.filter((c) => c.pair !== 3 && fits(c));
-  const spells = entries.filter((e) => !e.c.land).map((e) => e.c);
-  const score = (a) => spells.filter((c) => c !== a && ((a.pay | a.ena) & (c.pay | c.ena) || a.typal.some((t) => c.subs.includes(t) || c.typal.includes(t)))).length;
-  if (solo.length) return [solo.map((c) => [score(c), c]).sort((a, b) => b[0] - a[0])[0][1]];
-  for (const a of pool) for (const b of pool) if (a !== b && canPair(a, b) && fits(a, b)) return [a, b];
-  return [isCmd(first) ? first : pool[0]];
+const isCommander = (c) => Boolean(c.flags & F.CMD);
+
+/** Busca de comandante pelo nome, em inglês ou português. Com `mate`, só quem pode jogar junto dele. */
+export function searchCommanders(db, query, mate, n = 8) {
+  const q = normalize(query);
+  if (q.length < 2) return [];
+  const partner = mate && findCommander(db, mate), best = new Map();
+  for (const [name, c] of db.byName) {
+    if (!isCommander(c) || (partner ? c === partner || !canPair(partner, c) : c.pair === 3)) continue;
+    const at = name.indexOf(q);
+    if (at < 0) continue;
+    const rank = at === 0 ? 0 : name[at - 1] === ' ' ? 1 : 2;
+    if (!best.has(c) || rank < best.get(c)) best.set(c, rank);
+  }
+  // empate: a base já vem da carta mais jogada pra menos jogada
+  return [...best].sort((a, b) => a[1] - b[1] || a[0].i - b[0].i).slice(0, n)
+    .map(([c]) => ({ name: c.name, ci: COLORS.filter((_, i) => c.ci & (1 << i)) }));
 }
+export function findCommander(db, name) {
+  const c = db.byName.get(normalize(name ?? ''));
+  return c && isCommander(c) ? c : null;
+}
+/** Esse comandante pode ter um segundo (parceiro, background, companheiro do Doctor)? */
+export const takesPartner = (db, name) => Boolean(findCommander(db, name)?.pair);
 
 function closest(db, name) {
   const a = normalize(name);
@@ -197,13 +202,13 @@ export function analyze(db, text, opts = {}) {
     if (e) { if (r.where !== 'cmd' && !marked.includes(c)) e.q += r.q; } else bag.set(c.i, { c, q: r.q });
     if (r.where === 'cmd' && !marked.includes(c)) marked.push(c);
   }
-  const entries = [...bag.values()];
-  if (!entries.length) return { empty: true, unknown, side };
+  if (!bag.size) return { empty: true, unknown, side };
 
-  const asked = (opts.commanders ?? []).map((n) => db.byName.get(normalize(n))).filter((c) => c && bag.has(c.i));
-  const commanders = asked.length ? asked : marked.length ? marked : pickCommanders(entries);
-  const guessed = !asked.length && !marked.length;
-  const candidates = entries.filter((e) => e.c.flags & F.CMD).map((e) => e.c.name).sort();
+  // O comandante escolhido manda. Se ele não veio na lista colada, entra aqui.
+  const asked = (opts.commanders ?? []).map((n) => db.byName.get(normalize(n))).filter(Boolean);
+  const commanders = asked.length ? asked : marked;
+  for (const c of asked) if (!bag.has(c.i)) bag.set(c.i, { c, q: 1 });
+  const entries = [...bag.values()];
 
   const ids = new Set(bag.keys()), cmdIds = new Set(commanders.map((c) => c.i));
   const ci = commanders.reduce((m, c) => m | c.ci, 0);
@@ -213,7 +218,7 @@ export function analyze(db, text, opts = {}) {
 
   // ---- Legalidade ----
   const legal = [];
-  if (!commanders.length) legal.push({ text: 'Não achei nenhuma carta que possa ser comandante.', cards: [] });
+  if (!commanders.length) legal.push({ text: 'A lista não diz quem é o comandante.', cards: [] });
   if (total !== 100) legal.push({ text: `O deck tem ${total} cartas. Commander pede 100, contando o comandante.`, cards: [] });
   const bad = commanders.filter((c) => !(c.flags & F.CMD));
   if (bad.length) legal.push({ text: 'Não pode ser comandante:', cards: bad.map((c) => c.name) });
@@ -331,7 +336,7 @@ export function analyze(db, text, opts = {}) {
   const missing = commanders.length ? roles.filter((r) => r.status === 'low').map((r) => ({ id: r.id, name: r.name, need: r.min - r.count, picks: suggest(r.id) })) : [];
 
   return {
-    commanders: commanders.map((c) => c.name), candidates, guessed, ci: COLORS.filter((_, i) => ci & (1 << i)),
+    commanders: commanders.map((c) => c.name), ci: COLORS.filter((_, i) => ci & (1 << i)),
     total, side, unknown: unknown.map((u) => ({ ...u, near: opts.near === false ? null : closest(db, u.name) })), legal,
     lands, landBacks, landMin, landMax, landStatus, avgMv, curve, colors, roles, combos2: hard, combos3, gcs: gcs.map((c) => ({ name: c.name, cat: c.gc })),
     bracket, notes, strength, themeCounts, themes: top.map(({ test, ...t }) => t), synergy, loose, missing,

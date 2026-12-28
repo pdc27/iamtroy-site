@@ -116,7 +116,6 @@ async function handleRecado(request, env) {
 }
 
 import { fetchVideos } from './youtube.js';
-import { fetchDeck } from './deck.js';
 
 // Lista de vídeos do canal, guardada no cache da Cloudflare por 30 min.
 async function handleVideos(request, ctx) {
@@ -146,13 +145,6 @@ export default {
     if (url.pathname === '/api/videos') {
       if (request.method !== 'GET') return json({ success: false }, 405);
       return handleVideos(request, ctx);
-    }
-    if (url.pathname === '/api/deck') {
-      if (request.method !== 'GET') return json({ success: false }, 405);
-      const { status, body } = await fetchDeck(url.searchParams.get('url') ?? '');
-      const res = json(body, status);
-      res.headers.set('cache-control', 'no-store');
-      return res;
     }
     if (url.pathname === '/api/recado') {
       if (request.method !== 'POST') return json({ success: false }, 405);

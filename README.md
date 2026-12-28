@@ -35,7 +35,6 @@ A análise roda no navegador, com uma base própria em `public/deckcheck/` (não
 - **Mudou a regra dos brackets:** edite `src/lib/deckcheck-config.js` (limites, categorias dos Game Changers,
   metas de cada função) e rode o comando acima. Ele avisa se aparecer Game Changer sem categoria.
 - O motor fica em `src/lib/deckcheck.js`. A imagem pra baixar, em `src/lib/deckcheck-image.js`.
-- Links de deck (MagicFinder e Archidekt) são lidos por `worker/deck.js`, sem salvar nada.
 
 ## Editar textos, links, cupom e apps
 
