@@ -1,4 +1,5 @@
-// "No Salão do Rei da Montanha", Edvard Grieg (domínio público), em arranjo próprio.
+// abertura: "No Salão do Rei da Montanha", Edvard Grieg (domínio público), em arranjo próprio.
+// completa: thrash metal original, composto pro jogo.
 const RITMO = (() => {
   // [passo, semitom, duração]: passos em colcheias, 8 por compasso
   const A = [
@@ -15,14 +16,75 @@ const RITMO = (() => {
   ];
   const MUSICAS = {
     abertura: [{ p: A, bpm: 126, bat: 1 }, { p: K, bpm: 134, bat: 2 }, { p: A, bpm: 164, bat: 3 }],
-    completa: [
-      { p: A, bpm: 118, bat: 1 }, { p: A, bpm: 128, bat: 1 }, { p: B, bpm: 138, bat: 1 }, { p: K, bpm: 134, bat: 2 },
-      { p: A, bpm: 146, bat: 1 }, { p: B, bpm: 154, bat: 1 }, { p: K, bpm: 140, bat: 2 }, { p: A, bpm: 168, bat: 3 },
-    ],
   };
   const INICIO = 2.4;
 
+  // Show do circo, em Mi menor. Cada texto é um compasso de 16 passos, "nota:passos"
+  // (semitons a partir do Mi; x = corda abafada, r = pausa)
+  const R1 = 'x:2 x:1 x:1 8:2 x:1 x:1 x:2 x:1 x:1 10:2 7:2';
+  const RIFF = [R1, 'x:2 x:1 x:1 8:2 x:1 x:1 5:2 x:1 x:1 3:2 1:2', R1, 'x:2 x:1 x:1 x:2 x:1 x:1 1:3 3:3 6:2'];
+  const V1 = '0:3 x:1 x:2 x:1 x:1 8:2 x:1 x:1 7:2 1:2', V2 = '0:3 x:1 x:2 x:1 x:1 10:2 x:1 x:1 8:2 7:2';
+  const Q1 = '0:4 r:2 x:1 x:1 0:2 1:2 x:1 x:1 x:2';
+  const arpejo = a => [0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 2, 3].map(i => a[i] + ':1').join(' ');
+  const SHOW = [
+    { bpm: 126, bat: 'calma', oitava: 12, solo: ['0:2 7:2 12:2 15:2 14:2 12:2 7:2 3:2', '-4:2 3:2 8:2 15:2 12:2 8:2 7:2 3:2', '-7:2 0:2 5:2 12:2 8:2 5:2 3:2 0:2', '-5:2 2:2 7:2 11:2 14:4 11:4'] },
+    { bpm: 176, bat: 'galope', riff: [...RIFF, ...RIFF] },
+    { bpm: 176, bat: 'galope', riff: [V1, V2, V1, V2] },
+    { bpm: 176, bat: 'duplo', oitava: 24, base: [0, 8, 5, 7, 0, 8, 5, 7], solo: ['7:6 8:2 7:4 3:4', '8:6 7:2 3:8', '5:6 7:2 8:4 5:4', '7:4 6:4 2:4 -1:4', '7:6 8:2 10:4 12:4', '12:6 10:2 8:8', '8:4 7:4 5:4 3:4', '2:6 3:2 -1:8'] },
+    { bpm: 126, bat: 'lenta', riff: [Q1, '0:4 r:2 x:1 x:1 6:4 5:4', Q1, '1:4 3:4 6:4 7:4'] },
+    { bpm: 176, bat: 'galope', oitava: 24, base: [0, 5, 8, 7, 0, 5, 1, 7], dupla: true, solo: ['0:2 2:2 3:2 5:2 7:2 5:2 3:2 2:2', '5:2 7:2 8:2 10:2 12:2 10:2 8:2 7:2', '8:2 10:2 12:2 8:2 7:2 8:2 3:2 7:2', '7:2 6:2 7:2 -1:2 2:2 3:2 2:2 -1:2',
+      arpejo([0, 3, 7, 12]), arpejo([5, 8, 12, 17]), arpejo([1, 5, 8, 13]), arpejo([-1, 2, 7, 11])] },
+    { bpm: 176, bat: 'duplo', riff: RIFF },
+  ];
+  const BATERIA = {
+    calma: { bumbo: [0, 6], caixa: [8] },
+    lenta: { bumbo: [0, 6, 7, 10], caixa: [8] },
+    galope: { bumbo: [0, 2, 3, 6, 7, 8, 10, 11, 14], caixa: [4, 12] },
+    duplo: { bumbo: [...Array(16).keys()], caixa: [4, 12] },
+  };
+  const TERCA = { '-1': 2, 0: 3, 2: 5, 3: 7, 5: 8, 6: 9, 7: 10, 8: 12, 10: 14, 12: 15 };
+
+  function montarShow() {
+    const rt = [], ld = [], bx = [], dr = [], jogo = [];
+    let t = INICIO;
+    for (let i = 0; i < 4; i++) dr.push({ t: t - (4 - i) * 0.476, s: 'chimbal' });
+    for (const { bpm, bat, riff, solo, base, oitava, dupla } of SHOW) {
+      const c = 15 / bpm;
+      const ler = txt => { let s = 0; return txt.split(' ').map(x => { const [n, d] = x.split(':'), o = { s, d: +d, mudo: n === 'x', n: n === 'x' ? 0 : +n, r: n === 'r' }; s += o.d; return o; }).filter(o => !o.r); };
+      const tons = solo?.flatMap(x => ler(x).map(o => o.n)), min = tons && Math.min(...tons), faixa = tons && Math.max(...tons) - min + 1;
+      dr.push({ t, s: 'prato' });
+      (riff || solo).forEach((txt, ci) => {
+        const B = BATERIA[bat];
+        for (const o of ler(txt)) {
+          const q = t + o.s * c, d = o.d * c;
+          if (riff) { rt.push({ t: q, n: o.n, d, mudo: o.mudo }); bx.push({ t: q, n: o.n, d }); }
+          else {
+            ld.push({ t: q, n: o.n + oitava, d, voz: 1 });
+            if (dupla && ci < 4) ld.push({ t: q, n: TERCA[o.n] + oitava, d, voz: 2 });
+          }
+          const l = riff ? (o.mudo ? (o.s ? 1 : 0) : o.n < 2 ? 0 : o.n < 8 ? 1 : 2) : Math.floor(3 * (o.n - min) / faixa);
+          if (!B.caixa.includes(o.s)) jogo.push({ t: q, l, s: o.s, ci });
+        }
+        if (base) for (let s = 0; s < 16; s++) if (s % 4 !== 1) {
+          const o = { t: t + s * c, n: base[ci], d: c * (s % 4 ? 1 : 2) };
+          rt.push({ ...o, mudo: s % 8 !== 0, fundo: true }); bx.push(o);
+        }
+        if (!riff && !base) bx.push({ t, n: [0, 8, 5, 7][ci], d: 15 * c });
+        for (const s of B.bumbo) dr.push({ t: t + s * c, s: 'bumbo' });
+        for (const s of B.caixa) { dr.push({ t: t + s * c, s: 'caixa' }); jogo.push({ t: t + s * c, l: 3, s, ci }); }
+        for (let s = 0; s < 16; s += 4) dr.push({ t: t + s * c, s: 'chimbal' });
+        t += 16 * c;
+      });
+      for (let s = 1; s < 4; s++) dr.push({ t: t - s * c, s: 'caixa' });
+    }
+    rt.push({ t, n: 0, d: 2 }); bx.push({ t, n: 0, d: 2 }); ld.push({ t, n: 24, d: 2, voz: 1 }, { t, n: 31, d: 2, voz: 2 });
+    dr.push({ t, s: 'bumbo' }, { t, s: 'caixa' }, { t, s: 'prato' });
+    jogo.push({ t, l: 0, s: 0, ci: 0 });
+    return { rt, ld, bx, dr, jogo, fim: t + 2.6 };
+  }
+
   function montar(musica) {
+    if (musica === 'completa') return montarShow();
     const gt = [], bx = [], dr = [];
     let t = INICIO;
     for (let i = 0; i < 4; i++) dr.push({ t: t - (4 - i) * 0.5, s: 'chimbal' });
@@ -53,6 +115,9 @@ const RITMO = (() => {
 
   // Trilhas 0 a 2 são a guitarra da Troy, a 3 é a pata do Drogon (tempo 3 do compasso)
   function notas(musica, nivel) {
+    if (musica === 'completa') return montarShow().jogo
+      .filter(({ l, s, ci }) => nivel === 'leve' ? s === 0 || (s === 8 && (l === 3 || ci % 2)) || (s === 12 && l === 3) : l === 3 || s === 0 || s === 8 || s === 14 || (s === 6 && ci % 2))
+      .sort((a, b) => a.t - b.t).map(({ t, l }) => ({ t, l, st: 0 }));
     const { gt, dr } = montar(musica);
     const guita = gt.filter(g => g.passo !== 4 && (g.passo % 2 === 0 || (g.quebra && nivel === 'metal')) && !(nivel === 'leve' && g.passo === 2))
       .map(g => { const r = g.n - g.base; return { t: g.t, l: g.quebra ? (g.n ? 2 : g.passo % 2) : r < 3 ? 0 : r < 6 ? 1 : 2 }; });
@@ -90,10 +155,62 @@ const RITMO = (() => {
     return o;
   }
 
-  // A guitarra sai separada do resto: quando a pessoa erra, só ela some
-  async function gravar(musica) {
-    const m = montar(musica), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100;
-    const g = new OC(1, Math.ceil(m.fim * sr), sr), f = new OC(1, Math.ceil(m.fim * sr), sr);
+  // Onda de pulso, o timbre dos videogames de 8 bits
+  function pulso(c, largura) {
+    const re = new Float32Array(32);
+    for (let i = 1; i < 32; i++) re[i] = 2 / (i * Math.PI) * Math.sin(i * Math.PI * largura);
+    return c.createPeriodicWave(re, new Float32Array(32));
+  }
+
+  // Poucos canais fixos, como num chip: um oscilador por nota deixava a gravação 15x mais lenta
+  function canal(c, onda, dest, notas) {
+    const o = onda instanceof AudioBuffer ? c.createBufferSource() : c.createOscillator(), g = c.createGain(), v = g.gain;
+    if (onda instanceof AudioBuffer) { o.buffer = onda; o.loop = true; }
+    else if (typeof onda === 'string') o.type = onda;
+    else o.setPeriodicWave(onda);
+    v.value = 0;
+    notas.sort((x, y) => x.t - y.t).forEach((n, i) => {
+      const d = Math.min(n.d, (notas[i + 1]?.t ?? 1e9) - n.t - 0.003);
+      if (n.hz) o.frequency.setValueAtTime(n.hz, n.t);
+      if (n.ate) o.frequency.exponentialRampToValueAtTime(n.ate, n.t + d * 0.8);
+      if (n.vibra) {
+        o.detune.setValueAtTime(0, n.t);
+        for (let q = 0.16, k = 1; q < d; q += 0.045, k = -k) o.detune.setValueAtTime(k * 18, n.t + q);
+      }
+      v.setValueAtTime(0, n.t); v.linearRampToValueAtTime(n.v, n.t + 0.003);
+      v.setValueAtTime(n.v, n.t + d * 0.6); v.linearRampToValueAtTime(0, n.t + d);
+    });
+    o.connect(g).connect(dest); o.start();
+  }
+
+  function tocarShow(g, f, m) {
+    const mi = n => 82.41 * 2 ** (n / 12);
+    for (const [c, fundo, vol] of [[g, false, 0.34], [f, true, 0.2]]) {
+      const dist = c.createWaveShaper(), corte = c.createBiquadFilter(), saida = c.createGain(), fino = pulso(c, 0.25);
+      // Distorção em degraus: 4 bits de volume
+      dist.curve = Float32Array.from({ length: 4097 }, (_, i) => Math.round(Math.tanh((i / 2048 - 1) * 6) * 7) / 7);
+      corte.type = 'lowpass'; corte.frequency.value = 4200; saida.gain.value = vol;
+      dist.connect(corte).connect(saida).connect(c.destination);
+      const r = m.rt.filter(n => !!n.fundo === fundo);
+      const corda = (som, v, abafada) => r.filter(n => abafada || !n.mudo).map(n => ({ t: n.t, d: n.mudo ? Math.min(n.d * 0.7, 0.075) : n.d * 0.95, hz: mi(n.n + som), v: n.mudo ? abafada : v }));
+      canal(c, 'square', dist, corda(0, 0.3, 0.3));
+      canal(c, fino, dist, corda(7, 0.2, 0.1));
+      canal(c, fino, dist, corda(12, 0.14, 0));
+      if (!fundo) for (const voz of [1, 2]) canal(c, fino, c.destination, m.ld.filter(n => n.voz === voz).map(n => ({ t: n.t, d: n.d * 0.95, hz: mi(n.n), v: 0.26, vibra: true })));
+    }
+    canal(f, 'triangle', f.destination, m.bx.map(n => ({ t: n.t, d: n.d * 0.9, hz: mi(n.n - 12), v: 0.42 })));
+    const rb = ruido(f), x = rb.getChannelData(0);
+    for (let i = 0; i < x.length; i++) x[i] = x[i - i % 5]; // chiado grosso de 8 bits
+    const pecas = (s, o) => m.dr.filter(d => d.s === s).map(d => ({ t: d.t, ...o }));
+    for (const [s, freq, d, v] of [['caixa', 900, 0.14, 0.4], ['chimbal', 7000, 0.04, 0.12], ['prato', 4500, 0.9, 0.16]]) {
+      const h = f.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = freq; h.connect(f.destination);
+      canal(f, rb, h, pecas(s, { d, v }));
+    }
+    canal(f, 'square', f.destination, pecas('bumbo', { d: 0.075, v: 0.3, hz: 160, ate: 45 }));
+    canal(f, 'triangle', f.destination, pecas('caixa', { d: 0.08, v: 0.3, hz: 200 }));
+  }
+
+  function tocarAbertura(g, f, m) {
     const dist = g.createWaveShaper(), corte = g.createBiquadFilter(), saida = g.createGain();
     dist.curve = Float32Array.from({ length: 1024 }, (_, i) => Math.tanh((i / 511.5 - 1) * 5));
     corte.type = 'lowpass'; corte.frequency.value = 3600; saida.gain.value = 0.34;
@@ -116,6 +233,14 @@ const RITMO = (() => {
       if (d.s === 'caixa') { chiado(d.t, 0.17, 0.36, 1400); osc(f, 'triangle', 190, d.t, 0.1, 0.3, f.destination); }
       if (d.s === 'chimbal') chiado(d.t, 0.05, 0.12, 7500);
     }
+  }
+
+  // A guitarra sai separada do resto: quando a pessoa erra, só ela some
+  async function gravar(musica) {
+    const m = montar(musica), OC = window.OfflineAudioContext || window.webkitOfflineAudioContext, sr = 44100;
+    const g = new OC(1, Math.ceil(m.fim * sr), sr), f = new OC(1, Math.ceil(m.fim * sr), sr);
+    if (musica === 'completa') tocarShow(g, f, m);
+    else tocarAbertura(g, f, m);
     const [guitarra, fundo] = await Promise.all([g, f].map(c => new Promise((ok, no) => { c.oncomplete = e => ok(e.renderedBuffer); c.startRendering()?.catch?.(no); })));
     return { guitarra, fundo, fim: m.fim };
   }
