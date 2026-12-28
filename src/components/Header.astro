@@ -10,9 +10,10 @@ type Group = { label: string; href: string; match: string[]; items?: Item[] };
 
 const nav: Group[] = [
   {
-    label: 'Magic', href: '/decks-commander', match: ['/decks-commander', '/decks-pauper', '/decks/', '/setlist'],
+    label: 'Magic', href: '/decks-commander', match: ['/decks-commander', '/decks-pauper', '/decks/', '/deck-check', '/setlist'],
     items: [
       { href: '/decks-commander', label: 'Decks de Commander' },
+      { href: '/deck-check', label: 'Deck Check' },
       { href: twoHG.url, label: '2HG by Troy', external: true },
       { href: '/setlist', label: 'E-book Setlist' },
     ],

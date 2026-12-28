@@ -27,6 +27,15 @@ npm run build      # gera o site final em dist/
 Decks do MagicFinder ganham página própria com a lista completa (melhor pro Google).
 Links da LigaMagic/Moxfield aparecem como card que abre o site externo.
 
+## Deck Check (/deck-check)
+
+A análise roda no navegador, com uma base própria em `public/deckcheck/` (não consulta API de análise).
+
+- **Coleção nova, banimento ou Game Changer novo:** rode `npm run update-deckcheck`, commit e push.
+- **Mudou a regra dos brackets:** edite `src/lib/deckcheck-config.js` (limites, categorias dos Game Changers,
+  metas de cada função) e rode o comando acima. Ele avisa se aparecer Game Changer sem categoria.
+- O motor fica em `src/lib/deckcheck.js`.
+
 ## Editar textos, links, cupom e apps
 
 Tudo em `src/data/site.ts`. Os textos de cada cor ficam em `src/data/categories.json`.
