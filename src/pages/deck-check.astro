@@ -15,8 +15,9 @@ const faq = [
   { q: 'Como você decide o bracket?', a: `Pelas regras oficiais da Wizards, na versão de ${RULES_DATE}: quantidade de Game Changers, fast mana, combos de duas cartas, turnos extras e destruição de terrenos em massa. O resultado é o menor bracket em que a lista cabe. Do lado eu mostro se ela parece jogar mais forte que isso, e essa parte é leitura minha, não regra.` },
   { q: 'O bracket que aparece é definitivo?', a: 'Não. A própria Wizards diz que nenhuma ferramenta substitui a conversa antes do jogo. Um deck sem Game Changer nenhum pode ser fortíssimo, e a intenção só você sabe. Use o resultado pra começar o papo com a mesa.' },
   { q: 'Por que nunca aparece bracket 1?', a: 'Porque ele é uma escolha, não uma conta. O bracket 1 é pra deck em que o tema vem antes da força. Se o seu deu 2 e a ideia é essa, combine com a mesa.' },
+  { q: 'De quais sites eu posso colar o link?', a: 'Do MagicFinder e do Archidekt a lista entra sozinha, desde que o deck seja público. O Moxfield e a LigaMagic não deixam outros sites puxarem a lista: nesses você cola o link, eu abro o deck pra você, e aí é copiar e colar.' },
   { q: 'Dá pra colar a lista em português?', a: 'Dá. Funciona com nomes em português e em inglês, até misturado, e com listas exportadas do MagicFinder, Moxfield, Archidekt, LigaMagic, Arena e MTGO.' },
-  { q: 'Você guarda a minha lista?', a: 'Não. A análise roda no seu próprio navegador e a lista não é enviada nem salva por mim.' },
+  { q: 'Você guarda a minha lista?', a: 'Não. A análise roda no seu navegador. Se você colar um link, o meu site só busca a lista e te entrega, sem guardar nada. Baixe o resultado se quiser: fechou a página, sumiu.' },
 ];
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Deck Check de Commander', url: `${site.domain}/deck-check`, applicationCategory: 'GameApplication', operatingSystem: 'Web', inLanguage: 'pt-BR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' }, author: { '@type': 'Person', name: 'Troy', url: site.domain } },
@@ -33,18 +34,26 @@ const jsonLd = [
       <Breadcrumbs items={[{ name: 'Deck Check' }]} />
       <span class="kicker">Passagem de som · grátis</span>
       <h1 class="display">Deck Check</h1>
-      <p class="lead">Cole a sua lista de Commander e veja em que bracket ela está, quais combos tem dentro, se a mana aguenta e o que tá faltando.</p>
+      <p class="lead">Cole o link ou a lista do seu deck de Commander e veja em que bracket ela está, quais combos tem dentro, se a mana aguenta e o que tá faltando.</p>
 
       <form class="dc-form" id="dc-form">
-        <label for="dc-list">Sua lista</label>
-        <textarea id="dc-list" rows="11" spellcheck="false" autocomplete="off" placeholder={'Commander\n1 Krenko, Mob Boss\n\nDeck\n1 Sol Ring\n1 Goblin Chieftain\n30 Mountain'} aria-describedby="dc-hint dc-msg"></textarea>
-        <p class="dc-hint" id="dc-hint">Uma carta por linha, em português ou inglês. Não precisa separar por tipo.</p>
+        <label for="dc-list">Link do deck ou lista de cartas</label>
+        <textarea id="dc-list" rows="11" spellcheck="false" autocomplete="off" placeholder={'https://...\n\nou\n\nCommander\n1 Krenko, Mob Boss\n\nDeck\n1 Sol Ring\n1 Goblin Chieftain\n30 Mountain'} aria-describedby="dc-hint dc-msg"></textarea>
+        <p class="dc-hint" id="dc-hint">Link do MagicFinder, Archidekt ou Moxfield, ou uma carta por linha, em português ou inglês. Nada fica salvo: fechou a página, sumiu.</p>
         <div class="dc-actions">
           <button class="btn" type="submit" id="dc-go"><Icon name="bolt" /> <span>Analisar deck</span></button>
           <label class="btn btn--ghost dc-file"><Icon name="download" /> Subir .txt<input type="file" id="dc-file" class="sr-only" accept=".txt,.dec,text/plain" /></label>
           {demo && <button class="btn btn--ghost" type="button" id="dc-demo">Testar com um deck meu</button>}
         </div>
         <p class="dc-msg" id="dc-msg" role="status" aria-live="polite"></p>
+        <div class="dc-steps" id="dc-steps" hidden>
+          <h2 id="dc-steps-t"></h2>
+          <ol>
+            <li>Abra o deck e procure a opção de exportar.<br /><button class="btn btn--ghost btn--sm" type="button" id="dc-open"><Icon name="external" /> Abrir o deck</button></li>
+            <li>Copie a lista em texto.</li>
+            <li>Volte aqui e cole.<br /><button class="btn btn--sm" type="button" id="dc-paste"><Icon name="copy" /> Colar e analisar</button></li>
+          </ol>
+        </div>
       </form>
     </div>
   </section>
@@ -88,6 +97,7 @@ const jsonLd = [
 
 <script>
   import { createIndex, addNames, analyze } from '../lib/deckcheck.js';
+  import { drawResult } from '../lib/deckcheck-image.js';
   import { BRACKETS, GC_NAMES } from '../lib/deckcheck-config.js';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -185,7 +195,7 @@ const jsonLd = [
             <h2>Bracket ${b}: ${esc(B.name)}</h2>
             <p>${esc(B.text)}${b === 2 ? ' Se o tema vem antes da força, combine com a mesa e jogue como 1.' : ''}</p>
             ${stronger ? `<p class="dc-plays">Joga como ${r.strength.plays}</p>` : ''}
-            <button class="btn btn--bone btn--sm" type="button" id="dc-copy">Copiar resumo</button>
+            <div class="dc-top__go"><button class="btn btn--bone btn--sm" type="button" id="dc-save">Baixar resultado</button><button class="btn btn--ghost btn--sm" type="button" id="dc-copy">Copiar resumo</button></div>
           </div>
         </div>
       </header>
@@ -217,7 +227,6 @@ const jsonLd = [
     msg.classList.remove('is-error');
     const fail = (t: string) => { msg.textContent = t; msg.classList.add('is-error'); };
     if (!text.trim()) return fail('Cola a sua lista aqui em cima primeiro.');
-    if (/^https?:\/\/\S+$/.test(text.trim())) return fail('Isso é um link. Abra o deck, use "Exportar" ou "Copiar lista" e cole as cartas aqui.');
     go.disabled = true; msg.textContent = 'Afinando os instrumentos…';
     try {
       db = await load();
@@ -232,22 +241,78 @@ const jsonLd = [
     finally { go.disabled = false; }
   }
 
-  $('dc-form').addEventListener('submit', (e) => { e.preventDefault(); run(area.value); });
+  // ---- Link: busca direto onde o site deixa; onde não deixa, mostra os passos pra copiar ----
+  const steps = $('dc-steps');
+  let deckLink = '';
+  const asLink = (t: string) => {
+    const s = t.trim();
+    if (/\s/.test(s) || !/^(https?:\/\/|www\.|[a-z0-9-]+(\.[a-z]+)+\/)/i.test(s)) return null;
+    try { const u = new URL(/^https?:/i.test(s) ? s : `https://${s}`); u.protocol = 'https:'; return u; } catch { return null; }
+  };
+  const say = (t: string, error = false) => { msg.textContent = t; msg.classList.toggle('is-error', error); };
+  function showSteps(u: URL) {
+    const host = u.hostname.replace(/^www\./, '');
+    const site = /moxfield/.test(host) ? 'O Moxfield' : /ligamagic/.test(host) ? 'A LigaMagic' : 'Esse site';
+    deckLink = u.href;
+    $('dc-steps-t').textContent = `${site} não deixa eu puxar a lista sozinha. Mas é rápido:`;
+    say(''); steps.hidden = false; steps.scrollIntoView({ block: 'nearest' });
+  }
+  async function start(text: string) {
+    steps.hidden = true;
+    const u = asLink(text);
+    if (!u) return run(text);
+    if (/(^|\.)(moxfield\.com|ligamagic\.com\.br)$/.test(u.hostname)) { load().catch(() => {}); return showSteps(u); }
+    go.disabled = true; say('Buscando a lista…');
+    let d: any = null;
+    try { d = await (await fetch(`/api/deck?url=${encodeURIComponent(u.href)}`)).json(); } catch { /* cai no aviso abaixo */ }
+    go.disabled = false;
+    if (d?.success) return run(d.text);
+    if (d?.code === 'manual') return showSteps(u);
+    if (d?.code === 'privado') return say('Não achei esse deck. Confere o link e se o deck está público, ou cole a lista de cartas aqui.', true);
+    say('Não consegui buscar esse link agora. Cole a lista de cartas aqui que funciona igual.', true);
+  }
+  $('dc-open').addEventListener('click', () => window.open(deckLink, '_blank', 'noopener'));
+  $('dc-paste').addEventListener('click', async () => {
+    let t = '';
+    try { t = await navigator.clipboard.readText(); } catch { /* navegador não deixou */ }
+    if (!t.trim() || asLink(t)) {
+      area.value = ''; area.focus();
+      return say(t.trim() ? 'O que tá copiado ainda é um link. Copie a lista de cartas e tente de novo.' : 'Não consegui ler o que você copiou. Cole aqui na caixa e toque em Analisar deck.', true);
+    }
+    area.value = t; start(t);
+  });
+
+  $('dc-form').addEventListener('submit', (e) => { e.preventDefault(); start(area.value); });
   const readFile = async (f?: File) => {
     if (!f) return;
     if (f.size > 200_000) { msg.textContent = 'Esse arquivo é grande demais pra ser uma lista de deck.'; msg.classList.add('is-error'); return; }
-    area.value = await f.text(); run(area.value);
+    area.value = await f.text(); start(area.value);
   };
   $<HTMLInputElement>('dc-file').addEventListener('change', (e) => { const i = e.target as HTMLInputElement; readFile(i.files?.[0]); i.value = ''; });
   area.addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
   area.addEventListener('drop', (e) => { const f = e.dataTransfer?.files[0]; if (f) { e.preventDefault(); readFile(f); } });
-  document.getElementById('dc-demo')?.addEventListener('click', () => { area.value = demo.text; run(demo.text, demo.commanders); });
+  document.getElementById('dc-demo')?.addEventListener('click', () => { steps.hidden = true; area.value = demo.text; run(demo.text, demo.commanders); });
 
   out.addEventListener('change', (e) => {
     const s = e.target as HTMLSelectElement;
     if (s.id === 'dc-cmd' && s.value) run(lastText, [s.value], false).then(() => document.getElementById('dc-cmd')?.focus());
   });
   out.addEventListener('click', async (e) => {
+    const save = (e.target as HTMLElement).closest<HTMLButtonElement>('#dc-save');
+    if (save) {
+      save.disabled = true; save.textContent = 'Gerando…';
+      try {
+        const cmd = last.commanders[0];
+        const blob = await drawResult(last, { artUrl: cmd && img(cmd, 'art_crop'), logoUrl: '/img/logo-troy.webp' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `deck-check-${front(cmd ?? 'commander').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}.png`;
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+        save.textContent = 'Baixado!';
+      } catch (err) { console.error(err); save.textContent = 'Não deu pra baixar'; }
+      save.disabled = false; setTimeout(() => (save.textContent = 'Baixar resultado'), 2500);
+      return;
+    }
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('#dc-copy');
     if (!btn) return;
     const r = last, b = r.bracket.min;
@@ -300,6 +365,12 @@ const jsonLd = [
   .dc-msg { min-height: 1.65em; margin: 14px 0 0; color: var(--muted); }
   .dc-msg.is-error { color: #ff9187; font-weight: 600; }
 
+  .dc-steps { margin-top: 8px; padding: 20px; background: var(--surface); border-radius: var(--radius); }
+  .dc-steps h2 { font: 700 1.1rem/1.35 var(--font-body); letter-spacing: 0; }
+  .dc-steps ol { margin: 0; padding-left: 1.3em; display: grid; gap: 14px; }
+  .dc-steps .btn { margin-top: 8px; }
+  .dc-top__go { display: flex; flex-wrap: wrap; gap: 10px; }
+  .dc-top__go .btn--ghost { background: rgb(12 10 10 / .6); border-color: var(--bone); }
   #dc-result { scroll-margin-top: 68px; outline: none; }
   .dc-top { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--red-deep); isolation: isolate; }
   .dc-top__art { position: absolute; inset: 0 0 0 auto; width: min(62%, 700px); height: 100%; object-fit: cover; object-position: 50% 25%; z-index: -1; -webkit-mask: linear-gradient(90deg, transparent, #000 70%); mask: linear-gradient(90deg, transparent, #000 70%); opacity: .75; }
