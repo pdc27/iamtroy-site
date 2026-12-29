@@ -38,13 +38,14 @@ const jsonLd = [
 
       <form class="dc-form" id="dc-form">
         <div class="dc-cmds">
+          <label class="dc-two"><input type="checkbox" id="dc-two" /> Meu deck tem dois comandantes</label>
           <div class="dc-combo">
             <label for="dc-cmd1">Comandante</label>
             <input id="dc-cmd1" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dc-opts1" autocomplete="off" spellcheck="false" placeholder="Digite o nome" />
             <ul id="dc-opts1" role="listbox" aria-label="Comandantes encontrados" hidden></ul>
           </div>
           <div class="dc-combo" id="dc-mate" hidden>
-            <label for="dc-cmd2">Segundo comandante, se tiver</label>
+            <label for="dc-cmd2">Segundo comandante (se tiver)</label>
             <input id="dc-cmd2" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="dc-opts2" autocomplete="off" spellcheck="false" placeholder="Digite o nome" />
             <ul id="dc-opts2" role="listbox" aria-label="Segundos comandantes encontrados" hidden></ul>
           </div>
@@ -118,6 +119,7 @@ const jsonLd = [
 
   // ---- Busca de comandante ----
   const cmd1 = $<HTMLInputElement>('dc-cmd1'), cmd2 = $<HTMLInputElement>('dc-cmd2');
+  const two = $<HTMLInputElement>('dc-two');
   function combo(input: HTMLInputElement, list: HTMLElement, mate: () => string | undefined, changed: () => void) {
     let items: any[] = [], at = -1, turn = 0;
     const close = () => { list.hidden = true; at = -1; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); };
@@ -125,18 +127,20 @@ const jsonLd = [
     const paint = () => {
       list.innerHTML = items.length
         ? items.map((c, i) => `<li role="option" id="${list.id}-${i}" data-i="${i}" aria-selected="${i === at}"><span>${esc(c.name)}</span><span class="pips" aria-hidden="true">${(c.ci.length ? c.ci : ['C']).map((k: string) => `<span class="pip" data-c="${k}"></span>`).join('')}</span></li>`).join('')
-        : '<li class="dc-none">Nenhum comandante com esse nome.</li>';
+        : `<li class="dc-none">${mate() && !takesPartner(db, mate()) ? `${esc(front(mate()!))} joga sozinho, não aceita um segundo comandante.` : mate() ? 'Ninguém com esse nome pode jogar junto dele.' : 'Nenhum comandante com esse nome.'}</li>`;
       list.hidden = false; input.setAttribute('aria-expanded', 'true');
       if (at >= 0) { input.setAttribute('aria-activedescendant', `${list.id}-${at}`); document.getElementById(`${list.id}-${at}`)?.scrollIntoView({ block: 'nearest' }); }
     };
-    input.addEventListener('focus', () => loadAll().catch(() => {}));
-    input.addEventListener('input', async () => {
-      const mine = ++turn; changed();
-      if (input.value.trim().length < 2) return close();
-      let d; try { d = await loadAll(); } catch { return; }
+    const search = async () => {
+      const mine = ++turn;
+      if (input.value.trim().length < 2 && !(mate() && !input.value.trim())) return close();
+      try { db = await loadAll(); } catch { return; }
       if (mine !== turn) return;
-      items = searchCommanders(d, input.value, mate()); at = -1; paint();
-    });
+      items = searchCommanders(db, input.value, mate()); at = -1; paint();
+    };
+    // No segundo campo, a lista de quem combina já abre sozinha
+    input.addEventListener('focus', () => { loadAll().catch(() => {}); if (mate() && !input.value) search(); });
+    input.addEventListener('input', () => { changed(); search(); });
     input.addEventListener('keydown', (e) => {
       if (list.hidden || !items.length) return;
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); at = (at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + items.length) % items.length; paint(); }
@@ -149,11 +153,14 @@ const jsonLd = [
   }
   combo(cmd1, $('dc-opts1'), () => undefined, async () => {
     const d = await load().catch(() => null);
-    const show = Boolean(d && takesPartner(d, cmd1.value));
-    if (!show) cmd2.value = '';
-    $('dc-mate').hidden = !show;
+    const can = Boolean(d && takesPartner(d, cmd1.value));
+    // Abre sozinho se o comandante aceita dupla; só fecha sozinho se foi ele que abriu
+    if (can && !two.checked) { auto = true; showMate(true); } else if (!can && auto) showMate(false);
   });
-  combo(cmd2, $('dc-opts2'), () => cmd1.value, () => {});
+  let auto = false;
+  const showMate = (on: boolean) => { two.checked = on; $('dc-mate').hidden = !on; if (!on) { cmd2.value = ''; auto = false; } };
+  two.addEventListener('change', () => { auto = false; showMate(two.checked); if (two.checked) (cmd1.value ? cmd2 : cmd1).focus(); });
+  combo(cmd2, $('dc-opts2'), () => cmd1.value.trim() || undefined, () => {});
 
   // ---- Pedaços de HTML ----
   const esc = (s: unknown) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -226,7 +233,7 @@ const jsonLd = [
 
     out.innerHTML = `<div class="wrap">
       <header class="dc-top">
-        ${r.commanders[0] ? `<img class="dc-top__art" src="${esc(img(r.commanders[0], 'art_crop'))}" alt="" width="626" height="457" />` : ''}
+        <div class="dc-top__art">${r.commanders.slice(0, 2).map((c: string) => `<img src="${esc(img(c, 'art_crop'))}" alt="" width="626" height="457" />`).join('')}</div>
         <div class="dc-top__in">
           <div class="dc-num" aria-hidden="true">${b}</div>
           <div>
@@ -257,7 +264,7 @@ const jsonLd = [
       ${missing ? `<div class="dc-panel"><h3>O que eu testaria</h3><p class="muted">As cartas mais jogadas nas suas cores pra cada função que ficou abaixo. Nenhuma é Game Changer.</p><ul class="dc-miss">${missing}</ul></div>` : ''}
       <p class="dc-foot">Base de cartas de ${esc(db.date.split('-').reverse().join('/'))}.</p>
     </div>`;
-    out.querySelector<HTMLImageElement>('.dc-top__art')?.addEventListener('error', (e) => (e.target as HTMLElement).remove());
+    out.querySelectorAll('.dc-top__art img').forEach((i) => i.addEventListener('error', () => i.remove()));
     out.hidden = false; $('dc-cta').hidden = false;
   }
 
@@ -291,8 +298,8 @@ const jsonLd = [
   area.addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); });
   area.addEventListener('drop', (e) => { const f = e.dataTransfer?.files[0]; if (f) { e.preventDefault(); readFile(f); } });
   document.getElementById('dc-demo')?.addEventListener('click', () => {
-    area.value = demo.text; cmd1.value = demo.commanders[0] ?? ''; cmd2.value = demo.commanders[1] ?? '';
-    $('dc-mate').hidden = !cmd2.value; run(demo.text);
+    area.value = demo.text; cmd1.value = demo.commanders[0] ?? ''; 
+    showMate(demo.commanders.length > 1); cmd2.value = demo.commanders[1] ?? ''; run(demo.text);
   });
 
   out.addEventListener('click', async (e) => {
@@ -301,7 +308,7 @@ const jsonLd = [
       save.disabled = true; save.textContent = 'Gerando…';
       try {
         const cmd = last.commanders[0];
-        const blob = await drawResult(last, { artUrl: cmd && img(cmd, 'art_crop'), logoUrl: '/img/logo-troy.webp' });
+        const blob = await drawResult(last, { artUrls: last.commanders.slice(0, 2).map((c: string) => img(c, 'art_crop')), logoUrl: '/img/logo-troy.webp' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
         a.download = `deck-check-${front(cmd ?? 'commander').normalize('NFKD').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').toLowerCase()}.png`;
@@ -355,6 +362,8 @@ const jsonLd = [
   .dc-cmds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-bottom: 20px; }
   .dc-combo { position: relative; }
   .dc-combo[hidden] { display: none; }
+  .dc-form .dc-two { grid-column: 1 / -1; justify-self: start; display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .dc-two input { width: 22px; height: 22px; accent-color: var(--red-hot); }
   .dc-combo label { display: block; font-weight: 700; margin-bottom: 8px; }
   .dc-combo input { width: 100%; min-height: 50px; padding: 0 16px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line-strong); border-radius: var(--radius); }
   .dc-combo input::placeholder { color: var(--faint); }
@@ -377,7 +386,8 @@ const jsonLd = [
   .dc-top__go .btn--ghost { background: rgb(12 10 10 / .6); border-color: var(--bone); }
   #dc-result { scroll-margin-top: 68px; outline: none; }
   .dc-top { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--red-deep); isolation: isolate; }
-  .dc-top__art { position: absolute; inset: 0 0 0 auto; width: min(62%, 700px); height: 100%; object-fit: cover; object-position: 50% 25%; z-index: -1; -webkit-mask: linear-gradient(90deg, transparent, #000 70%); mask: linear-gradient(90deg, transparent, #000 70%); opacity: .75; }
+  .dc-top__art { position: absolute; inset: 0 0 0 auto; width: min(62%, 700px); height: 100%; display: flex; z-index: -1; -webkit-mask: linear-gradient(90deg, transparent, #000 70%); mask: linear-gradient(90deg, transparent, #000 70%); opacity: .75; }
+  .dc-top__art img { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; object-position: 50% 25%; }
   .dc-top__in { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(16px, 4vw, 44px); align-items: center; padding: clamp(20px, 4vw, 40px); }
   .dc-top__in > div:last-child { max-width: 500px; }
   .dc-num { font: 400 clamp(6rem, 17vw, 12rem)/.8 var(--font-display); color: var(--bone); text-shadow: 5px 5px 0 rgb(0 0 0 / .45); }

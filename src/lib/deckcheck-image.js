@@ -15,8 +15,8 @@ const loadImage = (src) => new Promise((ok) => {
   i.src = src;
 });
 
-export async function drawResult(r, { artUrl, logoUrl }) {
-  const [art, logo] = await Promise.all([loadImage(artUrl), loadImage(logoUrl), document.fonts.load(`40px 'Metal Mania'`).catch(() => {})]);
+export async function drawResult(r, { artUrls, logoUrl }) {
+  const [arts, logo] = await Promise.all([Promise.all(artUrls.map(loadImage)).then((l) => l.filter(Boolean)), loadImage(logoUrl), document.fonts.load(`40px 'Metal Mania'`).catch(() => {})]);
   const canvas = document.createElement('canvas');
   const x = canvas.getContext('2d');
 
@@ -41,10 +41,14 @@ export async function drawResult(r, { artUrl, logoUrl }) {
     x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
     const b = r.bracket.min, B = BRACKETS[b], hero = 430;
     x.fillStyle = C.red; x.fillRect(0, 0, W, hero);
-    if (art) {
-      const s = Math.max(W / art.width, hero / art.height), w = art.width * s, h = art.height * s;
-      x.save(); x.beginPath(); x.rect(0, 0, W, hero); x.clip();
-      x.drawImage(art, (W - w) / 2, (hero - h) * 0.25, w, h);
+    if (arts.length) {
+      const slot = W / arts.length;
+      x.save();
+      arts.forEach((art, i) => {
+        const s = Math.max(slot / art.width, hero / art.height), w = art.width * s, h = art.height * s;
+        x.save(); x.beginPath(); x.rect(slot * i, 0, slot, hero); x.clip();
+        x.drawImage(art, slot * i + (slot - w) / 2, (hero - h) * 0.25, w, h); x.restore();
+      });
       const g = x.createLinearGradient(0, 0, W, 0);
       g.addColorStop(0, C.red); g.addColorStop(0.45, 'rgba(110,12,12,.88)'); g.addColorStop(1, 'rgba(110,12,12,.15)');
       x.fillStyle = g; x.fillRect(0, 0, W, hero); x.restore();

@@ -167,8 +167,13 @@ async function main() {
       if (!gc) { problems.push(`Game Changer sem categoria: ${c.name}`); gc = 6; }
     }
     const kw = c.keywords ?? [];
-    const pair = kw.includes('Choose a background') ? 2 : f.includes('Background') ? 3 : kw.includes("Doctor's companion") ? 4
-      : /Time Lord Doctor/.test(f) ? 5 : kw.some((k) => /^(Partner|Friends forever)/.test(k)) ? 1 : 0;
+    // Jeito de ter dois comandantes: 0 = joga sozinho; ver canPair em src/lib/deckcheck.js
+    const own = c.oracle_text ?? c.card_faces?.[0]?.oracle_text ?? '';
+    const withName = own.match(/^Partner with ([^(\n]+)/m)?.[1].trim();
+    const variant = own.match(/^Partner—([^(\n]+)/m)?.[1].trim().toLowerCase();
+    const pair = withName ? `com:${withName}` : variant ? `grupo:${variant}` : /^Partner\b/m.test(own) ? 'grupo:partner'
+      : /^Choose a background/im.test(own) ? 'quer-background' : f.includes('Background') ? 'background'
+      : /^Doctor's companion/m.test(own) ? 'companheiro' : /— Time Lord Doctor\s*$/.test(f) ? 'doctor' : 0;
     const limit = /any number of cards named/i.test(t) || /Basic/.test(f) ? 99
       : /up to seven cards named/i.test(t) ? 7 : /up to nine cards named/i.test(t) ? 9 : 1;
     const flags =

@@ -68,19 +68,24 @@ export function parseList(text) {
   return rows;
 }
 
-const canPair = (a, b) =>
-  (a.pair === 1 && b.pair === 1) || (a.pair === 2 && b.pair === 3) || (a.pair === 3 && b.pair === 2) ||
-  (a.pair === 4 && b.pair === 5) || (a.pair === 5 && b.pair === 4);
+const MATCH = { 'quer-background': 'background', background: 'quer-background', companheiro: 'doctor', doctor: 'companheiro' };
+/** Esses dois podem ser comandantes juntos? Partner, Partner with, Friends forever, Background, Doctor... */
+function canPair(a, b) {
+  if (!a.pair || !b.pair || a === b) return false;
+  if (a.pair.startsWith('com:')) return a.pair.slice(4) === b.name.split(' // ')[0];
+  if (a.pair.startsWith('grupo:')) return a.pair === b.pair;
+  return MATCH[a.pair] === b.pair;
+}
 
 const isCommander = (c) => Boolean(c.flags & F.CMD);
 
-/** Busca de comandante pelo nome, em inglês ou português. Com `mate`, só quem pode jogar junto dele. */
+/** Busca de comandante pelo nome, em inglês ou português. Com `mate`, só quem pode jogar junto dele (busca vazia lista todos). */
 export function searchCommanders(db, query, mate, n = 8) {
   const q = normalize(query);
-  if (q.length < 2) return [];
+  if (q.length < 2 && !(mate && !q)) return [];
   const partner = mate && findCommander(db, mate), best = new Map();
   for (const [name, c] of db.byName) {
-    if (!isCommander(c) || (partner ? c === partner || !canPair(partner, c) : c.pair === 3)) continue;
+    if (!isCommander(c) || (partner ? !canPair(partner, c) : c.pair === 'background')) continue;
     const at = name.indexOf(q);
     if (at < 0) continue;
     const rank = at === 0 ? 0 : name[at - 1] === ' ' ? 1 : 2;
