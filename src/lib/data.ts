@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import { createIndex, analyze } from './deckcheck.js';
 import decksRaw from '../data/decks.json';
 import categoriesRaw from '../data/categories.json';
 import cardsRaw from '../data/cards.json';
@@ -26,7 +28,17 @@ export type CardInfo = { t: string; cmc: number; mana: string; img: string | nul
 export type Block = { type: 'p' | 'h3'; text: string } | { type: 'ul'; items: string[] };
 export type Category = { slug: string; name: string; colors: string | null; group: string; intro: Block[] };
 
-export const decks = decksRaw as Deck[];
+// O bracket dos decks de Commander vem do motor do Deck Check (não do MagicFinder),
+// pra página do deck e /deck-check darem sempre o mesmo número.
+const base = (f: string) => JSON.parse(fs.readFileSync(`public/deckcheck/${f}.json`, 'utf8'));
+const deckCheck = createIndex(base('cards'), base('combos'));
+const bracketOf = (d: Deck): number | null => {
+  if (d.format !== 'commander' || !d.cards || !d.commanders?.length) return d.bracket ?? null;
+  const r = analyze(deckCheck, d.cards.map((c) => `${c.q} ${c.n}`).join('\n'), { commanders: d.commanders, near: false });
+  return r.bracket?.min ?? d.bracket ?? null;
+};
+
+export const decks: Deck[] = (decksRaw as Deck[]).map((d) => ({ ...d, bracket: bracketOf(d) }));
 export const cards = cardsRaw as Record<string, CardInfo>;
 export const categories = categoriesRaw as Category[];
 
