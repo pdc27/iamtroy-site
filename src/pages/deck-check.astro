@@ -101,6 +101,9 @@ const jsonLd = [
 </Base>
 
 <script>
+  import cardsUrl from '../data/deckcheck/cards.json?url';
+  import combosUrl from '../data/deckcheck/combos.json?url';
+  import ptUrl from '../data/deckcheck/nomes-pt.json?url';
   import { createIndex, addNames, analyze, searchCommanders, findCommander, takesPartner } from '../lib/deckcheck.js';
   import { drawResult } from '../lib/deckcheck-image.js';
   import { BRACKETS, GC_NAMES } from '../lib/deckcheck-config.js';
@@ -110,7 +113,9 @@ const jsonLd = [
   const demo = JSON.parse($('dc-demo-data').textContent!);
 
   // ---- Base de cartas: só baixa quando a pessoa mostra que vai usar ----
-  const get = async (f: string) => { const r = await fetch(`/deckcheck/${f}.json`); if (!r.ok) throw new Error(f); return r.json(); };
+  // Nome do arquivo muda junto com o conteúdo: a página nunca pega uma base de outra versão do cache
+  const files: Record<string, string> = { cards: cardsUrl, combos: combosUrl, 'nomes-pt': ptUrl };
+  const get = async (f: string) => { const r = await fetch(files[f]); if (!r.ok) throw new Error(f); return r.json(); };
   let dbP: Promise<any> | null = null, ptP: Promise<void> | null = null;
   const load = () => (dbP ??= Promise.all([get('cards'), get('combos')]).then(([a, b]) => createIndex(a, b)).catch((e) => { dbP = null; throw e; }));
   const loadPt = (db: any) => (ptP ??= get('nomes-pt').then((l) => addNames(db, l)).catch((e) => { ptP = null; throw e; }));

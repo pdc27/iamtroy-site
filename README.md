@@ -29,7 +29,7 @@ Links da LigaMagic/Moxfield aparecem como card que abre o site externo.
 
 ## Deck Check (/deck-check)
 
-A análise roda no navegador, com uma base própria em `public/deckcheck/` (não consulta API de análise).
+A análise roda no navegador, com uma base própria em `src/data/deckcheck/` (não consulta API de análise).
 
 - **Coleção nova, banimento ou Game Changer novo:** rode `npm run update-deckcheck`, commit e push.
 - **Mudou a regra dos brackets:** edite `src/lib/deckcheck-config.js` (limites, categorias dos Game Changers,

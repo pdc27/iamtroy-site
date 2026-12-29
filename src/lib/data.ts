@@ -30,7 +30,7 @@ export type Category = { slug: string; name: string; colors: string | null; grou
 
 // O bracket dos decks de Commander vem do motor do Deck Check (não do MagicFinder),
 // pra página do deck e /deck-check darem sempre o mesmo número.
-const base = (f: string) => JSON.parse(fs.readFileSync(`public/deckcheck/${f}.json`, 'utf8'));
+const base = (f: string) => JSON.parse(fs.readFileSync(`src/data/deckcheck/${f}.json`, 'utf8'));
 const deckCheck = createIndex(base('cards'), base('combos'));
 const bracketOf = (d: Deck): number | null => {
   if (d.format !== 'commander' || !d.cards || !d.commanders?.length) return d.bracket ?? null;

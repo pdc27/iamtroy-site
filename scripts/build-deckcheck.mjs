@@ -1,4 +1,4 @@
-// Monta a base própria do Deck Check em public/deckcheck/.
+// Monta a base própria do Deck Check em src/data/deckcheck/.
 // O site NÃO consulta API nenhuma quando alguém analisa um deck: tudo sai destes arquivos.
 //
 // Uso: npm run update-deckcheck   (baixa uns 280 MB e leva 1 a 2 minutos)
@@ -17,7 +17,7 @@ import { ROLES, THEMES, GC_CATEGORY, SOFT_LAND_DENIAL, SOFT_EXTRA_TURN, RESULTS,
 import { createIndex, analyze } from '../src/lib/deckcheck.js';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
-const OUT = path.join(ROOT, 'public/deckcheck');
+const OUT = path.join(ROOT, 'src/data/deckcheck');
 const UA = { 'User-Agent': 'iamtroy-site-importer/1.0', Accept: '*/*' };
 
 async function open(url) {
