@@ -112,6 +112,18 @@ const sheet = [
     </div>
   </section>
 
+  <!-- DECK CHECK -->
+  <section class="dcheck">
+    <div class="wrap dcheck__in">
+      <div class="dcheck__copy">
+        <h2 class="h2">Qual é o bracket do seu deck?</h2>
+        <p>Novidade no site: no <strong>Deck Check</strong> você escolhe o comandante, cola a lista e vê o bracket, os combos e o que tá faltando. Grátis e sem cadastro.</p>
+        <a class="btn" href="/deck-check">Analisar meu deck <Icon name="arrow" size={16} /></a>
+      </div>
+      <div class="dcheck__n" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+    </div>
+  </section>
+
   <!-- 2HG -->
   <section class="hg2">
     <div class="wrap hg2__grid">
@@ -444,6 +456,18 @@ const sheet = [
   .ctr__price { font: 400 2rem/1 var(--font-display); color: #fff; }
   .ctr__price small { font: 700 .75rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
+  /* ---------- Deck Check ---------- */
+  .dcheck { background: var(--bone); color: #1a1212; padding: clamp(32px, 4.5vw, 52px) 0; }
+  .dcheck__in { display: flex; align-items: center; justify-content: space-between; gap: 28px 48px; }
+  .dcheck__copy { max-width: 600px; }
+  .dcheck .h2 { margin-bottom: 10px; }
+  .dcheck p { margin-bottom: 20px; }
+  .dcheck__n { flex: none; display: flex; align-items: baseline; gap: 14px; font: 400 3rem/1 var(--font-display); color: var(--red); }
+  .dcheck__n span:nth-child(2) { font-size: 1.25em; }
+  .dcheck__n span:nth-child(3) { font-size: 1.55em; }
+  .dcheck__n span:nth-child(4) { font-size: 1.95em; }
+  .dcheck__n span:nth-child(5) { font-size: 2.45em; }
+
   /* ---------- 2HG em destaque ---------- */
   .hg2 { position: relative; overflow: hidden; padding: clamp(56px, 8vw, 104px) 0; background: radial-gradient(50% 80% at 80% 50%, rgb(236 59 48 / .35), transparent 70%), linear-gradient(160deg, #3a0707, #140606 70%); border-block: 1px solid #5a1010; }
   .hg2__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
@@ -506,6 +530,7 @@ const sheet = [
   @media (max-width: 900px) {
     .hero__grid, .me__grid, .ritual__grid, .hg2__grid { grid-template-columns: 1fr; }
     .hg2__phone { width: min(100%, 240px); }
+    .dcheck__n { display: none; }
     .hero__photo { order: -1; max-width: 300px; }
     .me__art { max-width: 340px; justify-self: center; }
     .hg { grid-template-columns: 1fr; justify-items: start; }
