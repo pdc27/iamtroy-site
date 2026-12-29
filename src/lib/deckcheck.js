@@ -274,7 +274,7 @@ export function analyze(db, text, opts = {}) {
   const cheap = sum((c) => !c.land && c.mv <= 2 && c.roles & (roleBit.ramp | roleBit.draw));
   const landMax = Math.max(33, Math.min(40, Math.round(31.42 + 3.13 * avgMv - 0.28 * cheap)));
   const landMin = landMax - 4, effective = lands + landBacks / 2;
-  const landStatus = effective < landMin ? 'low' : effective > landMax + 2 ? 'high' : 'ok';
+  const landStatus = effective < landMin ? 'low' : effective > landMax + 2 ? 'high' : effective > landMax ? 'above' : 'ok';
 
   // ---- Combos, Game Changers e bracket ----
   const combos2 = findCombos(db, ids, cmdIds, db.combos.two, 2);

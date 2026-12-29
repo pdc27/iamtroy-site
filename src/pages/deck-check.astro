@@ -231,7 +231,7 @@ const jsonLd = [
 
     const max = Math.max(...r.curve, 1);
     const curve = r.curve.map((v: number, i: number) => `<li title="${v} ${v === 1 ? 'carta' : 'cartas'} de custo ${i === 7 ? '7 ou mais' : i}"><span>${v}</span><i style="height:${Math.round((v / max) * 140)}px"></i><b>${i === 7 ? '7+' : i}</b></li>`).join('');
-    const landText = r.landStatus === 'low' ? `Tá pouco. Com essa curva eu usaria de ${r.landMin} a ${r.landMax}.` : r.landStatus === 'high' ? `Tá sobrando. Com essa curva, de ${r.landMin} a ${r.landMax} resolve.` : `Combina com a curva (faixa de ${r.landMin} a ${r.landMax}).`;
+    const landText = r.landStatus === 'low' ? `Tá pouco. Com essa curva eu usaria de ${r.landMin} a ${r.landMax}.` : r.landStatus === 'high' ? `Tá sobrando. Com essa curva, de ${r.landMin} a ${r.landMax} resolve.` : r.landStatus === 'above' ? `Passou um pouco da faixa que eu usaria com essa curva (${r.landMin} a ${r.landMax}), mas não chega a ser problema.` : `Combina com a curva (faixa de ${r.landMin} a ${r.landMax}).`;
     const colors = r.colors.length > 1 ? `<table class="dc-colors"><caption>Cores: o que as cartas pedem e o que os terrenos dão</caption><thead><tr><th scope="col">Cor</th><th scope="col">Símbolos</th><th scope="col">Terrenos</th><th scope="col"><span class="sr-only">Situação</span></th></tr></thead><tbody>${r.colors.map((c: any) => `<tr><th scope="row"><span class="pip" data-c="${c.c}"></span> ${COLOR[c.c]}</th><td>${Math.round(c.share * 100)}%</td><td>${c.sources}</td><td>${c.low ? '<b class="dc-warn">Falta fonte</b>' : 'Ok'}</td></tr>`).join('')}</tbody></table>` : '';
 
     const missing = r.missing.filter((m: any) => m.picks.length).map((m: any) => `<li><h4>${esc(m.name)} <span>faltam ${m.need}</span></h4><ul>${m.picks.map((p: any) => `<li>${card(p.name)}${p.onPlan ? ' <small>combina com o plano</small>' : ''}</li>`).join('')}</ul></li>`).join('');
@@ -262,7 +262,7 @@ const jsonLd = [
         <div class="dc-col">
           <div class="dc-panel"><h3>Curva de mana</h3><ol class="dc-curve" aria-label="Cartas por custo de mana, sem terrenos">${curve}</ol>
             <p>Custo médio de <strong>${num(r.avgMv, 2)}</strong>${avg ? `. Nos meus decks a média é ${num(avg.avgMv, 2)}` : ''}.</p>
-            <p><strong>${r.lands} terrenos</strong>${r.landBacks ? ` e mais ${r.landBacks} com terreno no verso` : ''}. ${landText}</p>${colors}</div>
+            <p><strong>${r.lands} terrenos</strong>${r.landBacks ? ` e mais ${r.landBacks} com terreno no verso (conto como meio)` : ''}. ${landText}</p>${colors}</div>
           ${r.combos3.length ? `<div class="dc-panel"><h3>Combos de três cartas (${r.combos3.length})</h3><p class="muted">Não mudam o bracket pela regra, mas ganham jogo.</p>${more(r.combos3.map(comboHtml), 4)}</div>` : ''}
         </div>
       </div>
