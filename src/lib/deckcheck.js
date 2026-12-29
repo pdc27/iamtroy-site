@@ -72,9 +72,10 @@ const MATCH = { 'quer-background': 'background', background: 'quer-background', 
 /** Esses dois podem ser comandantes juntos? Partner, Partner with, Friends forever, Background, Doctor... */
 function canPair(a, b) {
   if (!a.pair || !b.pair || a === b) return false;
-  if (a.pair.startsWith('com:')) return a.pair.slice(4) === b.name.split(' // ')[0];
-  if (a.pair.startsWith('grupo:')) return a.pair === b.pair;
-  return MATCH[a.pair] === b.pair;
+  const theirs = b.pair.split('|');
+  return a.pair.split('|').some((w) => (w.startsWith('com:')
+    ? w.slice(4) === b.name.split(' // ')[0]
+    : theirs.includes(w.startsWith('grupo:') ? w : MATCH[w])));
 }
 
 const isCommander = (c) => Boolean(c.flags & F.CMD);

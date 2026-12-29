@@ -171,9 +171,14 @@ async function main() {
     const own = c.oracle_text ?? c.card_faces?.[0]?.oracle_text ?? '';
     const withName = own.match(/^Partner with ([^(\n]+)/m)?.[1].trim();
     const variant = own.match(/^Partner—([^(\n]+)/m)?.[1].trim().toLowerCase();
-    const pair = withName ? `com:${withName}` : variant ? `grupo:${variant}` : /^Partner\b/m.test(own) ? 'grupo:partner'
-      : /^Choose a background/im.test(own) ? 'quer-background' : f.includes('Background') ? 'background'
-      : /^Doctor's companion/m.test(own) ? 'companheiro' : /— Time Lord Doctor\s*$/.test(f) ? 'doctor' : 0;
+    // Uma carta pode ter mais de um jeito (Amy Pond, Faceless One)
+    const pair = [
+      withName ? `com:${withName}` : variant ? `grupo:${variant}` : /^Partner\b/m.test(own) && 'grupo:partner',
+      /^Choose a background/im.test(own) && 'quer-background',
+      f.includes('Background') && 'background',
+      /^Doctor's companion/m.test(own) && 'companheiro',
+      /— Time Lord Doctor\s*$/.test(f) && 'doctor',
+    ].filter(Boolean).join('|') || 0;
     const limit = /any number of cards named/i.test(t) || /Basic/.test(f) ? 99
       : /up to seven cards named/i.test(t) ? 7 : /up to nine cards named/i.test(t) ? 9 : 1;
     const flags =
