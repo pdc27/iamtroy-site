@@ -46,7 +46,8 @@ button.sec{background:var(--osso)}
 #topo{position:absolute;inset:10px 10px auto;display:flex;gap:8px;pointer-events:none}
 #topo>*{pointer-events:auto}
 #pistas{display:flex;align-items:center;gap:8px;background:var(--tinta);border-radius:10px;padding:6px 14px}
-#pistas i{width:18px;height:18px;border-radius:50%;border:3px solid var(--portal)}
+#topo>*{white-space:nowrap}
+#pistas i{flex:none;width:18px;height:18px;border-radius:50%;border:3px solid var(--portal)}
 #pistas i.ok{background:var(--portal)}
 #fala{position:absolute;inset:0;cursor:pointer}
 #quem{position:absolute;left:50%;bottom:118px;width:min(46dvh,440px);transform:translateX(calc(-50% - min(26vw,340px)))}
@@ -73,6 +74,12 @@ button.sec{background:var(--osso)}
 #troyshow,#drogonshow{position:absolute;bottom:0;width:min(33vw,62dvh)}
 #troyshow{left:0}#drogonshow{right:0;bottom:3dvh}
 #troyshow img,#drogonshow svg{display:block;width:100%}
+#vida{position:absolute;top:60px;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:0 max(14px,3vw);pointer-events:none}
+#vida>div{width:min(18vw,190px)}#vida svg{display:block;width:100%}#vida b{display:none}
+#rivaisshow{position:absolute;right:0;bottom:0;width:min(33vw,66dvh)}#rivaisshow svg{display:block;width:100%}
+.duelo #troyshow{width:min(27vw,56dvh)}.duelo #drogonshow{right:auto;left:min(12vw,26dvh);width:min(19vw,40dvh);bottom:0}
+.dano{animation:dano .22s}
+@keyframes dano{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #pista{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #placar{position:absolute;top:12px;left:14px;font-weight:700;font-size:21px;background:var(--tinta);padding:5px 14px;border-radius:10px}
 #pausa{position:absolute;top:12px;right:14px}
@@ -117,6 +124,13 @@ button.sec{background:var(--osso)}
 #capa{height:56dvh}#capa img{height:auto;width:92vw;flex:none;margin-right:-34vw}#capa svg{height:auto;width:64vw;flex:none}
 #troyshow,#drogonshow{width:46vw;bottom:auto;top:62px}#drogonshow{top:90px}
 }
+@media(max-width:700px),(max-aspect-ratio:1/1){
+  #topo{gap:6px}#topo>*{padding-inline:9px!important}#pistas{gap:5px}
+#comecar{flex-wrap:wrap;justify-content:center;width:100%}#comecar button{font-size:20px;padding:10px 18px}
+#vida{top:62px;justify-content:center;gap:16px}#vida>div{width:min(26vw,15dvh)}#vida b{display:block;font:30px "New Rocker"}
+.duelo #troyshow{width:min(38vw,19dvh);top:calc(66px + min(21vw,12dvh));left:0}.duelo #drogonshow{width:min(27vw,14dvh);left:min(27vw,14dvh);top:calc(78px + min(21vw,12dvh))}
+#rivaisshow{width:min(48vw,26dvh);bottom:auto;top:calc(66px + min(21vw,12dvh))}
+}
 @media(max-height:480px){#caixa{min-height:92px;padding:8px 16px 20px;font-size:17px}#quem{bottom:88px}#capa{height:62dvh}.painel>div{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #item{align-self:center;background:var(--portal);color:var(--tinta);font-weight:700;border:3px solid var(--tinta);border-radius:10px;padding:6px 14px}
@@ -132,21 +146,22 @@ button.sec{background:var(--osso)}
   <div id="escuro"></div>
   <div id="fala" hidden><div id="quem"></div><div id="caixa" aria-live="polite"><div class="nome"></div><p></p><small>toque para continuar</small></div></div>
   <section id="show" class="tela" hidden>
-    <div id="fundoshow"></div><div id="troyshow"><img src="/ritual-errado/troy/13.png" alt="Troy tocando guitarra"></div><div id="drogonshow"></div>
+    <div id="fundoshow"></div><div id="troyshow"><img src="/ritual-errado/troy/13.png" alt="Troy tocando guitarra"></div><div id="drogonshow"></div><div id="rivaisshow"></div>
     <canvas id="pista" aria-label="Pista da música"></canvas>
+    <div id="vida" hidden><div id="nos"></div><b>VS</b><div id="eles"></div></div>
     <div id="placar"></div><button id="pausa" class="sec">Pausar</button>
   </section>
   <section id="titulo" class="tela">
     <svg class="raios" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
     <div id="capa" aria-hidden="true"><img src="/ritual-errado/troy/15.png" alt=""></div>
     <div id="txt"><h1>Ritual Errado</h1><p>Troy, três gatos e um demônio que não sai do sofá</p></div>
-    <div id="comecar"><button id="jogar">Jogar</button><button id="zerar" class="sec" hidden>Do começo</button></div>
+    <div id="comecar"><button id="jogar">Capítulo 1</button><button id="cap2">Capítulo 2</button><button id="zerar" class="sec" hidden>Do começo</button></div>
   </section>
   <section id="fim" class="tela" hidden></section>
   <div id="painel" class="painel" hidden role="dialog" aria-modal="true"><div></div></div>
 </main>
-<script is:inline src="/ritual-errado/musica-2.js"></script>
-<script is:inline src="/ritual-errado/arte.js"></script>
-<script is:inline src="/ritual-errado/jogo.js"></script>
+<script is:inline src="/ritual-errado/musica-3.js"></script>
+<script is:inline src="/ritual-errado/arte-2.js"></script>
+<script is:inline src="/ritual-errado/jogo-2.js"></script>
 </body>
 </html>
