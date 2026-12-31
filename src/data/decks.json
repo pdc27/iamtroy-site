@@ -69620,5 +69620,731 @@
   "cover": "https://cards.scryfall.io/art_crop/front/1/6/1643af0b-fcbf-4636-8c50-77ec77eaa34d.jpg?1783911784",
   "created": "2026-12-28T15:07:50.122808+00:00",
   "updated": "2026-12-28T15:07:50.122808+00:00"
+ },
+ {
+  "name": "Firesong and Sunspeaker",
+  "category": "boros",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/2365cf58-82e4-48e9-bd20-34e46db0a606?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "firesong-and-sunspeaker",
+  "cards": [
+   {
+    "n": "Firesong and Sunspeaker",
+    "q": 1
+   },
+   {
+    "n": "Black Panther, Most Dangerous",
+    "q": 1
+   },
+   {
+    "n": "Blasphemous Act",
+    "q": 1
+   },
+   {
+    "n": "Spitemare",
+    "q": 1
+   },
+   {
+    "n": "Truefire Captain",
+    "q": 1
+   },
+   {
+    "n": "Coalhauler Swine",
+    "q": 1
+   },
+   {
+    "n": "Boros Reckoner",
+    "q": 1
+   },
+   {
+    "n": "Mogg Maniac",
+    "q": 1
+   },
+   {
+    "n": "Ill-Tempered Loner // Howlpack Avenger",
+    "q": 1
+   },
+   {
+    "n": "Donna Noble",
+    "q": 1
+   },
+   {
+    "n": "Brash Taunter",
+    "q": 1
+   },
+   {
+    "n": "Pain for All",
+    "q": 1
+   },
+   {
+    "n": "Arcbond",
+    "q": 1
+   },
+   {
+    "n": "Pariah",
+    "q": 1
+   },
+   {
+    "n": "Chain Reaction",
+    "q": 1
+   },
+   {
+    "n": "Star of Extinction",
+    "q": 1
+   },
+   {
+    "n": "Storm's Wrath",
+    "q": 1
+   },
+   {
+    "n": "Chandra's Ignition",
+    "q": 1
+   },
+   {
+    "n": "Starstorm",
+    "q": 1
+   },
+   {
+    "n": "Volcanic Fallout",
+    "q": 1
+   },
+   {
+    "n": "Burn Down the House",
+    "q": 1
+   },
+   {
+    "n": "Deafening Clarion",
+    "q": 1
+   },
+   {
+    "n": "Lightning Helix",
+    "q": 1
+   },
+   {
+    "n": "Warleader's Helix",
+    "q": 1
+   },
+   {
+    "n": "Lightning Bolt",
+    "q": 1
+   },
+   {
+    "n": "Abrade",
+    "q": 1
+   },
+   {
+    "n": "Bonecrusher Giant // Stomp",
+    "q": 1
+   },
+   {
+    "n": "Swords to Plowshares",
+    "q": 1
+   },
+   {
+    "n": "Path to Exile",
+    "q": 1
+   },
+   {
+    "n": "Generous Gift",
+    "q": 1
+   },
+   {
+    "n": "Disenchant",
+    "q": 1
+   },
+   {
+    "n": "Boros Charm",
+    "q": 1
+   },
+   {
+    "n": "Unbreakable Formation",
+    "q": 1
+   },
+   {
+    "n": "Make a Stand",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Angrath's Marauders",
+    "q": 1
+   },
+   {
+    "n": "Stalking Vengeance",
+    "q": 1
+   },
+   {
+    "n": "Vicious Shadows",
+    "q": 1
+   },
+   {
+    "n": "Balefire Liege",
+    "q": 1
+   },
+   {
+    "n": "Blaze Commando",
+    "q": 1
+   },
+   {
+    "n": "Felidar Sovereign",
+    "q": 1
+   },
+   {
+    "n": "Angelic Accord",
+    "q": 1
+   },
+   {
+    "n": "Dawn of Hope",
+    "q": 1
+   },
+   {
+    "n": "Well of Lost Dreams",
+    "q": 1
+   },
+   {
+    "n": "Faithless Looting",
+    "q": 1
+   },
+   {
+    "n": "Thrill of Possibility",
+    "q": 1
+   },
+   {
+    "n": "Big Score",
+    "q": 1
+   },
+   {
+    "n": "Unexpected Windfall",
+    "q": 1
+   },
+   {
+    "n": "Cut a Deal",
+    "q": 1
+   },
+   {
+    "n": "Reforge the Soul",
+    "q": 1
+   },
+   {
+    "n": "Sevinne's Reclamation",
+    "q": 1
+   },
+   {
+    "n": "Sun Titan",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Boros Signet",
+    "q": 1
+   },
+   {
+    "n": "Talisman of Conviction",
+    "q": 1
+   },
+   {
+    "n": "Fellwar Stone",
+    "q": 1
+   },
+   {
+    "n": "Mind Stone",
+    "q": 1
+   },
+   {
+    "n": "Commander's Sphere",
+    "q": 1
+   },
+   {
+    "n": "Wayfarer's Bauble",
+    "q": 1
+   },
+   {
+    "n": "Solemn Simulacrum",
+    "q": 1
+   },
+   {
+    "n": "Burnished Hart",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Battlefield Forge",
+    "q": 1
+   },
+   {
+    "n": "Boros Garrison",
+    "q": 1
+   },
+   {
+    "n": "Temple of Triumph",
+    "q": 1
+   },
+   {
+    "n": "Wind-Scarred Crag",
+    "q": 1
+   },
+   {
+    "n": "Furycalm Snarl",
+    "q": 1
+   },
+   {
+    "n": "Needle Spires",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Terramorphic Expanse",
+    "q": 1
+   },
+   {
+    "n": "Stone Quarry",
+    "q": 1
+   },
+   {
+    "n": "Myriad Landscape",
+    "q": 1
+   },
+   {
+    "n": "Path of Ancestry",
+    "q": 1
+   },
+   {
+    "n": "Slayers' Stronghold",
+    "q": 1
+   },
+   {
+    "n": "Mountain",
+    "q": 12
+   },
+   {
+    "n": "Plains",
+    "q": 11
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Firesong and Sunspeaker"
+  ],
+  "colors": [
+   "W",
+   "R"
+  ],
+  "curve": [
+   0,
+   6,
+   15,
+   15,
+   12,
+   6,
+   9
+  ],
+  "avgCmc": 3.49,
+  "bracket": 4,
+  "priceUsd": 60.83,
+  "cover": "https://cards.scryfall.io/art_crop/front/4/d/4d5edf4f-5695-42fc-9e57-c4faef60fbc3.jpg?1783921832",
+  "created": "2026-12-29T19:07:17.822866+00:00",
+  "updated": "2026-12-29T19:07:17.822866+00:00"
+ },
+ {
+  "name": "Arixmethes, Slumbering Isle",
+  "category": "simic",
+  "format": "commander",
+  "url": "https://magicfinder.app/deck/00cca124-35de-4efe-b98d-d3e472a2f6ff?ref=FU9P9UZN",
+  "source": "MagicFinder",
+  "slug": "arixmethes-slumbering-isle",
+  "cards": [
+   {
+    "n": "Arixmethes, Slumbering Isle",
+    "q": 1
+   },
+   {
+    "n": "Ornithopter",
+    "q": 1
+   },
+   {
+    "n": "Memnite",
+    "q": 1
+   },
+   {
+    "n": "Mishra's Bauble",
+    "q": 1
+   },
+   {
+    "n": "Chromatic Sphere",
+    "q": 1
+   },
+   {
+    "n": "Gitaxian Probe",
+    "q": 1
+   },
+   {
+    "n": "Ponder",
+    "q": 1
+   },
+   {
+    "n": "Preordain",
+    "q": 1
+   },
+   {
+    "n": "Brainstorm",
+    "q": 1
+   },
+   {
+    "n": "Opt",
+    "q": 1
+   },
+   {
+    "n": "Abundant Harvest",
+    "q": 1
+   },
+   {
+    "n": "Frantic Search",
+    "q": 1
+   },
+   {
+    "n": "Growth Spiral",
+    "q": 1
+   },
+   {
+    "n": "Explore",
+    "q": 1
+   },
+   {
+    "n": "Kiora's Follower",
+    "q": 1
+   },
+   {
+    "n": "Vizier of Tumbling Sands",
+    "q": 1
+   },
+   {
+    "n": "Voyaging Satyr",
+    "q": 1
+   },
+   {
+    "n": "Aqueous Form",
+    "q": 1
+   },
+   {
+    "n": "Distortion Strike",
+    "q": 1
+   },
+   {
+    "n": "Slip Through Space",
+    "q": 1
+   },
+   {
+    "n": "Artful Dodge",
+    "q": 1
+   },
+   {
+    "n": "Rancor",
+    "q": 1
+   },
+   {
+    "n": "Whispersilk Cloak",
+    "q": 1
+   },
+   {
+    "n": "Trailblazer's Boots",
+    "q": 1
+   },
+   {
+    "n": "Thassa, God of the Sea",
+    "q": 1
+   },
+   {
+    "n": "Hunter's Prowess",
+    "q": 1
+   },
+   {
+    "n": "Fireshrieker",
+    "q": 1
+   },
+   {
+    "n": "Grappling Hook",
+    "q": 1
+   },
+   {
+    "n": "Life's Legacy",
+    "q": 1
+   },
+   {
+    "n": "Momentous Fall",
+    "q": 1
+   },
+   {
+    "n": "Greater Good",
+    "q": 1
+   },
+   {
+    "n": "Rishkar's Expertise",
+    "q": 1
+   },
+   {
+    "n": "Return of the Wildspeaker",
+    "q": 1
+   },
+   {
+    "n": "Beast Whisperer",
+    "q": 1
+   },
+   {
+    "n": "Heroic Intervention",
+    "q": 1
+   },
+   {
+    "n": "Snakeskin Veil",
+    "q": 1
+   },
+   {
+    "n": "Tamiyo's Safekeeping",
+    "q": 1
+   },
+   {
+    "n": "Veil of Summer",
+    "q": 1
+   },
+   {
+    "n": "Lightning Greaves",
+    "q": 1
+   },
+   {
+    "n": "Swiftfoot Boots",
+    "q": 1
+   },
+   {
+    "n": "Counterspell",
+    "q": 1
+   },
+   {
+    "n": "Swan Song",
+    "q": 1
+   },
+   {
+    "n": "An Offer You Can't Refuse",
+    "q": 1
+   },
+   {
+    "n": "Negate",
+    "q": 1
+   },
+   {
+    "n": "Arcane Denial",
+    "q": 1
+   },
+   {
+    "n": "Voidslime",
+    "q": 1
+   },
+   {
+    "n": "Beast Within",
+    "q": 1
+   },
+   {
+    "n": "Cyclonic Rift",
+    "q": 1
+   },
+   {
+    "n": "Rapid Hybridization",
+    "q": 1
+   },
+   {
+    "n": "Pongify",
+    "q": 1
+   },
+   {
+    "n": "Nature's Claim",
+    "q": 1
+   },
+   {
+    "n": "Resculpt",
+    "q": 1
+   },
+   {
+    "n": "Sol Ring",
+    "q": 1
+   },
+   {
+    "n": "Arcane Signet",
+    "q": 1
+   },
+   {
+    "n": "Simic Signet",
+    "q": 1
+   },
+   {
+    "n": "Nature's Lore",
+    "q": 1
+   },
+   {
+    "n": "Three Visits",
+    "q": 1
+   },
+   {
+    "n": "Llanowar Elves",
+    "q": 1
+   },
+   {
+    "n": "Elvish Mystic",
+    "q": 1
+   },
+   {
+    "n": "Fyndhorn Elves",
+    "q": 1
+   },
+   {
+    "n": "Birds of Paradise",
+    "q": 1
+   },
+   {
+    "n": "Coiling Oracle",
+    "q": 1
+   },
+   {
+    "n": "Sakura-Tribe Elder",
+    "q": 1
+   },
+   {
+    "n": "Eternal Witness",
+    "q": 1
+   },
+   {
+    "n": "Command Tower",
+    "q": 1
+   },
+   {
+    "n": "Breeding Pool",
+    "q": 1
+   },
+   {
+    "n": "Hinterland Harbor",
+    "q": 1
+   },
+   {
+    "n": "Yavimaya Coast",
+    "q": 1
+   },
+   {
+    "n": "Botanical Sanctum",
+    "q": 1
+   },
+   {
+    "n": "Barkchannel Pathway // Tidechannel Pathway",
+    "q": 1
+   },
+   {
+    "n": "Dreamroot Cascade",
+    "q": 1
+   },
+   {
+    "n": "Rejuvenating Springs",
+    "q": 1
+   },
+   {
+    "n": "Flooded Grove",
+    "q": 1
+   },
+   {
+    "n": "Waterlogged Grove",
+    "q": 1
+   },
+   {
+    "n": "Simic Growth Chamber",
+    "q": 1
+   },
+   {
+    "n": "Temple of Mystery",
+    "q": 1
+   },
+   {
+    "n": "Thornwood Falls",
+    "q": 1
+   },
+   {
+    "n": "Rogue's Passage",
+    "q": 1
+   },
+   {
+    "n": "Nesting Grounds",
+    "q": 1
+   },
+   {
+    "n": "Exotic Orchard",
+    "q": 1
+   },
+   {
+    "n": "Evolving Wilds",
+    "q": 1
+   },
+   {
+    "n": "Boseiju, Who Endures",
+    "q": 1
+   },
+   {
+    "n": "Otawara, Soaring City",
+    "q": 1
+   },
+   {
+    "n": "Castle Vantress",
+    "q": 1
+   },
+   {
+    "n": "Forest",
+    "q": 8
+   },
+   {
+    "n": "Island",
+    "q": 8
+   }
+  ],
+  "sideboard": [],
+  "commanders": [
+   "Arixmethes, Slumbering Isle"
+  ],
+  "colors": [
+   "U",
+   "G"
+  ],
+  "curve": [
+   3,
+   25,
+   20,
+   8,
+   5,
+   2,
+   1
+  ],
+  "avgCmc": 1.95,
+  "bracket": 3,
+  "priceUsd": 252.54,
+  "cover": "https://cards.scryfall.io/art_crop/front/b/f/bf561379-4e5f-486a-bcdf-6e08e105316e.jpg?1783909596",
+  "created": "2026-12-29T19:19:19.482115+00:00",
+  "updated": "2026-12-29T19:19:19.482115+00:00"
  }
 ]
