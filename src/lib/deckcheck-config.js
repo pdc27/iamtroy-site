@@ -9,11 +9,11 @@ export const RULES_DATE = '14/12/2026';
 export const RULES_URL = 'https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026';
 
 export const BRACKETS = {
-  1: { name: 'Exhibition', turns: 9, text: 'Tema acima de tudo. A graça é a ideia do deck, não a força.' },
-  2: { name: 'Battlecruiser', turns: 8, text: 'Jogo longo e construído aos poucos, com pouca pressão no começo.' },
-  3: { name: 'Clash', turns: 7, text: 'Mais interação, consistência e força. Aqui entram os primeiros Game Changers.' },
-  4: { name: 'High-Power', turns: 5, text: 'Deck afiado e explosivo. Combos e turnos extras liberados.' },
-  5: { name: 'Unlimited', turns: null, text: 'Sem restrição nenhuma: vale tudo pra ganhar. Inclui o cEDH.' },
+  1: { name: 'Exhibition', show: 'Ensaio no quarto', turns: 9, text: 'Tema acima de tudo. A graça é a ideia do deck, não a força.' },
+  2: { name: 'Battlecruiser', show: 'Bar da esquina', turns: 8, text: 'Jogo longo e construído aos poucos, com pouca pressão no começo.' },
+  3: { name: 'Clash', show: 'Casa de show', turns: 7, text: 'Mais interação, consistência e força. Aqui entram os primeiros Game Changers.' },
+  4: { name: 'High-Power', show: 'Estádio', turns: 5, text: 'Deck afiado e explosivo. Combos e turnos extras liberados.' },
+  5: { name: 'Unlimited', show: 'Festival competitivo', turns: null, text: 'Sem restrição nenhuma: vale tudo pra ganhar. Inclui o cEDH.' },
 };
 
 // Limites por bracket. gc = Game Changers; fast = os de fast mana; turns = cartas de turno extra.
@@ -55,12 +55,14 @@ export const ROLES = [
   { id: 'protection', name: 'Proteção', min: 2, max: 10, tags: ['protects-all', 'protects-creature', 'gives-hexproof', 'gives-indestructible'], why: 'Mantém o comandante e as peças principais vivas.' },
   { id: 'recursion', name: 'Recursão', min: 1, max: 12, tags: ['recursion'], not: ['recursion-self'], why: 'Traz de volta o que foi pro cemitério.' },
   { id: 'tutor', name: 'Tutores', min: 0, max: 5, tags: ['tutor-to'], not: ['tutor-land'], why: 'Quanto mais tutor, mais o deck faz sempre a mesma coisa, e mais forte ele joga.' },
+  // Novas funções entram sempre no fim: a posição na lista é o que liga a carta à função
+  { id: 'finisher', name: 'Finalizadores', min: 2, max: 8, tags: ['overrun', 'alternate-win-condition', 'extra-combat-phase', 'damage-multiplier'], text: /each opponent loses (X|half)|(deals|deal) (X|twice X) damage to each (opponent|player)|deals? [2-9]\d damage|(opponent|player)s? loses? the game|gain control of all creatures|untap all creatures and gain control of them/i, textX: /each opponent loses|damage to (each opponent|each player|any target|each of up to|target player)/i, why: 'O que transforma a mesa montada em vitória.' },
 ];
 
 // Temas. `pay` = carta que recompensa o tema; `ena` = carta que alimenta o tema.
 // need = mínimo de recompensas pra o tema existir (só ter muitos artefatos não faz um deck de artefatos).
 export const THEMES = [
-  { id: 'tokens', name: 'Fichas', need: 2, pay: ['anthem', 'creature-count-matters', 'token-increaser', 'synergy-token'], ena: ['repeatable-creature-tokens'] },
+  { id: 'tokens', name: 'Fichas', need: 2, pay: ['anthem', 'creature-count-matters', 'token-increaser', 'synergy-token'], ena: ['repeatable-creature-tokens'], payText: /whenever (a|another|one or more)( other)? (nontoken )?creatures?( you control)? enters?( the battlefield)?( under your control)?,/i, enaText: /\bcreates? [^.\n]*creature tokens?/i },
   { id: 'counters', name: 'Marcadores +1/+1', need: 2, pay: ['p1-p1-counters-matter', 'counters-matter', 'repeatable-proliferate'], ena: ['gives-p1-p1-counters', 'repeatable-p1-p1-counters'] },
   { id: 'sacrifice', name: 'Sacrifício', need: 3, pay: ['death-trigger', 'sacrifice-matters'], ena: ['sacrifice-outlet-creature'] },
   { id: 'graveyard', name: 'Cemitério', need: 3, pay: ['reanimate-creature', 'cards-in-graveyard-matter', 'gives-castable-from-graveyard', 'mass-regrowth'], ena: ['mill-self', 'graveyard-fuel'] },

@@ -1,5 +1,6 @@
 // Desenha o resultado do Deck Check numa imagem PNG, tudo no aparelho da pessoa.
 import { BRACKETS } from './deckcheck-config.js';
+import { soundcheck, INSTRUMENTS, ORDER } from './deckcheck-banda.js';
 
 const W = 1080, P = 64, IN = W - P * 2;
 const C = { bg: '#0c0a0a', panel: '#1a1414', red: '#6e0c0c', hot: '#ec3b30', text: '#ede5db', muted: '#b3a79d', warn: '#ffb35c', goal: '#5a4a4a' };
@@ -59,8 +60,14 @@ export async function drawResult(r, { artUrls, logoUrl }) {
     y += 8;
     text(`Bracket ${b}: ${B.name}`, { size: 62, fam: DISPLAY, left: 290, max: 700, lh: 1.1 });
     y += 8;
-    text(r.strength.plays > b ? `Pela regra é ${b}, mas joga como ${r.strength.plays}.` : B.text, { size: 28, left: 290, max: 560 });
+    text(r.strength.plays > b ? `Pela regra é ${b}, mas joga como ${r.strength.plays}.` : `${B.show}. ${B.text}`, { size: 28, left: 290, max: 560 });
     y = Math.max(y, hero);
+
+    const sc = soundcheck(r);
+    title('Passagem de som');
+    text(sc.verdict, { weight: 700, size: 32 }); y += 8;
+    for (const f of sc.fix.slice(0, 3)) { text(f.title, { weight: 700, color: C.warn }); text(f.text, { size: 27 }); y += 10; }
+    if (sc.good.length) { text('Já tá soando bem', { weight: 700 }); text(`${sc.good.map((g) => g.title).join('. ')}.`, { size: 27, color: C.muted }); }
 
     title(`Por que bracket ${b}`);
     for (const c of r.bracket.checks) {
@@ -75,14 +82,16 @@ export async function drawResult(r, { artUrls, logoUrl }) {
       for (const l of r.legal) text(`${l.text} ${l.cards.map(front).join(', ')}`, { size: 28, color: C.warn });
     }
 
-    title('Plano do deck');
+    title('O som da banda');
     text(r.themes.length ? `${Math.round(r.synergy * 100)}% das cartas trabalham pro plano: ${r.themes.map((t) => `${t.name} (${t.count})`).join(', ')}.` : 'Sem um tema dominante.');
 
     title('A banda completa');
-    for (const role of r.roles) {
-      const top = Math.max(20, role.count), bx = 400, bw = W - P - bx - 80;
+    for (const id of ORDER) {
+      const role = r.roles.find((q) => q.id === id), top = Math.max(20, role.count), bx = 530, bw = W - P - bx - 80;
       y += 46;
-      font(28, 700); x.fillStyle = C.text; x.fillText(role.name, P, y);
+      font(28, 700); x.fillStyle = C.text; x.fillText(INSTRUMENTS[id] || role.name, P, y);
+      if (INSTRUMENTS[id]) { const at = P + x.measureText(`${INSTRUMENTS[id]} `).width; font(24); x.fillStyle = C.muted; x.fillText(role.name, at + 4, y); }
+      font(28, 700);
       x.fillStyle = '#000'; x.fillRect(bx, y - 20, bw, 20);
       x.fillStyle = C.goal; x.fillRect(bx + (role.min / top) * bw, y - 20, ((role.max - role.min) / top) * bw, 20);
       x.fillStyle = C.hot; x.fillRect(bx, y - 15, (role.count / top) * bw, 10);
@@ -91,7 +100,7 @@ export async function drawResult(r, { artUrls, logoUrl }) {
     y += 14;
     text('Faixa clara: quantidade ideal.', { size: 24, color: C.muted });
 
-    title('Curva de mana');
+    title('O equalizador');
     const max = Math.max(...r.curve, 1), cw = IN / 8, base = y + 230;
     r.curve.forEach((v, i) => {
       const h = (v / max) * 180, cx = P + cw * i + cw / 2;
@@ -104,11 +113,11 @@ export async function drawResult(r, { artUrls, logoUrl }) {
 
     const miss = r.missing.filter((m) => m.picks.length);
     if (miss.length) {
-      title('Pra testar');
-      for (const m of miss) { text(`${m.name}: ${m.picks.map((p) => front(p.name)).join(', ')}`, { size: 28 }); y += 6; }
+      title('A audição');
+      for (const m of miss) { text(`${INSTRUMENTS[m.id] || m.name}: ${m.picks.map((p) => front(p.name)).join(', ')}`, { size: 28 }); y += 6; }
     }
     if (r.loose.length) {
-      title('Podem estar sobrando');
+      title('Cartas soltas');
       text(r.loose.slice(0, 15).map(front).join(', ') + (r.loose.length > 15 ? ` e mais ${r.loose.length - 15}` : ''), { size: 28 });
     }
 

@@ -82,6 +82,9 @@ async function loadTags(url) {
   return { closure, typal };
 }
 
+// "Banda da casa": permanente que compra (ou joga do topo) toda hora, não só quando entra
+const DRAW_LOOP = /^[^\n]*(at the beginning of|whenever|\{T\}[^:\n]*:|^\+\d:)[^\n]*(\bdraw |exile the top)/im;
+
 const anyOf = (closure, slugs) => { const s = new Set(); for (const g of slugs) for (const id of closure(g)) s.add(id); return s; };
 
 async function main() {
@@ -122,6 +125,7 @@ async function main() {
 
   const roleSets = ROLES.map((r) => ({ yes: anyOf(tags.closure, r.tags), no: anyOf(tags.closure, r.not ?? []) }));
   const themeSets = THEMES.map((t) => ({ pay: anyOf(tags.closure, t.pay), ena: anyOf(tags.closure, t.ena) }));
+  const drawEngine = tags.closure('draw-engine');
   const extraTurn = tags.closure('extra-turn'), landDenial = tags.closure('mass-land-denial');
   const landTutor = tags.closure('tutor-land'), spellRecursion = anyOf(tags.closure, ['recursion-instant', 'recursion-sorcery']);
 
@@ -148,7 +152,7 @@ async function main() {
     const pw = f.includes('Planeswalker');
     let roles = 0;
     ROLES.forEach((r, i) => {
-      const hit = (roleSets[i].yes.has(id) && !roleSets[i].no.has(id)) || (r.text && r.text.test(t));
+      const hit = (roleSets[i].yes.has(id) && !roleSets[i].no.has(id)) || r.text?.test(t) || (faceMana.includes('{X}') && r.textX?.test(t));
       if (hit && !isLand(c)) roles |= 1 << i;
     });
     let pay = 0, ena = 0;
@@ -187,7 +191,8 @@ async function main() {
       (landDenial.has(id) ? (pw || SOFT_LAND_DENIAL.includes(c.name) ? 32 : 16) : 0) |
       (spellRecursion.has(id) ? 64 : 0) | (kw.includes('Changeling') ? 128 : 0) |
       (/without paying (its|their) mana cost|rather than pay this spell's mana cost/i.test(t) && /if you control (a|your) commander|rather than pay this spell/i.test(t) ? 256 : 0) |
-      (!isLand(c) && c.type_line.split('//')[1]?.includes('Land') ? 512 : 0);
+      (!isLand(c) && c.type_line.split('//')[1]?.includes('Land') ? 512 : 0) |
+      (!/Instant|Sorcery/.test(f) && (drawEngine.has(id) || DRAW_LOOP.test(t)) ? 1024 : 0);
     const st = [];
     if (/Creature|Kindred/.test(f)) for (const s of (f.split('—')[1] ?? '').trim().split(/\s+/)) if (subIndex.has(s)) st.push(subIndex.get(s));
     const types = TYPES.reduce((m, ty, i) => (f.includes(ty) ? m | (1 << i) : m), 0);

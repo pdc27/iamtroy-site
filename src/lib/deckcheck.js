@@ -2,7 +2,7 @@
 // Não acessa rede nem página, então roda igual no navegador, no gerador da base e nos testes.
 import { ROLES, THEMES, RESULTS, LIMITS, normalize } from './deckcheck-config.js';
 
-const F = { CMD: 1, BANNED: 2, TURN: 4, TURN_SOFT: 8, MLD: 16, MLD_SOFT: 32, SPELL_RECURSION: 64, CHANGELING: 128, FREE: 256, LAND_BACK: 512 };
+const F = { CMD: 1, BANNED: 2, TURN: 4, TURN_SOFT: 8, MLD: 16, MLD_SOFT: 32, SPELL_RECURSION: 64, CHANGELING: 128, FREE: 256, LAND_BACK: 512, DRAW_ENGINE: 1024 };
 const LAND = 1 << 7;
 const FETCH = 64;
 const COLORS = ['W', 'U', 'B', 'R', 'G'];
@@ -339,12 +339,22 @@ export function analyze(db, text, opts = {}) {
     }
     return picks.sort((a, b) => a.rank - b.rank).slice(0, n);
   };
-  const missing = commanders.length ? roles.filter((r) => r.status === 'low').map((r) => ({ id: r.id, name: r.name, need: r.min - r.count, picks: suggest(r.id) })) : [];
+  // Combo que ganha o jogo também fecha o show
+  const wins = hard.length + combos3.length;
+  const cmdMv = commanders.length ? Math.max(...commanders.map((c) => c.mv)) : 0;
+  const band = {
+    wins, cmdMv, spells: nSpells,
+    rampOnTime: sum((c) => c.roles & roleBit.ramp && c.mv <= cmdMv - 2),
+    drawEngines: sum((c) => c.roles & roleBit.draw && c.flags & F.DRAW_ENGINE),
+    drawCmd: commanders.some((c) => c.roles & roleBit.draw && c.flags & F.DRAW_ENGINE),
+    plan: top.length ? sum((c) => !c.land && inPlan(c)) : 0,
+  };
+  const missing = commanders.length ? roles.filter((r) => r.status === 'low' && !(r.id === 'finisher' && r.count + wins >= r.min)).map((r) => ({ id: r.id, name: r.name, need: r.min - r.count, picks: suggest(r.id) })) : [];
 
   return {
     commanders: commanders.map((c) => c.name), ci: COLORS.filter((_, i) => ci & (1 << i)),
     total, side, unknown: unknown.map((u) => ({ ...u, near: opts.near === false ? null : closest(db, u.name) })), legal,
     lands, landBacks, landMin, landMax, landStatus, avgMv, curve, colors, roles, combos2: hard, combos3, gcs: gcs.map((c) => ({ name: c.name, cat: c.gc })),
-    bracket, notes, strength, themeCounts, themes: top.map(({ test, ...t }) => t), synergy, loose, missing,
+    bracket, notes, strength, themeCounts, themes: top.map(({ test, ...t }) => t), band, synergy, loose, missing,
   };
 }

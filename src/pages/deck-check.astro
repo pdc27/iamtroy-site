@@ -84,7 +84,7 @@ const jsonLd = [
         <h2 class="h2">Os cinco brackets</h2>
         <ol class="dc-scale">
           {Object.entries(BRACKETS).map(([n, b]) => (
-            <li><span class="dc-scale__n">{n}</span><div><h3>{b.name}</h3><p>{b.text}{b.turns && ` Espere jogar uns ${b.turns} turnos antes de alguém cair.`}</p></div></li>
+            <li><span class="dc-scale__n">{n}</span><div><h3>{b.name}: {b.show.toLowerCase()}</h3><p>{b.text}{b.turns && ` Espere jogar uns ${b.turns} turnos antes de alguém cair.`}</p></div></li>
           ))}
         </ol>
         <p class="muted">Regras de <a href={RULES_URL} target="_blank" rel="noopener">{RULES_DATE}</a>, em inglês no site da Wizards.</p>
@@ -104,6 +104,7 @@ const jsonLd = [
   import cardsUrl from '../data/deckcheck/cards.json?url';
   import combosUrl from '../data/deckcheck/combos.json?url';
   import ptUrl from '../data/deckcheck/nomes-pt.json?url';
+  import { soundcheck, INSTRUMENTS, ORDER } from '../lib/deckcheck-banda.js';
   import { createIndex, addNames, analyze, searchCommanders, findCommander, takesPartner } from '../lib/deckcheck.js';
   import { drawResult } from '../lib/deckcheck-image.js';
   import { BRACKETS, GC_NAMES } from '../lib/deckcheck-config.js';
@@ -187,6 +188,7 @@ const jsonLd = [
   let db: any, last: any;
 
   function render(r: any) {
+    const sc = soundcheck(r), N: any = sc.notes, INS = INSTRUMENTS as any;
     const b = r.bracket.min, B = (BRACKETS as any)[b], P = (BRACKETS as any)[r.strength.plays];
     const cmd = r.commanders.map(front).join(' + ') || 'Sem comandante';
     const avg = db.troy;
@@ -208,33 +210,33 @@ const jsonLd = [
 
     const stronger = r.strength.plays > b;
     const strength = r.strength.signals.length ? `<p>${stronger
-      ? `Pela regra ele cabe no ${b}, mas os sinais abaixo são de deck que joga como <strong>${r.strength.plays} (${esc(P.name)})</strong>. Avise a mesa.`
+      ? `Pela regra ele cabe no ${b}, mas os sinais abaixo são de banda de ${esc(P.show.toLowerCase())}: joga como <strong>${r.strength.plays} (${esc(P.name)})</strong>. Avisa a mesa antes de ligar o som.`
       : 'O deck tem alguns sinais de velocidade ou consistência, mas nada que mude o bracket.'}</p><ul class="dc-tags">${r.strength.signals.map((s: any) => `<li>${esc(s.label)}</li>`).join('')}</ul>`
       : '<p>Não achei nada que indique um deck mais forte do que o bracket dele.</p>';
 
     const themes = r.themes.length ? `
-      <p class="dc-big"><strong>${Math.round(r.synergy * 100)}%</strong> das cartas (sem contar terrenos) trabalham pro plano do deck.</p>
       <ul class="dc-themes">${r.themes.map((t: any) => `<li><details><summary><strong>${esc(t.name)}</strong> <span>${t.count} cartas${t.inCmd ? ' · o comandante pede' : ''}</span></summary><p>${cardsHtml(t.cards)}</p></details></li>`).join('')}</ul>
-      ${r.loose.length ? `<details class="dc-more"><summary>${r.loose.length} ${r.loose.length === 1 ? 'carta que pode estar sobrando' : 'cartas que podem estar sobrando'}</summary><p>Não achei ligação com o plano nem uma função clara. Se você sabe por que ela tá aí, ótimo. Se não sabe, é por aqui que eu começaria a cortar: ${cardsHtml(r.loose)}</p></details>` : ''}`
-      : '<p>Não achei um tema dominante. Pode ser um deck de controle ou de cartas boas soltas, ou um plano que os meus dados ainda não enxergam.</p>';
+      ${r.loose.length ? `<details class="dc-more"><summary>${r.loose.length} ${r.loose.length === 1 ? 'carta solta' : 'cartas soltas'}</summary><p>Não achei ligação com o plano nem um instrumento claro pra elas. Carta forte não é o mesmo que carta boa no seu deck. Se você sabe por que tá aí, ótimo. Se não sabe, é por aqui que eu começaria a cortar: ${cardsHtml(r.loose)}</p></details>` : ''}`
+      : '';
 
-    const roles = r.roles.map((x: any) => {
+    const roles = ORDER.map((id) => r.roles.find((x: any) => x.id === id)).map((x: any) => {
       const top = Math.max(20, x.count), pc = (v: number) => (v / top) * 100;
       const goal = x.min ? `${x.min} a ${x.max}` : `até ${x.max}`;
       return `<li class="dc-role dc-role--${x.status}">
         <details><summary>
-          <span class="dc-role__n">${esc(x.name)}</span><span class="dc-role__v">${x.count}</span>
+          <span class="dc-role__n">${INS[x.id] ? `${INS[x.id]} <small>${esc(x.name)}</small>` : esc(x.name)}</span><span class="dc-role__v">${x.count}</span>
           <span class="dc-bar" aria-hidden="true"><i class="dc-bar__goal" style="left:${pc(x.min)}%;width:${pc(x.max - x.min)}%"></i><i class="dc-bar__fill" style="width:${pc(x.count)}%"></i></span>
           <span class="dc-role__s"><b>${STATUS[x.status]}</b> · ideal ${goal}${avg ? ` · média dos meus decks ${num(avg.roles[x.id])}` : ''}</span>
+          <span class="dc-say">${esc(N[x.id].text)}</span>
+          <span class="dc-open">${x.cards.length ? 'Ver as cartas' : 'O que é isso'}</span>
         </summary><p>${esc(x.why)}</p><p>${x.cards.length ? cardsHtml(x.cards) : 'Nenhuma carta.'}</p></details></li>`;
     }).join('');
 
     const max = Math.max(...r.curve, 1);
     const curve = r.curve.map((v: number, i: number) => `<li title="${v} ${v === 1 ? 'carta' : 'cartas'} de custo ${i === 7 ? '7 ou mais' : i}"><span>${v}</span><i style="height:${Math.round((v / max) * 140)}px"></i><b>${i === 7 ? '7+' : i}</b></li>`).join('');
-    const landText = r.landStatus === 'low' ? `Tá pouco. Com essa curva eu usaria de ${r.landMin} a ${r.landMax}.` : r.landStatus === 'high' ? `Tá sobrando. Com essa curva, de ${r.landMin} a ${r.landMax} resolve.` : r.landStatus === 'above' ? `Passou um pouco da faixa que eu usaria com essa curva (${r.landMin} a ${r.landMax}), mas não chega a ser problema.` : `Combina com a curva (faixa de ${r.landMin} a ${r.landMax}).`;
     const colors = r.colors.length > 1 ? `<table class="dc-colors"><caption>Cores: o que as cartas pedem e o que os terrenos dão</caption><thead><tr><th scope="col">Cor</th><th scope="col">Símbolos</th><th scope="col">Terrenos</th><th scope="col"><span class="sr-only">Situação</span></th></tr></thead><tbody>${r.colors.map((c: any) => `<tr><th scope="row"><span class="pip" data-c="${c.c}"></span> ${COLOR[c.c]}</th><td>${Math.round(c.share * 100)}%</td><td>${c.sources}</td><td>${c.low ? '<b class="dc-warn">Falta fonte</b>' : 'Ok'}</td></tr>`).join('')}</tbody></table>` : '';
 
-    const missing = r.missing.filter((m: any) => m.picks.length).map((m: any) => `<li><h4>${esc(m.name)} <span>faltam ${m.need}</span></h4><ul>${m.picks.map((p: any) => `<li>${card(p.name)}${p.onPlan ? ' <small>combina com o plano</small>' : ''}</li>`).join('')}</ul></li>`).join('');
+    const missing = r.missing.filter((m: any) => m.picks.length).map((m: any) => `<li><h4>${INS[m.id] ? `${INS[m.id]} (${esc(m.name.toLowerCase())})` : esc(m.name)} <span>${m.need === 1 ? 'falta' : 'faltam'} ${m.need}</span></h4><ul>${m.picks.map((p: any) => `<li>${card(p.name)}${p.onPlan ? ' <small>combina com o plano</small>' : ''}</li>`).join('')}</ul></li>`).join('');
 
     out.innerHTML = `<div class="wrap">
       <header class="dc-top">
@@ -244,29 +246,37 @@ const jsonLd = [
           <div>
             <p class="dc-top__cmd">${esc(cmd)}</p>
             <h2>Bracket ${b}: ${esc(B.name)}</h2>
-            <p>${esc(B.text)}${b === 2 ? ' Se o tema vem antes da força, combine com a mesa e jogue como 1.' : ''}</p>
+            <p><strong>${esc(B.show)}.</strong> ${esc(B.text)}${b === 2 ? ' Se o tema vem antes da força, combine com a mesa e jogue como 1.' : ''}</p>
             ${stronger ? `<p class="dc-plays">Joga como ${r.strength.plays}</p>` : ''}
             <div class="dc-top__go"><button class="btn btn--bone btn--sm" type="button" id="dc-save">Baixar resultado</button><button class="btn btn--ghost btn--sm" type="button" id="dc-copy">Copiar resumo</button></div>
           </div>
         </div>
       </header>
       ${problems.length ? `<div class="dc-panel dc-panel--warn"><h3>Confere isso primeiro</h3><ul class="dc-dots">${problems.join('')}</ul></div>` : ''}
+      <div class="dc-panel dc-sound"><h3>Passagem de som</h3><p class="dc-verdict">${sc.verdict}</p>
+        <div class="dc-sound__in">
+          ${sc.fix.length ? `<div><h4>Arruma primeiro</h4><ol class="dc-fix">${sc.fix.slice(0, 3).map((f: any) => `<li><strong>${esc(f.title)}.</strong> ${esc(f.text)}</li>`).join('')}</ol>${sc.fix.length > 3 ? `<p class="muted">Depois: ${esc(sc.fix.slice(3).map((f: any) => f.title.toLowerCase().replace('?', '')).join(', '))}.</p>` : ''}</div>` : ''}
+          ${sc.good.length ? `<div><h4>Já tá soando bem</h4><ul class="dc-good">${sc.good.map((g: any) => `<li>${mark(true)}<span>${esc(g.title)}</span></li>`).join('')}</ul></div>` : ''}
+        </div>
+        ${sc.extra.length ? `<p class="dc-extra"><strong>Vale conferir:</strong> ${esc(sc.extra.map((f: any) => f.title.toLowerCase()).join(', '))}. Explico cada um lá embaixo.</p>` : ''}
+        ${sc.fix.length ? '<p class="dc-tip">Mexe pouco por vez: 3 a 5 trocas, umas partidas, e só depois mexe de novo. Trocando tudo junto, você não descobre o que melhorou.</p>' : ''}</div>
+      <div class="dc-panel dc-band"><h3>A banda completa</h3><p class="muted">Cada função do deck é um instrumento. A faixa clara é o ideal, e carta que toca dois instrumentos conta nos dois. Toque pra ver quais são.</p><ul class="dc-roles">${roles}</ul><p class="dc-book">Essa é a regra do 8 do meu e-book. <a href="/setlist">Conheça o Setlist</a>.</p></div>
       <div class="dc-grid">
-        <div class="dc-panel"><h3>Por que bracket ${b}</h3><ul class="dc-checks">${checks}</ul>${down}
+        <div class="dc-panel"><h3>O tamanho do show</h3><p>Por que bracket ${b}:</p><ul class="dc-checks">${checks}</ul>${down}
           ${r.notes.length ? `<h4>Vale avisar a mesa</h4><ul class="dc-dots">${r.notes.map((n: any) => `<li>${esc(n.text)} ${n.cards.some((c: string) => c.includes(' + ')) ? esc(n.cards.join('; ')) : cardsHtml(n.cards)}</li>`).join('')}</ul>` : ''}</div>
         <div class="dc-col">
-          <div class="dc-panel"><h3>Plano do deck</h3>${themes}</div>
+          <div class="dc-panel"><h3>O som da banda</h3><p class="dc-sub">Solo e teclado: o motor do deck e o que recompensa o plano</p><p>${esc(N.plan.text)}</p>${themes}</div>
           <div class="dc-panel"><h3>Força além da regra</h3>${strength}</div>
         </div>
-        <div class="dc-panel"><h3>A banda completa</h3><p class="muted">Quantas cartas fazem cada função. A faixa clara é o ideal. Toque pra ver quais são.</p><ul class="dc-roles">${roles}</ul></div>
         <div class="dc-col">
-          <div class="dc-panel"><h3>Curva de mana</h3><ol class="dc-curve" aria-label="Cartas por custo de mana, sem terrenos">${curve}</ol>
-            <p>Custo médio de <strong>${num(r.avgMv, 2)}</strong>${avg ? `. Nos meus decks a média é ${num(avg.avgMv, 2)}` : ''}.</p>
-            <p><strong>${r.lands} terrenos</strong>${r.landBacks ? ` e mais ${r.landBacks} com terreno no verso (conto como meio)` : ''}. ${landText}</p>${colors}</div>
-          ${r.combos3.length ? `<div class="dc-panel"><h3>Combos de três cartas (${r.combos3.length})</h3><p class="muted">Não mudam o bracket pela regra, mas ganham jogo.</p>${more(r.combos3.map(comboHtml), 4)}</div>` : ''}
+          <div class="dc-panel"><h3>O equalizador</h3><p class="dc-sub">Curva de mana</p><p>${esc(N.curve.text)}</p><ol class="dc-curve" aria-label="Cartas por custo de mana, sem terrenos">${curve}</ol>
+            <p>Custo médio de <strong>${num(r.avgMv, 2)}</strong>${avg ? `. Nos meus decks a média é ${num(avg.avgMv, 2)}` : ''}.</p></div></div>
+        <div class="dc-col">
+          <div class="dc-panel"><h3>O palco</h3><p class="dc-sub">Terrenos</p><p>${esc(N.lands.text)}</p>${colors}</div>
+          ${r.combos3.length ? `<div class="dc-panel"><h3>Combos de três cartas (${r.combos3.length})</h3><p class="muted">O pedal de loop: grava o riff uma vez e ele toca sozinho. Não mudam o bracket pela regra, mas ganham jogo.</p>${more(r.combos3.map(comboHtml), 4)}</div>` : ''}
         </div>
       </div>
-      ${missing ? `<div class="dc-panel"><h3>O que eu testaria</h3><p class="muted">As cartas mais jogadas nas suas cores pra cada função que ficou abaixo. Nenhuma é Game Changer.</p><ul class="dc-miss">${missing}</ul></div>` : ''}
+      ${missing ? `<div class="dc-panel"><h3>A audição</h3><p class="muted">Quem eu chamaria pra testar em cada instrumento que ficou abaixo: as cartas mais jogadas nas suas cores. Nenhuma é Game Changer.</p><ul class="dc-miss">${missing}</ul></div>` : ''}
       <p class="dc-foot">Base de cartas de ${esc(db.date.split('-').reverse().join('/'))}.</p>
     </div>`;
     out.querySelectorAll('.dc-top__art img').forEach((i) => i.addEventListener('error', () => i.remove()));
@@ -330,7 +340,8 @@ const jsonLd = [
       `${r.commanders.map(front).join(' + ')}: bracket ${b} (${(BRACKETS as any)[b].name})${r.strength.plays > b ? `, joga como ${r.strength.plays}` : ''}`,
       `Game Changers: ${r.gcs.length ? r.gcs.map((g: any) => front(g.name)).join(', ') : 'nenhum'}`,
       `Combos de duas cartas: ${r.combos2.length || 'nenhum'}`,
-      r.themes.length ? `Plano: ${r.themes.map((t: any) => t.name).join(', ')}` : '',
+      `Passagem de som: ${soundcheck(r).fix.slice(0, 3).map((f: any) => f.title.toLowerCase().replace('?', '')).join(', ') || 'banda afinada'}`,
+      r.themes.length ? `Som da banda: ${r.themes.map((t: any) => t.name).join(', ')}` : '',
       `Terrenos: ${r.lands} | Custo médio: ${num(r.avgMv, 2)}`,
       'Deck Check da Troy: https://www.iamtroy.com.br/deck-check',
     ].filter(Boolean).join('\n');
@@ -442,6 +453,29 @@ const jsonLd = [
   .dc-role__s { grid-column: 1 / -1; font-size: .9rem; line-height: 1.4; color: var(--muted); }
   .dc-role__s b { color: var(--text); }
   .dc-role--low .dc-role__s b, .dc-warn { color: #ffb35c; }
+
+  .dc-role { border-top: 1px solid var(--line); }
+  .dc-band { margin-top: 20px; }
+  .dc-band .dc-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0 clamp(28px, 4vw, 56px); align-items: start; }
+  .dc-role__n small { font-weight: 400; margin-left: 4px; }
+  .dc-say { grid-column: 1 / -1; line-height: 1.55; }
+  .dc-open { grid-column: 1 / -1; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  details[open] > summary .dc-open { display: none; }
+  .dc-sub { margin: -8px 0 12px; color: var(--muted); font-size: .95rem; }
+  .dc-book { margin-top: 18px; }
+  .dc-sound { margin-top: 20px; }
+  .dc-verdict { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+  .dc-sound__in { display: flex; flex-wrap: wrap; gap: 0 clamp(28px, 5vw, 64px); }
+  .dc-sound__in > div:first-child { flex: 2 1 420px; }
+  .dc-sound__in > div + div { flex: 1 1 240px; }
+  .dc-fix { margin: 0; padding-left: 1.3em; }
+  .dc-fix li { margin-bottom: 12px; }
+  .dc-fix li::marker { color: var(--red-hot); font-weight: 700; }
+  .dc-good { list-style: none; margin: 0; padding: 0; }
+  .dc-good li { display: flex; gap: 10px; padding: 4px 0; }
+  .dc-good svg { flex: none; }
+  .dc-extra { margin: 12px 0 0; }
+  .dc-tip { margin: 12px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); }
 
   .dc-curve { list-style: none; margin: 0 0 18px; padding: 0; height: 194px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
   .dc-curve li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-height: 0; font-variant-numeric: tabular-nums; }
